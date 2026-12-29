@@ -7,6 +7,8 @@ import { Play, Pause, MapPin, ArrowUpRight, X, Calendar } from "lucide-react";
 import { useAudioPlayer, PlayerTrack } from "@/context/AudioPlayerContext";
 import { FadeIn } from "@/components/ui";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { useCurrency } from "@/context/CurrencyContext";
+import { PartnershipModal } from "@/components/ui/PartnershipModal";
 import {
   SpotifyIcon,
   AppleMusicIcon,
@@ -87,6 +89,12 @@ export function HomeClient({
   products,
 }: HomeProps) {
   const { currentTrack, isPlaying, playTrack, togglePlay } = useAudioPlayer();
+  const { formatPrice } = useCurrency();
+  const [sponsorModal, setSponsorModal] = useState<{
+    open: boolean;
+    tier: string;
+    usd: number;
+  }>({ open: false, tier: "Worship Patron", usd: 50 });
   const [selectedVideoIdx, setSelectedVideoIdx] = useState(0);
   const [modalVideo, setModalVideo] = useState<HomeProps["videos"][0] | null>(
     null
@@ -921,9 +929,9 @@ export function HomeClient({
       {/* =====================================================================
           SECTION 6: COLLECTOR EDITIONS & STORE
       ===================================================================== */}
-      <section className="py-28 sm:py-36 px-6 sm:px-10 bg-ink">
+      <section className="py-16 sm:py-28 lg:py-36 px-5 sm:px-10 bg-ink">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
             <div>
               <p className="text-[11px] uppercase tracking-[0.3em] text-glow mb-3">
                 Editions
@@ -934,43 +942,147 @@ export function HomeClient({
             </div>
             <Link
               href="/store"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-bone/70 hover:text-lemon transition"
+              className="hidden md:inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-bone/70 hover:text-lemon transition"
             >
               Visit Store
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {products.slice(0, 3).map((item, i) => (
-              <FadeIn key={item.id} delay={i * 0.08}>
-                <Link href="/store" className="block group">
-                  <div className="relative aspect-square rounded-2xl overflow-hidden bg-ink-deep border border-bone/10 group-hover:border-lemon/40 transition-colors">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                    />
-                  </div>
-                  <div className="mt-4 flex items-baseline justify-between gap-4">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-bone-muted">
-                        {item.category}
-                      </p>
-                      <h3 className="mt-1 font-editorial text-2xl text-bone group-hover:text-lemon transition">
-                        {item.title}
-                      </h3>
+          {products.length === 0 ? (
+            <div className="rounded-lg bg-ink-surface border border-bone/10 p-7 text-sm text-bone-muted">
+              Official worship editions, vinyl, and ministry resources will be
+              available here soon.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {products.slice(0, 3).map((item, i) => (
+                <FadeIn key={item.id} delay={i * 0.08}>
+                  <Link href="/store" className="block group">
+                    <div className="relative aspect-square rounded-xl overflow-hidden bg-ink-deep border border-bone/10 group-hover:border-lemon/40 transition-colors">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                      />
                     </div>
-                    <span className="text-sm text-bone">
-                      ${item.price.toFixed(0)}
+                    <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <div>
+                        <p className="text-[10px] uppercase tracking-[0.22em] text-bone-muted">
+                          {item.category}
+                        </p>
+                        <h3 className="mt-1 font-editorial text-2xl text-bone group-hover:text-lemon transition">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <span className="text-sm text-bone">
+                        ${item.price.toFixed(0)}
+                      </span>
+                    </div>
+                  </Link>
+                </FadeIn>
+              ))}
+            </div>
+          )}
+
+          {/* Mobile Bottom Action */}
+          <div className="md:hidden mt-8">
+            <Link
+              href="/store"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-clementine text-ink px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
+            >
+              Visit Store
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 7: SPONSORSHIP & MINISTRY PARTNERSHIP
+      ===================================================================== */}
+      <section className="py-16 sm:py-28 lg:py-32 px-5 sm:px-10 bg-ink-deep border-t border-bone/10">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl mb-12">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-clementine font-medium mb-3">
+              Sponsorship &amp; Partnership
+            </p>
+            <h2 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-bone leading-[1.06]">
+              Partner With the Sound of Worship
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-bone-muted leading-relaxed">
+              Stand with Minister Aduragbemi Adekoya to sponsor free citywide
+              worship nights, live orchestral recordings, and global ministry
+              outreach.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                tier: "Worship Patron",
+                usd: 50,
+                period: "/ month",
+                desc: "Supports monthly devotionals, prayer outreach, and studio worship sessions.",
+              },
+              {
+                tier: "Gathering Sponsor",
+                usd: 250,
+                period: "/ event",
+                desc: "Helps underwrite free-admission worship nights and campus revival gatherings.",
+              },
+              {
+                tier: "Global Tour Partner",
+                usd: 1000,
+                period: "/ season",
+                desc: "Corporate & church partnership for international tours and live album recordings.",
+              },
+            ].map((sp, i) => (
+              <FadeIn
+                key={sp.tier}
+                delay={i * 0.08}
+                className="rounded-xl bg-ink border border-bone/12 hover:border-clementine/45 p-7 flex flex-col justify-between transition-colors"
+              >
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.26em] text-clementine font-medium">
+                    {sp.tier}
+                  </p>
+                  <p className="mt-3 font-editorial text-3xl sm:text-4xl text-bone">
+                    {formatPrice(sp.usd)}{" "}
+                    <span className="text-xs font-sans text-bone-muted">
+                      {sp.period}
                     </span>
-                  </div>
-                </Link>
+                  </p>
+                  <p className="mt-3 text-sm text-bone-muted leading-relaxed">
+                    {sp.desc}
+                  </p>
+                </div>
+
+                <button
+                  onClick={() =>
+                    setSponsorModal({
+                      open: true,
+                      tier: sp.tier,
+                      usd: sp.usd,
+                    })
+                  }
+                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-md border border-bone/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-bone hover:bg-clementine hover:border-clementine hover:text-ink transition cursor-pointer"
+                >
+                  Become a Sponsor
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
+
+      <PartnershipModal
+        open={sponsorModal.open}
+        onClose={() => setSponsorModal((p) => ({ ...p, open: false }))}
+        initialTier={sponsorModal.tier}
+        initialUsdAmount={sponsorModal.usd}
+      />
 
       {/* Cinema Modal */}
       {modalVideo && (

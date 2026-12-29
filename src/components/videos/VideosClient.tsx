@@ -23,19 +23,19 @@ export function VideosClient({ videos }: { videos: VideoItem[] }) {
     filter === "ALL" ? videos : videos.filter((v) => v.category === filter);
 
   return (
-    <div className="pt-36 pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
+    <div className="pt-28 sm:pt-36 pb-24 sm:pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
       <SectionHeading
         eyebrow="Videos & Ministrations"
         title="Live Worship & Official Videos"
         subtitle="Watch full live worship ministrations, official music videos, and intimate acoustic sessions."
       />
 
-      <div className="mt-10 flex flex-wrap gap-2 border-b border-bone/12 pb-6 mb-10">
+      <div className="mt-8 sm:mt-10 flex flex-nowrap overflow-x-auto gap-2 border-b border-bone/12 pb-5 mb-10 -mx-5 px-5 sm:mx-0 sm:px-0">
         {cats.map((c) => (
           <button
             key={c}
             onClick={() => setFilter(c)}
-            className={`px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition ${
+            className={`shrink-0 rounded-md px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition cursor-pointer ${
               filter === c
                 ? "bg-clementine text-ink font-semibold"
                 : "bg-ink-surface text-bone-muted border border-bone/12 hover:text-bone"
@@ -46,6 +46,20 @@ export function VideosClient({ videos }: { videos: VideoItem[] }) {
         ))}
       </div>
 
+      {filtered.length === 0 ? (
+        <div className="rounded-xl bg-ink-surface border border-bone/12 p-8 sm:p-12 text-center">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-clementine">
+            Live Worship Videos
+          </p>
+          <h2 className="mt-2 font-editorial text-3xl text-bone">
+            Worship Visuals Coming Soon
+          </h2>
+          <p className="mt-3 text-sm text-bone-muted max-w-md mx-auto leading-relaxed">
+            Full live worship ministrations, official music videos, and acoustic
+            sessions will appear here once published.
+          </p>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {filtered.map((vid, i) => (
           <FadeIn key={vid.id} delay={i * 0.06}>
@@ -81,6 +95,7 @@ export function VideosClient({ videos }: { videos: VideoItem[] }) {
           </FadeIn>
         ))}
       </div>
+      )}
 
       {active && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">

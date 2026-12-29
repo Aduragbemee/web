@@ -39,8 +39,8 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
     filter === "ALL" ? releases : releases.filter((r) => r.type === filter);
 
   return (
-    <div className="pt-36 pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <div className="pt-28 sm:pt-36 pb-24 sm:pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
         <SectionHeading
           eyebrow="Discography"
           title="Music & Worship Catalog"
@@ -48,20 +48,20 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
         />
         <Link
           href="/listening-party"
-          className="inline-flex items-center gap-2 px-5 py-3 border border-clementine/60 text-lemon text-xs uppercase tracking-[0.2em] hover:bg-clementine hover:text-ink transition shrink-0"
+          className="hidden md:inline-flex items-center gap-2 rounded-md px-5 py-3 border border-clementine/60 text-lemon text-xs uppercase tracking-[0.2em] hover:bg-clementine hover:text-ink transition shrink-0"
         >
           <Sparkles className="w-3.5 h-3.5" />
           Album Launch Party
         </Link>
       </div>
 
-      {/* Category Filter */}
-      <div className="flex flex-wrap gap-2 mb-12 border-b border-bone/12 pb-6">
+      {/* Category Filter — Single-Row Scrollable on Mobile */}
+      <div className="flex flex-nowrap overflow-x-auto gap-2 mb-10 border-b border-bone/12 pb-5 -mx-5 px-5 sm:mx-0 sm:px-0">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setFilter(cat)}
-            className={`px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition-colors ${
+            className={`shrink-0 rounded-md px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition-colors cursor-pointer ${
               filter === cat
                 ? "bg-clementine text-ink font-semibold"
                 : "bg-ink-surface text-bone-muted hover:text-bone border border-bone/12"
@@ -72,7 +72,21 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
         ))}
       </div>
 
-      {/* Releases List */}
+      {/* Releases List or Editorial Empty State */}
+      {filtered.length === 0 ? (
+        <div className="rounded-xl bg-ink-surface border border-bone/12 p-8 sm:p-12 text-center">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-clementine">
+            Discography
+          </p>
+          <h2 className="mt-2 font-editorial text-3xl text-bone">
+            New Worship Releases Coming Soon
+          </h2>
+          <p className="mt-3 text-sm text-bone-muted max-w-md mx-auto leading-relaxed">
+            Official albums, singles, and live worship recordings will appear
+            here as they are published.
+          </p>
+        </div>
+      ) : (
       <div className="space-y-16">
         {filtered.map((release) => {
           const queue: PlayerTrack[] = release.tracks.map((t) => ({
@@ -228,6 +242,18 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
             </FadeIn>
           );
         })}
+      </div>
+      )}
+
+      {/* Mobile Bottom Action */}
+      <div className="md:hidden mt-10">
+        <Link
+          href="/listening-party"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-md px-5 py-3.5 border border-clementine/60 text-lemon text-xs uppercase tracking-[0.2em] hover:bg-clementine hover:text-ink transition"
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          Album Launch Party
+        </Link>
       </div>
     </div>
   );

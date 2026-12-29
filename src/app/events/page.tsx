@@ -48,8 +48,8 @@ export default async function EventsPage() {
   }
 
   return (
-    <div className="pt-36 pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+    <div className="pt-28 sm:pt-36 pb-24 sm:pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
         <SectionHeading
           eyebrow="Tour & Ministrations"
           title="Upcoming Dates & Gatherings"
@@ -57,7 +57,7 @@ export default async function EventsPage() {
         />
         <Link
           href="/bookings"
-          className="inline-flex items-center gap-2 px-6 py-3.5 bg-clementine text-ink text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition shrink-0"
+          className="hidden md:inline-flex items-center gap-2 rounded-md px-6 py-3.5 bg-clementine text-ink text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition shrink-0"
         >
           Invite to Your City
           <ArrowUpRight className="w-4 h-4" />
@@ -126,6 +126,17 @@ export default async function EventsPage() {
             </FadeIn>
           );
         })}
+      </div>
+
+      {/* Mobile Bottom Action */}
+      <div className="md:hidden mt-8">
+        <Link
+          href="/bookings"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 bg-clementine text-ink text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
+        >
+          Invite to Your City
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
       </div>
     </div>
   );

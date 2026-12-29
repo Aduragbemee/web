@@ -169,16 +169,50 @@ model Booking {
 }
 
 model StoreProduct {
-  id          String   @id @default(cuid())
+  id          String           @id @default(cuid())
   title       String
-  category    String   @default("APPAREL") // APPAREL | MUSIC | BOOKS
+  category    String           @default("APPAREL") // APPAREL | MUSIC | BOOKS
   price       Float
   badge       String?
   image       String
   description String
-  inStock     Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  inStock     Boolean          @default(true)
+  orderItems  StoreOrderItem[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model StoreOrder {
+  id             String           @id @default(cuid())
+  orderNumber    String           @unique
+  customerName   String
+  email          String
+  phone          String
+  address        String
+  city           String
+  country        String
+  shippingMethod String           @default("STANDARD") // STANDARD | EXPRESS
+  subtotal       Float
+  shippingFee    Float
+  taxAmount      Float
+  totalAmount    Float
+  status         String           @default("PENDING") // PENDING | PAID | SHIPPED | DELIVERED | CANCELLED
+  notes          String?
+  items          StoreOrderItem[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model StoreOrderItem {
+  id           String       @id @default(cuid())
+  orderId      String
+  order        StoreOrder   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String
+  product      StoreProduct @relation(fields: [productId], references: [id])
+  productTitle String
+  unitPrice    Float
+  quantity     Int
+  lineTotal    Float
 }
 
 model PrayerRequest {
@@ -196,4 +230,21 @@ model NewsletterSubscriber {
   email     String   @unique
   name      String?
   createdAt DateTime @default(now())
+}
+
+model MinistryDonation {
+  id            String   @id @default(cuid())
+  referenceCode String   @unique
+  partnerName   String
+  email         String
+  phone         String?
+  tier          String
+  frequency     String   @default("MONTHLY") // MONTHLY | ONE_TIME
+  currency      String   @default("NGN") // NGN | USD | GBP | EUR
+  amount        Float
+  paymentMethod String   @default("PAYSTACK") // PAYSTACK | BANK_TRANSFER | CARD_INTERNATIONAL
+  status        String   @default("PENDING") // PENDING | COMPLETED
+  note          String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }

@@ -3,6 +3,7 @@ import "./globals.css";
 import { prisma } from "@/lib/prisma";
 import { AudioPlayerProvider } from "@/context/AudioPlayerContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { CurrencyProvider } from "@/context/CurrencyContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PersistentAudioBar } from "@/components/player/PersistentAudioBar";
@@ -33,7 +34,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -53,7 +54,8 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen bg-ink text-bone antialiased selection:bg-clementine/30 selection:text-bone">
         <ThemeProvider>
-          <AudioPlayerProvider>
+          <CurrencyProvider>
+            <AudioPlayerProvider>
             <SitePreloader />
             <Navbar artistName="Aduragbemeee" />
           <main className="min-h-screen">{children}</main>
@@ -71,8 +73,9 @@ export default async function RootLayout({
           />
           <PersistentAudioBar />
           <LaunchNotification />
-          <CookieConsent />
-        </AudioPlayerProvider>
+            <CookieConsent />
+          </AudioPlayerProvider>
+          </CurrencyProvider>
         </ThemeProvider>
       </body>
     </html>
