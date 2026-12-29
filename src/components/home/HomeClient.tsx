@@ -211,11 +211,32 @@ export function HomeClient({
                   delay: 0.42,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-6 text-lg sm:text-xl text-bone/85 max-w-lg leading-relaxed font-light"
+                className="mt-5 text-base sm:text-xl text-bone/85 max-w-lg leading-relaxed font-light"
               >
                 Aduragbemeee leads worship that creates an atmosphere for
                 intimacy with God.
               </motion.p>
+
+              {/* Mobile In-Story Portrait (Above Action Buttons) */}
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 1.0,
+                  delay: 0.48,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="lg:hidden mt-7"
+              >
+                <div className="relative aspect-4/5 rounded-lg overflow-hidden bg-ink-deep shadow-md border border-bone/10">
+                  <img
+                    src="/images/artist-portrait.jpg"
+                    alt="Minister Aduragbemi Adekoya"
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-ink/45 via-transparent to-transparent" />
+                </div>
+              </motion.div>
 
               {/* User-Centric Primary Actions — Balanced Mobile Grid + Desktop Row */}
               <motion.div
@@ -325,7 +346,7 @@ export function HomeClient({
               </motion.div>
             </motion.div>
 
-            {/* Right: Parallax Tight-Cropped Portrait (Unobstructed) */}
+            {/* Right: Desktop Parallax Portrait (Unobstructed) */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -335,7 +356,7 @@ export function HomeClient({
                 ease: [0.22, 1, 0.36, 1],
               }}
               style={{ y: portraitY }}
-              className="lg:col-span-5"
+              className="hidden lg:block lg:col-span-5"
             >
               <div className="relative aspect-4/5 sm:aspect-3/4 rounded-lg overflow-hidden bg-ink-deep shadow-md border border-bone/10">
                 <motion.img
@@ -790,8 +811,8 @@ export function HomeClient({
       {/* =====================================================================
           SECTION 5: SPLIT-STAGE GATHERINGS & MINISTRATIONS
       ===================================================================== */}
-      <section className="py-28 sm:py-36 px-6 sm:px-10 bg-ink-deep border-y border-bone/8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+      <section className="py-16 sm:py-28 lg:py-36 px-5 sm:px-10 bg-ink-deep border-y border-bone/8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-32">
             <p className="text-[11px] uppercase tracking-[0.3em] text-clementine mb-3">
               Gatherings
@@ -803,72 +824,96 @@ export function HomeClient({
               Live worship nights, church ministrations, and international
               gatherings.
             </p>
-            <div className="mt-8 flex flex-col gap-3">
+            <div className="hidden lg:flex mt-8 flex-col gap-3">
               <Link
                 href="/events"
-                className="inline-flex items-center justify-center rounded-full bg-bone text-ink px-6 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-lemon transition"
+                className="inline-flex items-center justify-center rounded-md bg-bone text-ink px-6 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-lemon transition"
               >
                 Full Schedule
               </Link>
               <Link
                 href="/bookings"
-                className="inline-flex items-center justify-center rounded-full border border-bone/20 px-6 py-3.5 text-xs uppercase tracking-[0.22em] text-bone hover:border-clementine hover:text-clementine transition"
+                className="inline-flex items-center justify-center rounded-md border border-bone/20 px-6 py-3.5 text-xs uppercase tracking-[0.22em] text-bone hover:border-clementine hover:text-clementine transition"
               >
                 Invite to Your City
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-8 divide-y divide-bone/10 border-y border-bone/10">
-            {events.slice(0, 4).map((ev, i) => {
-              const dt = new Date(ev.date);
-              return (
-                <FadeIn
-                  key={ev.id}
-                  delay={i * 0.06}
-                  className="py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
-                >
-                  <div className="flex items-baseline gap-8">
-                    <div className="w-24 shrink-0">
-                      <span className="font-editorial text-4xl text-bone">
-                        {dt.toLocaleDateString("en-US", { day: "2-digit" })}
-                      </span>
-                      <span className="ml-2 text-xs uppercase tracking-[0.2em] text-glow">
-                        {dt.toLocaleDateString("en-US", { month: "short" })}
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="font-editorial text-2xl sm:text-3xl text-bone">
-                        {ev.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs text-bone-muted flex flex-wrap items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-clementine" />
-                        <span>
-                          {ev.city}, {ev.country}
-                        </span>
-                        <span>·</span>
-                        <span>{ev.venue}</span>
-                      </p>
-                    </div>
-                  </div>
+          <div className="lg:col-span-8">
+            {events.length === 0 ? (
+              <div className="rounded-lg bg-ink border border-bone/10 p-7 text-sm text-bone-muted">
+                New worship gatherings and tour dates will be announced soon.
+              </div>
+            ) : (
+              <div className="divide-y divide-bone/10 border-y border-bone/10">
+                {events.slice(0, 4).map((ev, i) => {
+                  const dt = new Date(ev.date);
+                  return (
+                    <FadeIn
+                      key={ev.id}
+                      delay={i * 0.06}
+                      className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    >
+                      <div className="flex items-baseline gap-6 sm:gap-8">
+                        <div className="w-20 sm:w-24 shrink-0">
+                          <span className="font-editorial text-3xl sm:text-4xl text-bone">
+                            {dt.toLocaleDateString("en-US", { day: "2-digit" })}
+                          </span>
+                          <span className="ml-2 text-xs uppercase tracking-[0.2em] text-glow">
+                            {dt.toLocaleDateString("en-US", { month: "short" })}
+                          </span>
+                        </div>
+                        <div>
+                          <h3 className="font-editorial text-2xl sm:text-3xl text-bone">
+                            {ev.title}
+                          </h3>
+                          <p className="mt-1.5 text-xs text-bone-muted flex flex-wrap items-center gap-2">
+                            <MapPin className="w-3.5 h-3.5 text-clementine shrink-0" />
+                            <span>
+                              {ev.city}, {ev.country}
+                            </span>
+                            <span>·</span>
+                            <span>{ev.venue}</span>
+                          </p>
+                        </div>
+                      </div>
 
-                  <div className="shrink-0">
-                    {ev.status === "SOLD_OUT" ? (
-                      <span className="inline-block rounded-full px-5 py-2 text-[10px] uppercase tracking-[0.22em] border border-bone/15 text-bone-muted">
-                        Full
-                      </span>
-                    ) : (
-                      <Link
-                        href={ev.ticketUrl || "/bookings"}
-                        className="inline-block rounded-full px-5 py-2 text-[10px] uppercase tracking-[0.22em] border border-bone/25 text-bone hover:bg-clementine hover:border-clementine hover:text-ink transition"
-                      >
-                        {ev.status === "FREE_RSVP" ? "RSVP" : "Attend"}
-                      </Link>
-                    )}
-                  </div>
-                </FadeIn>
-              );
-            })}
+                      <div className="shrink-0">
+                        {ev.status === "SOLD_OUT" ? (
+                          <span className="inline-block rounded-md px-5 py-2 text-[10px] uppercase tracking-[0.22em] border border-bone/15 text-bone-muted">
+                            Full
+                          </span>
+                        ) : (
+                          <Link
+                            href={ev.ticketUrl || "/bookings"}
+                            className="inline-block rounded-md px-5 py-2 text-[10px] uppercase tracking-[0.22em] border border-bone/25 text-bone hover:bg-clementine hover:border-clementine hover:text-ink transition"
+                          >
+                            {ev.status === "FREE_RSVP" ? "RSVP" : "Attend"}
+                          </Link>
+                        )}
+                      </div>
+                    </FadeIn>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Mobile Bottom Actions */}
+            <div className="lg:hidden mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <Link
+                href="/events"
+                className="inline-flex items-center justify-center rounded-md bg-bone text-ink px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-lemon transition"
+              >
+                Full Schedule
+              </Link>
+              <Link
+                href="/bookings"
+                className="inline-flex items-center justify-center rounded-md border border-bone/20 px-6 py-3.5 text-xs uppercase tracking-[0.2em] text-bone hover:border-clementine hover:text-clementine transition"
+              >
+                Invite to Your City
+              </Link>
+            </div>
           </div>
         </div>
       </section>
