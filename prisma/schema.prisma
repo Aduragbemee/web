@@ -1,0 +1,199 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("AGENCY_ADMIN") // AGENCY_ADMIN | ARTIST_MANAGER
+  createdAt    DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorEmail String
+  actorRole  String
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  createdAt  DateTime @default(now())
+}
+
+model SiteSettings {
+  id                String   @id @default("singleton")
+  artistName        String   @default("AduragbemeeSings")
+  heroTitle         String   @default("Sound of Heaven. Crafted in Worship.")
+  heroSubtitle      String   @default("Contemporary Gospel Minister, Songwriter & Worship Leader carrying an authentic sound of revival across nations.")
+  heroCtaLabel      String   @default("Listen to Latest Release")
+  announcementText  String   @default("NEW ALBUM 'CROWN OF MERCY (LIVE)' — EXCLUSIVE LISTENING PARTY & WORLDWIDE RELEASE")
+  announcementLink  String   @default("/listening-party")
+  showAnnouncement  Boolean  @default(true)
+  spotifyUrl        String   @default("https://open.spotify.com")
+  appleMusicUrl     String   @default("https://music.apple.com")
+  youtubeUrl        String   @default("https://youtube.com")
+  audiomackUrl      String   @default("https://audiomack.com")
+  instagramUrl      String   @default("https://instagram.com")
+  bookingEmail      String   @default("bookings@aduragbemeesings.com")
+  managementName    String   @default("0906 Technologies")
+  updatedAt         DateTime @updatedAt
+}
+
+model Release {
+  id               String           @id @default(cuid())
+  slug             String           @unique
+  title            String
+  type             String           @default("ALBUM") // ALBUM | EP | SINGLE | LIVE
+  releaseYear      Int
+  coverImage       String
+  description      String
+  scriptureRef     String?
+  isFeatured       Boolean          @default(false)
+  isPreSave        Boolean          @default(false)
+  preSaveUrl       String?
+  spotifyUrl       String?
+  appleMusicUrl    String?
+  youtubeUrl       String?
+  audiomackUrl     String?
+  tracks           Track[]
+  listeningParties ListeningParty[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+}
+
+model Track {
+  id          String  @id @default(cuid())
+  releaseId   String
+  release     Release @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+  trackNumber Int
+  title       String
+  duration    String
+  audioUrl    String?
+  lyrics      String?
+  storyNote   String?
+}
+
+model ListeningParty {
+  id             String                  @id @default(cuid())
+  slug           String                  @unique
+  title          String
+  subtitle       String
+  releaseId      String?
+  release        Release?                @relation(fields: [releaseId], references: [id], onDelete: SetNull)
+  scheduledAt    DateTime
+  status         String                  @default("UPCOMING") // UPCOMING | LIVE | ENDED
+  coverImage     String
+  streamEmbedUrl String?
+  hostMessage    String
+  capacity       Int                     @default(500)
+  rsvps          ListeningPartyRsvp[]
+  messages       ListeningPartyMessage[]
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+}
+
+model ListeningPartyRsvp {
+  id               String         @id @default(cuid())
+  listeningPartyId String
+  listeningParty   ListeningParty @relation(fields: [listeningPartyId], references: [id], onDelete: Cascade)
+  fullName         String
+  email            String
+  city             String?
+  passCode         String         @unique
+  createdAt        DateTime       @default(now())
+}
+
+model ListeningPartyMessage {
+  id               String         @id @default(cuid())
+  listeningPartyId String
+  listeningParty   ListeningParty @relation(fields: [listeningPartyId], references: [id], onDelete: Cascade)
+  authorName       String
+  message          String
+  type             String         @default("COMMENT") // COMMENT | PRAYER | AMEN
+  createdAt        DateTime       @default(now())
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  date        DateTime
+  city        String
+  country     String
+  venue       String
+  category    String   @default("WORSHIP_NIGHT") // CONCERT | WORSHIP_NIGHT | CONFERENCE | INTERNATIONAL
+  status      String   @default("TICKETS") // TICKETS | FREE_RSVP | SOLD_OUT
+  ticketUrl   String?
+  isFeatured  Boolean  @default(false)
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Video {
+  id          String   @id @default(cuid())
+  title       String
+  youtubeId   String
+  category    String   @default("LIVE_WORSHIP") // LIVE_WORSHIP | OFFICIAL_VIDEO | SESSION
+  duration    String
+  venue       String?
+  thumbnail   String?
+  isFeatured  Boolean  @default(false)
+  publishedAt DateTime @default(now())
+}
+
+model Booking {
+  id                 String   @id @default(cuid())
+  referenceCode      String   @unique
+  organizationName   String
+  contactName        String
+  email              String
+  phone              String
+  eventType          String
+  eventDate          String
+  city               String
+  country            String
+  expectedAttendance String
+  ticketingType      String
+  details            String
+  status             String   @default("PENDING") // PENDING | REVIEWING | CONFIRMED | DECLINED
+  adminNotes         String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model StoreProduct {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   @default("APPAREL") // APPAREL | MUSIC | BOOKS
+  price       Float
+  badge       String?
+  image       String
+  description String
+  inStock     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PrayerRequest {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?
+  category  String   @default("PRAYER") // PRAYER | TESTIMONY
+  message   String
+  isPublic  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+}
