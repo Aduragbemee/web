@@ -7,7 +7,6 @@ import { Play, Pause, MapPin, ArrowUpRight, X, Calendar } from "lucide-react";
 import { useAudioPlayer, PlayerTrack } from "@/context/AudioPlayerContext";
 import { FadeIn } from "@/components/ui";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { useCurrency } from "@/context/CurrencyContext";
 import { PartnershipModal } from "@/components/ui/PartnershipModal";
 import {
   SpotifyIcon,
@@ -89,7 +88,6 @@ export function HomeClient({
   products,
 }: HomeProps) {
   const { currentTrack, isPlaying, playTrack, togglePlay } = useAudioPlayer();
-  const { formatPrice } = useCurrency();
   const [sponsorModal, setSponsorModal] = useState<{
     open: boolean;
     tier: string;
