@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { coreApi } from "@/lib/core-api";
 
 const newsletterSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -16,6 +17,17 @@ export async function POST(req: Request) {
         { error: parsed.error.issues[0]?.message || "Invalid email" },
         { status: 400 }
       );
+    }
+
+    try {
+      await coreApi.subscribeNewsletter({
+        email: parsed.data.email.toLowerCase(),
+        full_name: parsed.data.name,
+        source: "web_newsletter",
+      });
+      return NextResponse.json({ success: true, source: "core-api" });
+    } catch (coreErr) {
+      console.warn("Go core-api newsletter forward failed, falling back to local Prisma:", coreErr);
     }
 
     await prisma.newsletterSubscriber.upsert({

@@ -2,14 +2,50 @@ import React from "react";
 import Link from "next/link";
 import { MapPin, Calendar, ArrowUpRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { coreApi } from "@/lib/core-api";
 import { FadeIn, SectionHeading } from "@/components/ui/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
 export default async function EventsPage() {
-  const events = await prisma.event.findMany({
-    orderBy: { date: "asc" },
-  });
+  let events: Array<{
+    id: string;
+    title: string;
+    category: string;
+    date: Date;
+    city: string;
+    country: string;
+    venue: string;
+    description: string | null;
+    status: string;
+    ticketUrl: string | null;
+  }> = [];
+
+  try {
+    const coreRes = await coreApi.listEvents(1, 50);
+    if (Array.isArray(coreRes.data) && coreRes.data.length > 0) {
+      events = coreRes.data.map((ev) => ({
+        id: ev.id,
+        title: ev.title,
+        category: "LIVE_EVENT",
+        date: new Date(ev.event_date),
+        city: ev.city,
+        country: ev.country,
+        venue: ev.venue_name,
+        description: ev.description || null,
+        status: ev.status === "sold_out" ? "SOLD_OUT" : "TICKETS_AVAILABLE",
+        ticketUrl: ev.ticket_url || null,
+      }));
+    }
+  } catch {
+    // Fallback to local Prisma below
+  }
+
+  if (events.length === 0) {
+    events = await prisma.event.findMany({
+      orderBy: { date: "asc" },
+    });
+  }
 
   return (
     <div className="pt-36 pb-28 px-5 sm:px-8 max-w-7xl mx-auto">

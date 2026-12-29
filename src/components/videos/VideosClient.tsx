@@ -25,7 +25,7 @@ export function VideosClient({ videos }: { videos: VideoItem[] }) {
   return (
     <div className="pt-36 pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
       <SectionHeading
-        eyebrow="Visuals & Ministrations"
+        eyebrow="Videos & Ministrations"
         title="Live Worship & Official Videos"
         subtitle="Watch full live worship ministrations, official music videos, and intimate acoustic sessions."
       />

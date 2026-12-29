@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { coreApi } from "@/lib/core-api";
 
 const rsvpSchema = z.object({
   listeningPartyId: z.string().min(1),
@@ -22,6 +23,17 @@ export async function POST(req: Request) {
 
     const randomCode = Math.floor(1000 + Math.random() * 9000);
     const passCode = `AGS-LP-${randomCode}`;
+
+    // Sync RSVP attendee into Go core-api fan club (non-blocking)
+    try {
+      await coreApi.subscribeNewsletter({
+        email: parsed.data.email.toLowerCase(),
+        full_name: parsed.data.fullName,
+        source: "listening_party_rsvp",
+      });
+    } catch (coreErr) {
+      console.warn("Go core-api RSVP subscriber sync skipped:", coreErr);
+    }
 
     const rsvp = await prisma.listeningPartyRsvp.create({
       data: {

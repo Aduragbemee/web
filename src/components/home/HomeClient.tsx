@@ -714,7 +714,7 @@ export function HomeClient({
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.3em] text-glow mb-3">
-                  Live Worship Visuals
+                  Live Worship Videos
                 </p>
                 <h2 className="font-editorial text-4xl sm:text-6xl font-normal text-bone">
                   Held Moments in Worship
@@ -724,7 +724,7 @@ export function HomeClient({
                 href="/videos"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-bone/70 hover:text-lemon transition"
               >
-                All Visuals
+                All Videos
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>

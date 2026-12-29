@@ -13,18 +13,18 @@ export function Card({
   children: React.ReactNode;
 }) {
   const variants = {
-    default: "bg-[#111115] border border-[#D4AF37]/16",
-    glass:
-      "bg-[#111115]/75 backdrop-blur-xl border border-[#D4AF37]/20 shadow-[0_20px_50px_rgba(0,0,0,0.45)]",
-    gold: "bg-gradient-to-br from-[#17130A] via-[#111115] to-[#09090B] border border-[#D4AF37]/35",
+    default: "bg-ink-surface border border-bone/12",
+    glass: "glass-panel",
+    gold: "bg-ink-surface border border-clementine/35",
   };
 
   return (
     <div
       className={cn(
+        "rounded-xl",
         variants[variant],
         interactive &&
-          "transition-all duration-500 hover:border-[#D4AF37]/50 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.5)]",
+          "transition-all duration-300 hover:border-clementine/50",
         className
       )}
     >
@@ -43,16 +43,16 @@ export function Badge({
   children: React.ReactNode;
 }) {
   const styles = {
-    gold: "bg-[#D4AF37]/12 border border-[#D4AF37]/35 text-[#E8D08B]",
-    solid: "bg-[#D4AF37] text-[#09090B] font-semibold",
-    muted: "bg-white/5 border border-white/10 text-[#A19E95]",
-    live: "bg-[#D4AF37]/20 border border-[#D4AF37]/60 text-[#F5E6B3]",
+    gold: "bg-clementine/12 border border-clementine/35 text-clementine",
+    solid: "bg-clementine text-ink font-semibold",
+    muted: "bg-ink-deep border border-bone/12 text-bone-muted",
+    live: "bg-clementine/20 border border-clementine/60 text-clementine",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 px-3 py-1 text-[10px] uppercase tracking-[0.22em]",
+        "inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-[10px] uppercase tracking-[0.22em]",
         styles[variant],
         className
       )}

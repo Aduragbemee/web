@@ -18,13 +18,11 @@ export function Eyebrow({
         className
       )}
     >
-      <span className="h-px w-8 bg-gradient-to-r from-[#D4AF37] to-[#D4AF37]/30" />
-      <span className="text-[11px] uppercase tracking-[0.28em] text-[#E8D08B] font-medium">
+      <span className="h-px w-8 bg-clementine/70" />
+      <span className="text-[11px] uppercase tracking-[0.28em] text-clementine font-medium">
         {children}
       </span>
-      {align === "center" && (
-        <span className="h-px w-8 bg-gradient-to-l from-[#D4AF37] to-[#D4AF37]/30" />
-      )}
+      {align === "center" && <span className="h-px w-8 bg-clementine/70" />}
     </div>
   );
 }
@@ -39,7 +37,7 @@ export function DisplayHeading({
   return (
     <h1
       className={cn(
-        "font-editorial font-medium tracking-[-0.02em] text-[#F5F2EB] leading-[1.02]",
+        "font-editorial font-medium tracking-[-0.02em] text-bone leading-[1.02]",
         "text-[clamp(2.75rem,6.5vw,5.5rem)]",
         className
       )}
@@ -70,7 +68,7 @@ export function Heading({
   return (
     <Tag
       className={cn(
-        "font-editorial font-medium tracking-[-0.015em] text-[#F5F2EB]",
+        "font-editorial font-medium tracking-[-0.015em] text-bone",
         sizes[size],
         className
       )}
@@ -90,7 +88,7 @@ export function LeadText({
   return (
     <p
       className={cn(
-        "text-base sm:text-lg text-[#D5D1C8] font-light leading-relaxed max-w-2xl",
+        "text-base sm:text-lg text-bone-muted font-light leading-relaxed max-w-2xl",
         className
       )}
     >
@@ -109,7 +107,7 @@ export function ScriptureQuote({
   return (
     <blockquote
       className={cn(
-        "border-l-2 border-[#D4AF37]/70 pl-4 font-editorial italic text-lg sm:text-xl text-[#E8D08B] leading-relaxed",
+        "border-l-2 border-clementine/70 pl-4 font-editorial italic text-lg sm:text-xl text-bone/90 leading-relaxed",
         className
       )}
     >

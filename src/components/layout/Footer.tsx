@@ -123,7 +123,7 @@ export function Footer({
               </li>
               <li>
                 <Link href="/videos" className="hover:text-lemon transition">
-                  Live Visuals
+                  Live Videos
                 </Link>
               </li>
               <li>
@@ -168,6 +168,11 @@ export function Footer({
               <li>
                 <Link href="/about" className="hover:text-lemon transition">
                   Biography &amp; EPK
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-lemon transition">
+                  Contact &amp; Press
                 </Link>
               </li>
               <li>

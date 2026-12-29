@@ -37,9 +37,9 @@ export function Section({
   children: React.ReactNode;
 }) {
   const tones = {
-    obsidian: "bg-[#09090B]",
-    charcoal: "bg-[#0D0D12]",
-    gradient: "bg-gradient-to-b from-[#0D0D12] via-[#12100B] to-[#09090B]",
+    obsidian: "bg-ink",
+    charcoal: "bg-ink-deep",
+    gradient: "bg-ink-surface",
   };
   const paddings = {
     sm: "py-14",
@@ -51,7 +51,7 @@ export function Section({
       className={cn(
         tones[tone],
         paddings[spacing],
-        bordered && "border-t border-white/[0.06]",
+        bordered && "border-t border-bone/10",
         className
       )}
     >

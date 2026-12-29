@@ -1,30 +1,98 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { coreApi } from "@/lib/core-api";
 
 const bookingSchema = z.object({
-  organizationName: z.string().min(2, "Organization or church name is required"),
-  contactName: z.string().min(2, "Contact person is required"),
-  email: z.string().email("Valid email address is required"),
-  phone: z.string().min(6, "Phone number is required"),
-  eventType: z.string().min(2, "Event type is required"),
-  eventDate: z.string().min(4, "Event date is required"),
-  city: z.string().min(2, "City is required"),
-  country: z.string().min(2, "Country is required"),
-  expectedAttendance: z.string().min(1, "Expected attendance is required"),
-  ticketingType: z.string().min(2, "Ticketing type is required"),
-  details: z.string().min(10, "Please share brief details about the event"),
+  organizationName: z
+    .string()
+    .trim()
+    .min(2, "Please enter the church or organization name."),
+  contactName: z
+    .string()
+    .trim()
+    .min(2, "Please enter the primary contact person's name."),
+  email: z.string().trim().email("Please enter a valid email address."),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Please enter a valid phone or WhatsApp number.")
+    .regex(/^[+\d\s().-]+$/, "Phone number contains invalid characters."),
+  eventType: z.enum([
+    "Church Service",
+    "Concert / Worship Night",
+    "Conference / Convention",
+    "International Tour",
+    "Private / Special Event",
+  ]),
+  eventDate: z
+    .string()
+    .trim()
+    .min(4, "Please select a proposed event date.")
+    .refine((val) => {
+      const parsed = new Date(val);
+      if (Number.isNaN(parsed.getTime())) return false;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return parsed >= today;
+    }, "Event date must be today or a future date."),
+  city: z.string().trim().min(2, "Please enter the event city."),
+  country: z.string().trim().min(2, "Please enter the event country."),
+  expectedAttendance: z
+    .string()
+    .trim()
+    .min(1, "Please provide an estimated attendance."),
+  ticketingType: z.enum([
+    "Free Entry",
+    "Ticketed Event",
+    "Registration Required",
+  ]),
+  details: z
+    .string()
+    .trim()
+    .min(15, "Please share at least 15 characters describing the event vision."),
 });
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
     const parsed = bookingSchema.safeParse(body);
+
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Validation failed", issues: parsed.error.flatten().fieldErrors },
+        {
+          error: "Please review the highlighted fields below.",
+          fieldErrors: parsed.error.flatten().fieldErrors,
+        },
         { status: 400 }
       );
+    }
+
+    // Forward to Go core-api first; fall back to local Prisma if core-api is offline
+    try {
+      const eventDateISO = new Date(parsed.data.eventDate).toISOString().slice(0, 10);
+      const coreRes = await coreApi.submitBooking({
+        inquiry_type: "booking",
+        full_name: parsed.data.contactName,
+        email: parsed.data.email.toLowerCase(),
+        phone: parsed.data.phone,
+        organization: parsed.data.organizationName,
+        event_date: eventDateISO,
+        event_location: `${parsed.data.city}, ${parsed.data.country}`,
+        budget_range: `${parsed.data.ticketingType} | Est. Attendance: ${parsed.data.expectedAttendance}`,
+        message: `[${parsed.data.eventType}] ${parsed.data.details}`,
+      });
+      return NextResponse.json(
+        {
+          success: true,
+          referenceCode: coreRes.data.reference_code,
+          id: coreRes.data.id,
+          source: "core-api",
+        },
+        { status: 201 }
+      );
+    } catch (coreErr) {
+      console.warn("Go core-api booking forward failed, falling back to local Prisma:", coreErr);
     }
 
     const randomNum = Math.floor(1000 + Math.random() * 9000);
@@ -33,6 +101,7 @@ export async function POST(req: Request) {
     const booking = await prisma.booking.create({
       data: {
         ...parsed.data,
+        email: parsed.data.email.toLowerCase(),
         referenceCode,
       },
     });
@@ -48,7 +117,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("Booking submission error:", err);
     return NextResponse.json(
-      { error: "Unable to submit booking request" },
+      { error: "Unable to submit booking request right now. Please try again." },
       { status: 500 }
     );
   }

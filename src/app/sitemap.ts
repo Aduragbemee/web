@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ministry",
     "/store",
     "/about",
+    "/contact",
     "/bookings",
     "/listening-party",
     "/privacy",
