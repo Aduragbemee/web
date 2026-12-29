@@ -629,69 +629,83 @@ export function HomeClient({
       )}
 
       {/* =====================================================================
-          SECTION 3: BONE (#F3EEE3) LIGHT EDITORIAL MINISTRY SECTION
+          SECTION 3: BONE (#F3EEE3) LIGHT EDITORIAL MINISTRY STORY
       ===================================================================== */}
       <section className="py-16 sm:py-28 lg:py-36 px-5 sm:px-10 bg-bone text-ink">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            {/* Left: Narrative + In-Content Worship Image */}
             <FadeIn className="lg:col-span-5">
-              <p className="text-[11px] uppercase tracking-[0.3em] text-clementine font-semibold mb-4">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-clementine font-semibold mb-3">
                 The Ministry
               </p>
               <h2 className="font-editorial text-4xl sm:text-5xl lg:text-6xl text-ink leading-[1.06] tracking-tight">
                 Worship That Draws Hearts Into{" "}
                 <span className="italic text-clementine">His Presence.</span>
               </h2>
-              <p className="mt-6 text-base text-ink/75 leading-relaxed">
+              <p className="mt-5 text-base text-ink/75 leading-relaxed">
                 Minister Aduragbemi Adekoya (Aduragbemeee) is a gospel minister,
                 worship leader, and songwriter dedicated to cultivating spaces
                 where believers encounter God in truth, stillness, and devotion.
               </p>
-              <div className="mt-10 flex flex-wrap gap-4">
+
+              {/* In-Content Editorial Photography */}
+              <div className="mt-8 rounded-lg overflow-hidden border border-ink/10 shadow-sm">
+                <img
+                  src="/images/hero-stage.jpg"
+                  alt="Aduragbemeee live worship ministration"
+                  className="w-full aspect-16/10 object-cover"
+                />
+              </div>
+            </FadeIn>
+
+            {/* Right: 3 Ministry Expressions + Bottom Action Buttons */}
+            <div className="lg:col-span-7 flex flex-col justify-between">
+              <div className="divide-y divide-ink/12 border-y border-ink/12">
+                {[
+                  {
+                    title: "Live Worship & Ministrations",
+                    desc: "Leading corporate worship across churches, conferences, and intimate worship gatherings.",
+                  },
+                  {
+                    title: "Songwriting & Recordings",
+                    desc: "Scripture-rooted worship songs crafted for both personal devotion and the global church.",
+                  },
+                  {
+                    title: "Prayer & Community",
+                    desc: "Partnering with believers through devotionals, prayer requests, and shared testimonies of grace.",
+                  },
+                ].map((item, idx) => (
+                  <FadeIn
+                    key={item.title}
+                    delay={idx * 0.08}
+                    className="py-6 sm:py-7"
+                  >
+                    <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm sm:text-base text-ink/70 leading-relaxed max-w-xl">
+                      {item.desc}
+                    </p>
+                  </FadeIn>
+                ))}
+              </div>
+
+              {/* Action Buttons Anchored at the Bottom of the Story */}
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-3 sm:gap-4">
                 <Link
                   href="/about"
-                  className="rounded-full bg-ink text-bone px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-medium hover:bg-clementine hover:text-ink transition"
+                  className="inline-flex items-center justify-center rounded-md bg-ink text-bone px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-clementine hover:text-ink transition"
                 >
                   Biography &amp; EPK
                 </Link>
                 <Link
                   href="/ministry"
-                  className="rounded-full border border-ink/25 text-ink px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-medium hover:bg-ink hover:text-bone transition"
+                  className="inline-flex items-center justify-center rounded-md border border-ink/25 text-ink px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-ink hover:text-bone transition"
                 >
                   Devotionals &amp; Prayer
                 </Link>
               </div>
-            </FadeIn>
-
-            {/* 3 Dignified Ministry Expressions */}
-            <div className="lg:col-span-7 divide-y divide-ink/12 border-y border-ink/12 lg:mt-4">
-              {[
-                {
-                  title: "Live Worship & Ministrations",
-                  desc: "Leading corporate worship across churches, conferences, and intimate worship gatherings.",
-                },
-                {
-                  title: "Songwriting & Recordings",
-                  desc: "Scripture-rooted worship songs crafted for both personal devotion and the global church.",
-                },
-                {
-                  title: "Prayer & Community",
-                  desc: "Partnering with believers through devotionals, prayer requests, and shared testimonies of grace.",
-                },
-              ].map((item, idx) => (
-                <FadeIn
-                  key={item.title}
-                  delay={idx * 0.08}
-                  className="py-7"
-                >
-                  <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm sm:text-base text-ink/70 leading-relaxed max-w-xl">
-                    {item.desc}
-                  </p>
-                </FadeIn>
-              ))}
             </div>
           </div>
         </div>
