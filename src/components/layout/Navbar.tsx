@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { CommunicationModal } from "@/components/ui/CommunicationModal";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { CurrencySelector } from "@/components/ui/CurrencySelector";
 
 interface NavbarProps {
   artistName: string;
@@ -101,6 +102,7 @@ export function Navbar({ artistName: _artistName }: NavbarProps) {
 
               {/* Right Controls — Clean, Uncrowded */}
               <div className="flex items-center gap-2.5">
+                <CurrencySelector className="hidden sm:block py-2 text-[11px]" />
                 <ThemeToggle />
 
                 {!scrolled && (

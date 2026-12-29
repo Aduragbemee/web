@@ -36,7 +36,7 @@ export function PartnershipModal({
 
   useEffect(() => {
     if (open) {
-      setAmount(String(convert(initialUsdAmount)));
+      setAmount(initialUsdAmount > 0 ? String(convert(initialUsdAmount)) : "");
       setStatus("idle");
       setErrorMsg("");
     }
@@ -189,7 +189,8 @@ export function PartnershipModal({
                         min="1"
                         value={amount}
                         onChange={(e) => setAmount(e.target.value)}
-                        className="w-full rounded-md bg-ink-deep border border-bone/15 px-4 py-2.5 text-sm text-bone focus:outline-none focus:border-clementine"
+                        placeholder="Enter amount"
+                        className="w-full rounded-md bg-ink-deep border border-bone/15 px-4 py-2.5 text-sm text-bone placeholder:text-bone-muted/60 focus:outline-none focus:border-clementine"
                       />
                     </div>
                   </div>
@@ -256,9 +257,11 @@ export function PartnershipModal({
                   >
                     {status === "loading"
                       ? "Initializing Payment..."
-                      : `Complete Partnership · ${symbol}${Number(
-                          amount || 0
-                        ).toLocaleString()}`}
+                      : Number(amount) > 0
+                      ? `Complete Partnership · ${symbol}${Number(
+                          amount
+                        ).toLocaleString()}`
+                      : "Complete Partnership"}
                   </button>
 
                   <p className="text-[11px] text-bone-muted flex items-center justify-center gap-1.5">

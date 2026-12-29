@@ -283,23 +283,32 @@ export function StoreClient({ products }: { products: Product[] }) {
         </div>
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
-            { label: "Seed Partner", usd: 25 },
-            { label: "Worship Builder", usd: 100 },
-            { label: "Revival Patron", usd: 250 },
+            {
+              label: "Seed Partner",
+              desc: "Sow willingly toward monthly devotionals, prayer outreach, and studio worship sessions.",
+            },
+            {
+              label: "Worship Builder",
+              desc: "Support free-admission citywide worship nights and campus revival gatherings.",
+            },
+            {
+              label: "Revival Patron",
+              desc: "Stand with the ministry in funding live orchestral recordings and global missions.",
+            },
           ].map((tier) => (
             <div
               key={tier.label}
               className="rounded-lg p-6 bg-ink-deep/80 border border-bone/12 hover:border-clementine/60 transition flex flex-col justify-between"
             >
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-bone-muted">
-                  {tier.label}
+                <p className="text-[10px] uppercase tracking-[0.24em] text-clementine font-medium">
+                  Partnership
                 </p>
-                <p className="mt-2 font-editorial text-3xl text-lemon">
-                  {formatPrice(tier.usd)}{" "}
-                  <span className="text-xs font-sans text-bone-muted">
-                    / mo
-                  </span>
+                <h3 className="mt-2 font-editorial text-2xl sm:text-3xl text-bone">
+                  {tier.label}
+                </h3>
+                <p className="mt-2.5 text-xs text-bone-muted leading-relaxed">
+                  {tier.desc}
                 </p>
               </div>
               <button
@@ -307,7 +316,7 @@ export function StoreClient({ products }: { products: Product[] }) {
                   setPartnerModal({
                     open: true,
                     tier: tier.label,
-                    usd: tier.usd,
+                    usd: 0,
                   })
                 }
                 className="mt-6 w-full rounded-md border border-bone/20 py-2.5 text-xs uppercase tracking-[0.2em] text-bone hover:bg-clementine hover:border-clementine hover:text-ink transition cursor-pointer"
@@ -390,23 +399,23 @@ export function StoreClient({ products }: { products: Product[] }) {
                   <div className="rounded-lg bg-ink-surface border border-bone/12 p-5 text-xs space-y-2 text-left">
                     <div className="flex justify-between text-bone-muted">
                       <span>Subtotal</span>
-                      <span>${receipt.subtotal.toFixed(2)}</span>
+                      <span>{formatPrice(receipt.subtotal)}</span>
                     </div>
                     <div className="flex justify-between text-bone-muted">
                       <span>Shipping</span>
                       <span>
                         {receipt.shippingFee === 0
                           ? "FREE"
-                          : `$${receipt.shippingFee.toFixed(2)}`}
+                          : formatPrice(receipt.shippingFee)}
                       </span>
                     </div>
                     <div className="flex justify-between text-bone-muted">
                       <span>VAT (7.5%)</span>
-                      <span>${receipt.taxAmount.toFixed(2)}</span>
+                      <span>{formatPrice(receipt.taxAmount)}</span>
                     </div>
                     <div className="flex justify-between text-sm font-semibold text-bone pt-2 border-t border-bone/10">
                       <span>Total</span>
-                      <span>${receipt.totalAmount.toFixed(2)}</span>
+                      <span>{formatPrice(receipt.totalAmount)}</span>
                     </div>
                   </div>
                 </div>
@@ -617,7 +626,7 @@ export function StoreClient({ products }: { products: Product[] }) {
                       <span>
                         Add{" "}
                         <strong className="text-bone">
-                          ${remainingForFreeShipping.toFixed(2)}
+                          {formatPrice(remainingForFreeShipping)}
                         </strong>{" "}
                         more for Free Standard Shipping.
                       </span>
@@ -641,7 +650,7 @@ export function StoreClient({ products }: { products: Product[] }) {
                             {product.title}
                           </p>
                           <p className="text-xs text-bone-muted">
-                            ${product.price.toFixed(2)} each
+                            {formatPrice(product.price)} each
                           </p>
                           <div className="mt-2 flex items-center gap-2">
                             <button
@@ -663,7 +672,7 @@ export function StoreClient({ products }: { products: Product[] }) {
                         </div>
                         <div className="text-right shrink-0">
                           <p className="text-sm font-medium text-bone">
-                            ${(product.price * qty).toFixed(2)}
+                            {formatPrice(product.price * qty)}
                           </p>
                           <button
                             onClick={() => removeItem(product.id)}
@@ -691,9 +700,13 @@ export function StoreClient({ products }: { products: Product[] }) {
                             price:
                               subtotal >= FREE_SHIPPING_THRESHOLD
                                 ? "Free"
-                                : "$12",
+                                : formatPrice(12),
                           },
-                          { id: "EXPRESS", label: "Express", price: "$28" },
+                          {
+                            id: "EXPRESS",
+                            label: "Express",
+                            price: formatPrice(28),
+                          },
                         ] as const
                       ).map((opt) => (
                         <button
@@ -758,7 +771,7 @@ export function StoreClient({ products }: { products: Product[] }) {
                   >
                     {submitting
                       ? "Processing Order..."
-                      : `Place Order · $${totalAmount.toFixed(2)}`}
+                      : `Place Order · ${formatPrice(totalAmount)}`}
                   </button>
                 )}
 

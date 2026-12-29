@@ -1021,20 +1021,14 @@ export function HomeClient({
             {[
               {
                 tier: "Worship Patron",
-                usd: 50,
-                period: "/ month",
                 desc: "Supports monthly devotionals, prayer outreach, and studio worship sessions.",
               },
               {
                 tier: "Gathering Sponsor",
-                usd: 250,
-                period: "/ event",
                 desc: "Helps underwrite free-admission worship nights and campus revival gatherings.",
               },
               {
                 tier: "Global Tour Partner",
-                usd: 1000,
-                period: "/ season",
                 desc: "Corporate & church partnership for international tours and live album recordings.",
               },
             ].map((sp, i) => (
@@ -1045,14 +1039,11 @@ export function HomeClient({
               >
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.26em] text-clementine font-medium">
+                    Sponsorship
+                  </p>
+                  <h3 className="mt-2 font-editorial text-3xl text-bone">
                     {sp.tier}
-                  </p>
-                  <p className="mt-3 font-editorial text-3xl sm:text-4xl text-bone">
-                    {formatPrice(sp.usd)}{" "}
-                    <span className="text-xs font-sans text-bone-muted">
-                      {sp.period}
-                    </span>
-                  </p>
+                  </h3>
                   <p className="mt-3 text-sm text-bone-muted leading-relaxed">
                     {sp.desc}
                   </p>
@@ -1063,7 +1054,7 @@ export function HomeClient({
                     setSponsorModal({
                       open: true,
                       tier: sp.tier,
-                      usd: sp.usd,
+                      usd: 0,
                     })
                   }
                   className="mt-7 inline-flex items-center justify-center gap-2 rounded-md border border-bone/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-bone hover:bg-clementine hover:border-clementine hover:text-ink transition cursor-pointer"
