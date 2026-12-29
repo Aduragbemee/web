@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 const orderSchema = z.object({
   customerName: z.string().trim().min(2, "Full name is required."),
@@ -25,6 +26,14 @@ const TAX_RATE = 0.075; // 7.5% VAT
 const FREE_SHIPPING_THRESHOLD = 100;
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit(`orders:${getClientIp(req)}`, 15, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many checkout attempts. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = orderSchema.safeParse(body);

@@ -3,7 +3,7 @@
 import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Play, Pause, MapPin, ArrowUpRight, X, Calendar } from "lucide-react";
+import { Play, Pause, MapPin, ArrowUpRight, X } from "lucide-react";
 import { useAudioPlayer, PlayerTrack } from "@/context/AudioPlayerContext";
 import { FadeIn } from "@/components/ui";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -257,46 +257,66 @@ export function HomeClient({
               >
                 {featuredQueue[0] ? (
                   <motion.button
-                    whileHover={{ scale: 1.02 }}
+                    whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handlePlayTrack(featuredQueue[0])}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition-colors duration-300 cursor-pointer"
+                    className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition-colors duration-300 cursor-pointer"
                   >
-                    {currentTrack?.id === featuredQueue[0].id && isPlaying ? (
-                      <Pause className="w-3.5 h-3.5 fill-current" />
-                    ) : (
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                    )}
-                    {currentTrack?.id === featuredQueue[0].id && isPlaying
-                      ? "Pause Worship"
-                      : "Listen to Crown of Mercy"}
+                    {/* Subtle Diagonal Light Sheen on Hover */}
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-lemon/45 to-transparent" />
+
+                    <span className="relative z-10 w-6 h-6 rounded-full bg-ink/15 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      {currentTrack?.id === featuredQueue[0].id && isPlaying ? (
+                        <Pause className="w-3 h-3 fill-current" />
+                      ) : (
+                        <Play className="w-3 h-3 fill-current ml-0.5" />
+                      )}
+                    </span>
+
+                    <span className="relative z-10">
+                      {currentTrack?.id === featuredQueue[0].id && isPlaying
+                        ? "Pause Worship"
+                        : "Listen Now"}
+                    </span>
+
+                    {/* Live Animated Soundwave Bars */}
+                    <span className="relative z-10 flex items-end gap-0.5 h-3 ml-0.5">
+                      <span className="w-0.5 h-full bg-ink/80 animate-eq-1 origin-bottom" />
+                      <span className="w-0.5 h-full bg-ink/80 animate-eq-2 origin-bottom" />
+                      <span className="w-0.5 h-full bg-ink/80 animate-eq-3 origin-bottom" />
+                    </span>
                   </motion.button>
                 ) : (
-                  <Link
-                    href="/music"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full sm:w-auto"
                   >
-                    Listen
-                  </Link>
+                    <Link
+                      href="/music"
+                      className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition-colors duration-300"
+                    >
+                      <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-lemon/45 to-transparent" />
+                      <span className="relative z-10 w-6 h-6 rounded-full bg-ink/15 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <Play className="w-3 h-3 fill-current ml-0.5" />
+                      </span>
+                      <span className="relative z-10">Listen Now</span>
+                      <span className="relative z-10 flex items-end gap-0.5 h-3 ml-0.5">
+                        <span className="w-0.5 h-full bg-ink/80 animate-eq-1 origin-bottom" />
+                        <span className="w-0.5 h-full bg-ink/80 animate-eq-2 origin-bottom" />
+                        <span className="w-0.5 h-full bg-ink/80 animate-eq-3 origin-bottom" />
+                      </span>
+                    </Link>
+                  </motion.div>
                 )}
 
-                <div className="grid grid-cols-2 sm:flex items-center gap-3 sm:gap-4">
-                  <Link
-                    href="/bookings"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-bone/20 px-4 sm:px-7 py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-bone hover:border-lemon hover:text-lemon transition-colors duration-300 whitespace-nowrap"
-                  >
-                    Invite Ministry
-                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                  </Link>
-
-                  <Link
-                    href="/events"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md bg-ink-surface/80 border border-bone/12 px-4 sm:px-6 py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-bone/80 hover:text-bone hover:border-bone/30 transition whitespace-nowrap"
-                  >
-                    <Calendar className="w-3.5 h-3.5 text-glow shrink-0" />
-                    Gatherings
-                  </Link>
-                </div>
+                <Link
+                  href="/bookings"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md border border-bone/20 px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-bone hover:border-lemon hover:text-lemon transition-colors duration-300 whitespace-nowrap"
+                >
+                  Invite Ministry
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
               </motion.div>
 
               {/* Official Streaming Platform Icons Bar */}

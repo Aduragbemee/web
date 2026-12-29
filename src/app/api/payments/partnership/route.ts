@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 const partnershipSchema = z.object({
   partnerName: z.string().trim().min(2, "Please enter your full name."),
@@ -18,6 +19,14 @@ const partnershipSchema = z.object({
 });
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit(`partnership:${getClientIp(req)}`, 15, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = partnershipSchema.safeParse({

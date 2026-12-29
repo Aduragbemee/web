@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { coreApi } from "@/lib/core-api";
 
 const contactSchema = z.object({
@@ -18,6 +19,14 @@ const contactSchema = z.object({
 });
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit(`contact:${getClientIp(req)}`, 10, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = contactSchema.safeParse(body);
