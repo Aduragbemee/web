@@ -411,51 +411,6 @@ async function main() {
     });
   }
 
-  // 8. Sample Bookings & Prayers
-  const bookingCount = await prisma.booking.count();
-  if (bookingCount === 0) {
-    await prisma.booking.create({
-      data: {
-        referenceCode: "AGS-2026-1042",
-        organizationName: "House on the Rock — London",
-        contactName: "Pastor Daniel Adeyemi",
-        email: "events@hotrlondon.org",
-        phone: "+44 20 7946 0912",
-        eventType: "Concert / Worship Night",
-        eventDate: "2027-07-18",
-        city: "London",
-        country: "United Kingdom",
-        expectedAttendance: "3,500",
-        ticketingType: "Free Entry",
-        details: "Annual Summer Worship Experience — evening ministration (60 mins).",
-        status: "REVIEWING",
-        adminNotes: "Checking international flight window with 0906 Technologies tour desk.",
-      },
-    });
-  }
-
-  const prayerCount = await prisma.prayerRequest.count();
-  if (prayerCount === 0) {
-    await prisma.prayerRequest.createMany({
-      data: [
-        {
-          name: "Chidinma O.",
-          category: "TESTIMONY",
-          message:
-            "Playing 'Still Waters' every night during my recovery brought a peace I cannot explain. Thank you for yielding to God's call.",
-          isPublic: true,
-        },
-        {
-          name: "Samuel B.",
-          category: "TESTIMONY",
-          message:
-            "Our entire youth choir in Atlanta learned 'Oba Mimo' and our Sunday service turned into a 2-hour revival!",
-          isPublic: true,
-        },
-      ],
-    });
-  }
-
   console.log("Seeding complete!");
 }
 

@@ -90,18 +90,18 @@ body {
 }
 
 .gold-border {
-  border: 1px solid rgba(243, 238, 227, 0.1);
+  border: 1px solid color-mix(in srgb, var(--color-bone) 12%, transparent);
 }
 
 .gold-border-hover:hover {
-  border-color: rgba(245, 181, 10, 0.45);
+  border-color: color-mix(in srgb, var(--color-glow) 50%, transparent);
 }
 
 .glass-panel {
-  background: rgba(6, 28, 28, 0.78);
+  background: color-mix(in srgb, var(--color-ink) 86%, transparent);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(243, 238, 227, 0.1);
+  border: 1px solid color-mix(in srgb, var(--color-bone) 14%, transparent);
 }
 
 ::-webkit-scrollbar {
