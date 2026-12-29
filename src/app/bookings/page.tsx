@@ -9,7 +9,7 @@ import {
   Clock,
   FileText,
   Mail,
-  ArrowUpRight,
+  ArrowRight,
 } from "lucide-react";
 import { FadeIn, SectionHeading } from "@/components/ui/MotionPrimitives";
 
@@ -146,7 +146,7 @@ export default function BookingsPage() {
               >
                 <FileText className="w-3.5 h-3.5" />
                 View Electronic Press Kit
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>

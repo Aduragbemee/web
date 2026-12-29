@@ -8,7 +8,7 @@ import {
   BookOpen,
   ShieldCheck,
   X,
-  ArrowUpRight,
+  ArrowRight,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FadeIn, SectionHeading } from "@/components/ui/MotionPrimitives";
@@ -145,7 +145,7 @@ export function MinistryClient({ testimonies }: { testimonies: Testimony[] }) {
               className="mt-6 pt-4 border-t border-bone/10 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-bone hover:text-clementine transition cursor-pointer"
             >
               Read Reflection
-              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </button>
           </FadeIn>
         ))}
