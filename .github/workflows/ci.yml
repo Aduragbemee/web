@@ -18,6 +18,9 @@ jobs:
     name: Typecheck, Lint & Production Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      DATABASE_URL: "file:./ci.db"
+      SESSION_SECRET: "ci-build-placeholder-secret-key"
 
     steps:
       - name: Checkout repository
@@ -56,9 +59,6 @@ jobs:
         run: pnpm run lint
 
       - name: Production standalone build
-        env:
-          DATABASE_URL: "file:./ci.db"
-          SESSION_SECRET: "ci-build-placeholder-secret-key"
         run: |
           npx prisma db push
           pnpm run build
