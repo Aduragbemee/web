@@ -32,6 +32,10 @@ yarn-error.log*
 prisma/dev.db
 prisma/dev.db-journal
 
+# runtime uploaded media
+public/uploads/*
+!public/uploads/.gitkeep
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

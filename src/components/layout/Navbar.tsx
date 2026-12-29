@@ -156,7 +156,7 @@ export function Navbar({ artistName: _artistName }: NavbarProps) {
             >
               <div className="rounded-xl bg-ink/96 backdrop-blur-2xl border border-bone/12 p-6 sm:p-8 shadow-lg">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {navLinks.map((link, idx) => {
+                  {navLinks.map((link) => {
                     const active = pathname === link.href;
                     return (
                       <Link
