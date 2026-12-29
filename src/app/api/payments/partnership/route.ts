@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { randomBytes } from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 
@@ -9,7 +10,7 @@ const partnershipSchema = z.object({
   tier: z.string().trim().min(2),
   frequency: z.enum(["MONTHLY", "ONE_TIME"]).default("MONTHLY"),
   currency: z.enum(["NGN", "USD", "GBP", "EUR"]).default("NGN"),
-  amount: z.number().positive("Please enter a valid amount."),
+  amount: z.number().positive("Please enter a valid amount.").max(100_000_000, "Amount exceeds maximum allowed."),
   paymentMethod: z
     .enum(["PAYSTACK", "BANK_TRANSFER", "CARD_INTERNATIONAL"])
     .default("PAYSTACK"),
@@ -34,8 +35,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const randomCode = Math.floor(1000 + Math.random() * 9000);
-    const referenceCode = `AGS-GIV-${new Date().getFullYear()}-${randomCode}`;
+    const referenceCode = `AGS-GIV-${new Date().getFullYear()}-${randomBytes(4).toString("hex").toUpperCase()}`;
 
     const donation = await prisma.ministryDonation.create({
       data: {

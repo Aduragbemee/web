@@ -4,9 +4,13 @@ import { cookies } from "next/headers";
 const COOKIE_NAME = "ags_admin_session";
 
 function getSecretKey() {
-  const secret =
-    process.env.SESSION_SECRET ||
-    "aduragbemeesings-0906-technologies-super-secret-jwt-key-2026";
+  const secret = process.env.SESSION_SECRET;
+  if (!secret || secret.length < 32) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("SESSION_SECRET must be set and at least 32 characters in production");
+    }
+    return new TextEncoder().encode("dev-only-insecure-session-secret-change-me-32chars");
+  }
   return new TextEncoder().encode(secret);
 }
 
