@@ -167,14 +167,9 @@ export function Navbar({ artistName: _artistName }: NavbarProps) {
                             : "border-bone/8 text-bone hover:border-bone/25 hover:bg-ink-surface/50"
                         }`}
                       >
-                        <div className="flex items-baseline gap-3">
-                          <span className="font-mono text-[10px] text-bone-muted">
-                            0{idx + 1}
-                          </span>
-                          <span className="font-editorial text-2xl">
-                            {link.label}
-                          </span>
-                        </div>
+                        <span className="font-editorial text-2xl">
+                          {link.label}
+                        </span>
                         <ArrowUpRight className="w-4 h-4 text-bone-muted" />
                       </Link>
                     );

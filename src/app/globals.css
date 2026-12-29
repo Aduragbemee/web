@@ -20,13 +20,16 @@
   --color-ivory: #f3eee3;
   --color-ivory-muted: #9cb0af;
 
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-script: var(--font-script-wordmark), cursive;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: "Great Vibes", cursive;
 }
 
 :root,
 [data-theme="dark"] {
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-manrope: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script-wordmark: "Great Vibes", cursive;
   color-scheme: dark;
   --color-ink: #061c1c;
   --color-ink-deep: #041414;

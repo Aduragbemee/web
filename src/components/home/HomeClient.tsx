@@ -337,12 +337,12 @@ export function HomeClient({
               style={{ y: portraitY }}
               className="lg:col-span-5"
             >
-              <div className="relative aspect-3/4 rounded-lg overflow-hidden bg-ink-deep shadow-md border border-bone/10">
+              <div className="relative aspect-4/5 sm:aspect-3/4 rounded-lg overflow-hidden bg-ink-deep shadow-md border border-bone/10">
                 <motion.img
                   style={{ scale: portraitScale }}
                   src="/images/artist-portrait.jpg"
                   alt="Minister Aduragbemi Adekoya"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-ink/45 via-transparent to-transparent" />
               </div>
@@ -631,7 +631,7 @@ export function HomeClient({
       {/* =====================================================================
           SECTION 3: BONE (#F3EEE3) LIGHT EDITORIAL MINISTRY SECTION
       ===================================================================== */}
-      <section className="py-28 sm:py-36 px-6 sm:px-10 bg-bone text-ink">
+      <section className="py-16 sm:py-28 lg:py-36 px-5 sm:px-10 bg-bone text-ink">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
             <FadeIn className="lg:col-span-5">
@@ -667,37 +667,29 @@ export function HomeClient({
             <div className="lg:col-span-7 divide-y divide-ink/12 border-y border-ink/12 lg:mt-4">
               {[
                 {
-                  num: "01",
                   title: "Live Worship & Ministrations",
                   desc: "Leading corporate worship across churches, conferences, and intimate worship gatherings.",
                 },
                 {
-                  num: "02",
                   title: "Songwriting & Recordings",
                   desc: "Scripture-rooted worship songs crafted for both personal devotion and the global church.",
                 },
                 {
-                  num: "03",
                   title: "Prayer & Community",
                   desc: "Partnering with believers through devotionals, prayer requests, and shared testimonies of grace.",
                 },
               ].map((item, idx) => (
                 <FadeIn
-                  key={item.num}
+                  key={item.title}
                   delay={idx * 0.08}
-                  className="py-8 flex items-start gap-6"
+                  className="py-7"
                 >
-                  <span className="font-mono text-xs text-clementine pt-1.5">
-                    {item.num}
-                  </span>
-                  <div>
-                    <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm sm:text-base text-ink/70 leading-relaxed max-w-xl">
-                      {item.desc}
-                    </p>
-                  </div>
+                  <h3 className="font-editorial text-2xl sm:text-3xl text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm sm:text-base text-ink/70 leading-relaxed max-w-xl">
+                    {item.desc}
+                  </p>
                 </FadeIn>
               ))}
             </div>
@@ -769,7 +761,7 @@ export function HomeClient({
                   }`}
                 >
                   <p className="text-[10px] uppercase tracking-[0.24em] text-glow">
-                    0{idx + 1} · {vid.duration}
+                    {vid.duration}
                   </p>
                   <p className="mt-1 font-editorial text-xl text-bone truncate">
                     {vid.title}

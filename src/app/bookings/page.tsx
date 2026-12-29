@@ -101,33 +101,25 @@ export default function BookingsPage() {
             <div className="space-y-5">
               {[
                 {
-                  step: "01",
                   title: "Submit Event Details",
                   desc: "Share your proposed date, venue, and ministry vision using this portal.",
                 },
                 {
-                  step: "02",
                   title: "Schedule & Prayerful Review",
                   desc: "Our management desk responds within 48–72 hours regarding availability.",
                 },
                 {
-                  step: "03",
                   title: "Logistics & Technical Rider",
                   desc: "Upon confirmation, our team coordinates travel, sound, and stage requirements.",
                 },
               ].map((item) => (
-                <div key={item.step} className="flex items-start gap-3.5">
-                  <span className="font-mono text-xs text-clementine pt-0.5">
-                    {item.step}
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-medium text-bone">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-bone-muted leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
+                <div key={item.title} className="border-l-2 border-clementine/40 pl-4">
+                  <h3 className="text-sm font-medium text-bone">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-bone-muted leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -200,7 +192,7 @@ export default function BookingsPage() {
               {/* Section 01: Organizer Details */}
               <div>
                 <p className="text-[10px] uppercase tracking-[0.26em] text-clementine mb-4">
-                  01 · Organizer &amp; Contact Information
+                  Organizer &amp; Contact Information
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
@@ -281,7 +273,7 @@ export default function BookingsPage() {
               {/* Section 02: Event Logistics */}
               <div className="pt-7 border-t border-bone/10">
                 <p className="text-[10px] uppercase tracking-[0.26em] text-clementine mb-4">
-                  02 · Event &amp; Venue Logistics
+                  Event &amp; Venue Logistics
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
@@ -393,7 +385,7 @@ export default function BookingsPage() {
               {/* Section 03: Ministry Vision */}
               <div className="pt-7 border-t border-bone/10">
                 <p className="text-[10px] uppercase tracking-[0.26em] text-clementine mb-4">
-                  03 · Ministry Vision &amp; Details
+                  Ministry Vision &amp; Details
                 </p>
                 <label className="block text-[11px] uppercase tracking-[0.18em] text-bone-muted mb-2">
                   Event Theme, Ministration Duration &amp; Notes *

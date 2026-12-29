@@ -126,12 +126,11 @@ export function MinistryClient({ testimonies }: { testimonies: Testimony[] }) {
             className="rounded-xl p-7 bg-ink-surface border border-bone/12 hover:border-clementine/40 transition-colors flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em]">
+              <div className="flex items-center text-[10px] uppercase tracking-[0.24em]">
                 <span className="inline-flex items-center gap-1.5 text-clementine font-medium">
                   <BookOpen className="w-3.5 h-3.5 shrink-0" />
                   {dev.scripture}
                 </span>
-                <span className="font-mono text-bone-muted">{dev.num}</span>
               </div>
               <h2 className="mt-4 font-editorial text-2xl sm:text-3xl text-bone leading-snug">
                 {dev.title}
