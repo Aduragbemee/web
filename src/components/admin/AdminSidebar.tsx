@@ -47,17 +47,17 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
   }
 
   return (
-    <aside className="w-full lg:w-64 shrink-0 bg-[#121216] border-b lg:border-b-0 lg:border-r border-[#D4AF37]/15 flex flex-col justify-between p-5">
+    <aside className="w-full lg:w-64 shrink-0 bg-ink-surface border-b lg:border-b-0 lg:border-r border-clementine/15 flex flex-col justify-between p-5">
       <div>
-        <div className="pb-5 border-b border-white/10">
-          <p className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-[#D4AF37]">
+        <div className="pb-5 border-b border-bone/12">
+          <p className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-clementine">
             <ShieldCheck className="w-3.5 h-3.5" />
             0906 Technologies
           </p>
-          <p className="mt-1 font-editorial text-2xl text-[#F5F2EB]">
-            AduragbemeeSings
+          <p className="mt-1 font-editorial text-2xl text-bone">
+            Aduragbemeee
           </p>
-          <p className="text-[11px] text-[#A19E95] truncate mt-0.5">
+          <p className="text-[11px] text-bone-muted truncate mt-0.5">
             {user.email} · {user.role === "AGENCY_ADMIN" ? "Agency" : "Artist Team"}
           </p>
         </div>
@@ -72,8 +72,8 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                 href={item.href}
                 className={`flex items-center gap-3 px-3.5 py-2.5 text-xs uppercase tracking-[0.16em] transition ${
                   active
-                    ? "bg-[#D4AF37] text-[#09090B] font-semibold"
-                    : "text-[#A19E95] hover:text-[#F5F2EB] hover:bg-white/5"
+                    ? "bg-clementine text-ink font-semibold"
+                    : "text-bone-muted hover:text-bone hover:bg-white/5"
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -84,18 +84,18 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
         </nav>
       </div>
 
-      <div className="mt-8 pt-5 border-t border-white/10 space-y-2">
+      <div className="mt-8 pt-5 border-t border-bone/12 space-y-2">
         <Link
           href="/"
           target="_blank"
-          className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-[#E8D08B] hover:bg-white/5 transition"
+          className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-lemon hover:bg-white/5 transition"
         >
           <ExternalLink className="w-3.5 h-3.5" />
           View Live Platform
         </Link>
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-[#A19E95] hover:text-red-400 hover:bg-white/5 transition"
+          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs text-bone-muted hover:text-red-400 hover:bg-white/5 transition"
         >
           <LogOut className="w-3.5 h-3.5" />
           Sign Out

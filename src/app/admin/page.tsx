@@ -43,10 +43,10 @@ export default async function AdminOverviewPage() {
   return (
     <div className="space-y-10">
       <div>
-        <p className="text-[11px] uppercase tracking-[0.26em] text-[#D4AF37]">
+        <p className="text-[11px] uppercase tracking-[0.26em] text-clementine">
           0906 Technologies · Retainer Overview
         </p>
-        <h1 className="mt-1 font-editorial text-4xl text-[#F5F2EB]">
+        <h1 className="mt-1 font-editorial text-4xl text-bone">
           Platform Command Center
         </h1>
       </div>
@@ -57,12 +57,12 @@ export default async function AdminOverviewPage() {
           <Link
             key={s.label}
             href={s.href}
-            className="p-5 bg-[#121216] gold-border gold-border-hover transition"
+            className="p-5 bg-ink-surface gold-border gold-border-hover transition"
           >
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#A19E95]">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-bone-muted">
               {s.label}
             </p>
-            <p className="mt-2 font-editorial text-4xl text-[#E8D08B]">
+            <p className="mt-2 font-editorial text-4xl text-lemon">
               {s.value}
             </p>
           </Link>
@@ -71,30 +71,30 @@ export default async function AdminOverviewPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Recent Bookings */}
-        <div className="bg-[#121216] gold-border p-6">
+        <div className="bg-ink-surface gold-border p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-editorial text-2xl text-[#F5F2EB]">
+            <h2 className="font-editorial text-2xl text-bone">
               Recent Booking Inquiries
             </h2>
             <Link
               href="/admin/bookings"
-              className="text-xs text-[#D4AF37] hover:underline"
+              className="text-xs text-clementine hover:underline"
             >
               Manage All →
             </Link>
           </div>
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-bone/8">
             {recentBookings.map((b) => (
               <div key={b.id} className="py-3 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-sm text-[#F5F2EB] font-medium">
+                  <p className="text-sm text-bone font-medium">
                     {b.organizationName}
                   </p>
-                  <p className="text-xs text-[#A19E95]">
+                  <p className="text-xs text-bone-muted">
                     {b.city}, {b.country} · {b.eventDate}
                   </p>
                 </div>
-                <span className="text-[10px] uppercase tracking-wider px-2.5 py-1 bg-[#D4AF37]/15 text-[#E8D08B]">
+                <span className="text-[10px] uppercase tracking-wider px-2.5 py-1 bg-clementine/15 text-lemon">
                   {b.status}
                 </span>
               </div>
@@ -103,28 +103,28 @@ export default async function AdminOverviewPage() {
         </div>
 
         {/* 0906 Technologies Audit Log */}
-        <div className="bg-[#121216] gold-border p-6">
+        <div className="bg-ink-surface gold-border p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-editorial text-2xl text-[#F5F2EB]">
+            <h2 className="font-editorial text-2xl text-bone">
               Retainer Activity Log
             </h2>
             <Link
               href="/admin/settings"
-              className="text-xs text-[#D4AF37] hover:underline"
+              className="text-xs text-clementine hover:underline"
             >
               Full Audit →
             </Link>
           </div>
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-bone/8">
             {recentLogs.length === 0 ? (
-              <p className="text-xs text-[#A19E95] py-4">
+              <p className="text-xs text-bone-muted py-4">
                 No audit events recorded yet.
               </p>
             ) : (
               recentLogs.map((log) => (
                 <div key={log.id} className="py-3">
-                  <p className="text-xs text-[#F5F2EB]">{log.summary}</p>
-                  <p className="text-[11px] text-[#A19E95] mt-0.5">
+                  <p className="text-xs text-bone">{log.summary}</p>
+                  <p className="text-[11px] text-bone-muted mt-0.5">
                     {log.actorEmail} · {log.action}
                   </p>
                 </div>

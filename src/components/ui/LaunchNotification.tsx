@@ -36,7 +36,7 @@ export function LaunchNotification() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.96 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 right-6 z-40 w-[calc(100vw-3rem)] max-w-sm glass-panel p-4 shadow-[0_24px_70px_rgba(0,0,0,0.6)]"
+          className="hidden sm:block fixed bottom-6 right-6 z-40 w-full max-w-sm rounded-lg glass-panel p-4 shadow-lg"
         >
           <button
             onClick={dismiss}

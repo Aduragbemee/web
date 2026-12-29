@@ -55,7 +55,7 @@ export function StoreClient({ products }: { products: Product[] }) {
         />
         <button
           onClick={() => setBagOpen(true)}
-          className="inline-flex items-center gap-2.5 px-5 py-3 border border-[#D4AF37]/60 text-[#E8D08B] text-xs uppercase tracking-[0.2em] hover:bg-[#D4AF37] hover:text-[#09090B] transition shrink-0"
+          className="inline-flex items-center gap-2.5 px-5 py-3 border border-clementine/60 text-lemon text-xs uppercase tracking-[0.2em] hover:bg-clementine hover:text-ink transition shrink-0"
         >
           <ShoppingBag className="w-4 h-4" />
           Bag ({totalItems})
@@ -67,7 +67,7 @@ export function StoreClient({ products }: { products: Product[] }) {
           <FadeIn
             key={item.id}
             delay={i * 0.06}
-            className="bg-[#121216] gold-border flex flex-col justify-between overflow-hidden"
+            className="bg-ink-surface gold-border flex flex-col justify-between overflow-hidden"
           >
             <div>
               <div className="relative aspect-square overflow-hidden">
@@ -77,31 +77,31 @@ export function StoreClient({ products }: { products: Product[] }) {
                   className="w-full h-full object-cover"
                 />
                 {item.badge && (
-                  <span className="absolute top-3 left-3 text-[10px] uppercase tracking-[0.2em] bg-[#D4AF37] text-[#09090B] px-2.5 py-1 font-semibold">
+                  <span className="absolute top-3 left-3 text-[10px] uppercase tracking-[0.2em] bg-clementine text-ink px-2.5 py-1 font-semibold">
                     {item.badge}
                   </span>
                 )}
               </div>
               <div className="p-5">
-                <p className="text-[10px] uppercase tracking-[0.22em] text-[#D4AF37]">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-clementine">
                   {item.category}
                 </p>
-                <h2 className="mt-1 font-editorial text-2xl text-[#F5F2EB]">
+                <h2 className="mt-1 font-editorial text-2xl text-bone">
                   {item.title}
                 </h2>
-                <p className="mt-2 text-xs text-[#A19E95] leading-relaxed">
+                <p className="mt-2 text-xs text-bone-muted leading-relaxed">
                   {item.description}
                 </p>
               </div>
             </div>
             <div className="p-5 pt-0 flex items-center justify-between">
-              <span className="text-lg font-medium text-[#E8D08B]">
+              <span className="text-lg font-medium text-lemon">
                 ${item.price.toFixed(2)}
               </span>
               <button
                 onClick={() => addToBag(item)}
                 disabled={!item.inStock}
-                className="px-4 py-2 text-[11px] uppercase tracking-[0.18em] bg-[#D4AF37] text-[#09090B] font-semibold hover:bg-[#E8D08B] transition disabled:opacity-40"
+                className="px-4 py-2 text-[11px] uppercase tracking-[0.18em] bg-clementine text-ink font-semibold hover:bg-glow transition disabled:opacity-40"
               >
                 {item.inStock ? "Add to Bag" : "Sold Out"}
               </button>
@@ -111,17 +111,17 @@ export function StoreClient({ products }: { products: Product[] }) {
       </div>
 
       {/* Ministry Partnership / Giving */}
-      <FadeIn className="mt-24 p-8 sm:p-12 bg-gradient-to-br from-[#16120B] to-[#121216] border border-[#D4AF37]/30">
+      <FadeIn className="mt-24 p-8 sm:p-12 bg-gradient-to-br from-ink-surface to-ink-deep border border-clementine/30">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[#D4AF37]">
+          <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-clementine">
             <Heart className="w-3.5 h-3.5" />
             Ministry Partnership
           </p>
-          <h2 className="mt-2 font-editorial text-4xl text-[#F5F2EB]">
+          <h2 className="mt-2 font-editorial text-4xl text-bone">
             Sow Into Global Worship &amp; Missions
           </h2>
-          <p className="mt-3 text-sm text-[#D5D1C8] leading-relaxed">
-            Partner with AduragbemeeSings Ministries to fund free citywide
+          <p className="mt-3 text-sm text-bone/80 leading-relaxed">
+            Partner with Aduragbemeee Ministries to fund free citywide
             worship nights, campus revivals, and live worship recordings across
             the nations.
           </p>
@@ -134,17 +134,17 @@ export function StoreClient({ products }: { products: Product[] }) {
           ].map((tier) => (
             <div
               key={tier.label}
-              className="p-6 bg-[#09090B]/80 border border-white/10 hover:border-[#D4AF37]/60 transition"
+              className="p-6 bg-ink-deep/80 border border-bone/12 hover:border-clementine/60 transition"
             >
-              <p className="text-xs uppercase tracking-[0.2em] text-[#A19E95]">
+              <p className="text-xs uppercase tracking-[0.2em] text-bone-muted">
                 {tier.label}
               </p>
-              <p className="mt-2 font-editorial text-3xl text-[#E8D08B]">
+              <p className="mt-2 font-editorial text-3xl text-lemon">
                 {tier.amount}
               </p>
               <a
                 href="mailto:bookings@aduragbemeesings.com?subject=Ministry%20Partnership"
-                className="mt-5 inline-block text-xs uppercase tracking-[0.2em] text-[#F5F2EB] hover:text-[#D4AF37] transition"
+                className="mt-5 inline-block text-xs uppercase tracking-[0.2em] text-bone hover:text-clementine transition"
               >
                 Become a Partner →
               </a>
@@ -156,15 +156,15 @@ export function StoreClient({ products }: { products: Product[] }) {
       {/* Bag Drawer */}
       {bagOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
-          <div className="w-full max-w-md bg-[#121216] border-l border-[#D4AF37]/25 h-full flex flex-col justify-between p-6">
+          <div className="w-full max-w-md bg-ink-surface border-l border-clementine/25 h-full flex flex-col justify-between p-6">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                <h3 className="font-editorial text-2xl text-[#F5F2EB]">
+              <div className="flex items-center justify-between pb-4 border-b border-bone/12">
+                <h3 className="font-editorial text-2xl text-bone">
                   Your Bag ({totalItems})
                 </h3>
                 <button
                   onClick={() => setBagOpen(false)}
-                  className="text-[#A19E95] hover:text-[#F5F2EB]"
+                  className="text-bone-muted hover:text-bone"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -172,16 +172,16 @@ export function StoreClient({ products }: { products: Product[] }) {
 
               {orderPlaced ? (
                 <div className="py-12 text-center">
-                  <p className="font-editorial text-3xl text-[#E8D08B]">
+                  <p className="font-editorial text-3xl text-lemon">
                     Order Inquiry Confirmed
                   </p>
-                  <p className="mt-3 text-sm text-[#A19E95]">
+                  <p className="mt-3 text-sm text-bone-muted">
                     Thank you! Our store fulfillment desk will follow up with
                     payment &amp; shipping details.
                   </p>
                 </div>
               ) : bag.length === 0 ? (
-                <p className="py-12 text-sm text-[#A19E95] text-center">
+                <p className="py-12 text-sm text-bone-muted text-center">
                   Your bag is currently empty.
                 </p>
               ) : (
@@ -189,32 +189,32 @@ export function StoreClient({ products }: { products: Product[] }) {
                   {bag.map(({ product, qty }) => (
                     <div
                       key={product.id}
-                      className="flex items-center gap-4 pb-4 border-b border-white/5"
+                      className="flex items-center gap-4 pb-4 border-b border-bone/8"
                     >
                       <img
                         src={product.image}
                         alt={product.title}
-                        className="w-14 h-14 object-cover border border-white/10"
+                        className="w-14 h-14 object-cover border border-bone/12"
                       />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm text-[#F5F2EB] truncate">
+                        <p className="text-sm text-bone truncate">
                           {product.title}
                         </p>
-                        <p className="text-xs text-[#E8D08B]">
+                        <p className="text-xs text-lemon">
                           ${product.price.toFixed(2)}
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => updateQty(product.id, -1)}
-                          className="p-1 border border-white/15 hover:border-[#D4AF37]"
+                          className="p-1 border border-bone/15 hover:border-clementine"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
                         <span className="text-xs w-5 text-center">{qty}</span>
                         <button
                           onClick={() => updateQty(product.id, 1)}
-                          className="p-1 border border-white/15 hover:border-[#D4AF37]"
+                          className="p-1 border border-bone/15 hover:border-clementine"
                         >
                           <Plus className="w-3 h-3" />
                         </button>
@@ -226,10 +226,10 @@ export function StoreClient({ products }: { products: Product[] }) {
             </div>
 
             {bag.length > 0 && !orderPlaced && (
-              <div className="pt-4 border-t border-white/10">
+              <div className="pt-4 border-t border-bone/12">
                 <div className="flex items-center justify-between text-sm mb-4">
-                  <span className="text-[#A19E95]">Subtotal</span>
-                  <span className="text-lg font-semibold text-[#E8D08B]">
+                  <span className="text-bone-muted">Subtotal</span>
+                  <span className="text-lg font-semibold text-lemon">
                     ${subtotal.toFixed(2)}
                   </span>
                 </div>
@@ -238,7 +238,7 @@ export function StoreClient({ products }: { products: Product[] }) {
                     setOrderPlaced(true);
                     setBag([]);
                   }}
-                  className="w-full py-3.5 bg-[#D4AF37] text-[#09090B] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#E8D08B] transition"
+                  className="w-full py-3.5 bg-clementine text-ink text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition"
                 >
                   Proceed to Checkout
                 </button>

@@ -44,11 +44,11 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
         <SectionHeading
           eyebrow="Discography"
           title="Music & Worship Catalog"
-          subtitle="Stream official albums, live worship recordings, and intimate acoustic sessions from AduragbemeeSings."
+          subtitle="Stream official albums, live worship recordings, and intimate acoustic sessions from Aduragbemeee."
         />
         <Link
           href="/listening-party"
-          className="inline-flex items-center gap-2 px-5 py-3 border border-[#D4AF37]/60 text-[#E8D08B] text-xs uppercase tracking-[0.2em] hover:bg-[#D4AF37] hover:text-[#09090B] transition shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-3 border border-clementine/60 text-lemon text-xs uppercase tracking-[0.2em] hover:bg-clementine hover:text-ink transition shrink-0"
         >
           <Sparkles className="w-3.5 h-3.5" />
           Album Launch Party
@@ -56,15 +56,15 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
       </div>
 
       {/* Category Filter */}
-      <div className="flex flex-wrap gap-2 mb-12 border-b border-white/10 pb-6">
+      <div className="flex flex-wrap gap-2 mb-12 border-b border-bone/12 pb-6">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setFilter(cat)}
             className={`px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition-colors ${
               filter === cat
-                ? "bg-[#D4AF37] text-[#09090B] font-semibold"
-                : "bg-[#121216] text-[#A19E95] hover:text-[#F5F2EB] border border-white/10"
+                ? "bg-clementine text-ink font-semibold"
+                : "bg-ink-surface text-bone-muted hover:text-bone border border-bone/12"
             }`}
           >
             {cat}
@@ -88,13 +88,13 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
           return (
             <FadeIn
               key={release.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-[#121216] gold-border p-6 sm:p-8"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-ink-surface gold-border p-6 sm:p-8"
             >
               <div className="lg:col-span-4">
                 <img
                   src={release.coverImage}
                   alt={release.title}
-                  className="w-full aspect-square object-cover border border-white/10"
+                  className="w-full aspect-square object-cover border border-bone/12"
                 />
                 <div className="mt-5 flex flex-wrap gap-2">
                   {release.spotifyUrl && (
@@ -102,7 +102,7 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
                       href={release.spotifyUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider px-3 py-1.5 bg-white/5 hover:bg-[#D4AF37] hover:text-[#09090B] transition"
+                      className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider px-3 py-1.5 bg-white/5 hover:bg-clementine hover:text-ink transition"
                     >
                       Spotify <ExternalLink className="w-3 h-3" />
                     </a>
@@ -112,7 +112,7 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
                       href={release.appleMusicUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider px-3 py-1.5 bg-white/5 hover:bg-[#D4AF37] hover:text-[#09090B] transition"
+                      className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider px-3 py-1.5 bg-white/5 hover:bg-clementine hover:text-ink transition"
                     >
                       Apple Music <ExternalLink className="w-3 h-3" />
                     </a>
@@ -122,7 +122,7 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
                       href={release.youtubeUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider px-3 py-1.5 bg-white/5 hover:bg-[#D4AF37] hover:text-[#09090B] transition"
+                      className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider px-3 py-1.5 bg-white/5 hover:bg-clementine hover:text-ink transition"
                     >
                       YouTube <ExternalLink className="w-3 h-3" />
                     </a>
@@ -131,22 +131,22 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
               </div>
 
               <div className="lg:col-span-8">
-                <p className="text-[11px] uppercase tracking-[0.25em] text-[#D4AF37]">
+                <p className="text-[11px] uppercase tracking-[0.25em] text-clementine">
                   {release.type} · {release.releaseYear}
                 </p>
-                <h2 className="mt-1 font-editorial text-4xl text-[#F5F2EB]">
+                <h2 className="mt-1 font-editorial text-4xl text-bone">
                   {release.title}
                 </h2>
-                <p className="mt-3 text-sm text-[#A19E95] leading-relaxed">
+                <p className="mt-3 text-sm text-bone-muted leading-relaxed">
                   {release.description}
                 </p>
                 {release.scriptureRef && (
-                  <p className="mt-3 font-editorial italic text-base text-[#E8D08B]">
+                  <p className="mt-3 font-editorial italic text-base text-lemon">
                     {release.scriptureRef}
                   </p>
                 )}
 
-                <div className="mt-6 divide-y divide-white/5 border-t border-white/10">
+                <div className="mt-6 divide-y divide-bone/8 border-t border-bone/12">
                   {release.tracks.map((track) => {
                     const isActive = currentTrack?.id === track.id;
                     const pTrack: PlayerTrack = {
@@ -167,7 +167,7 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
                             }
                             className="flex items-center gap-3.5 text-left group min-w-0"
                           >
-                            <span className="w-8 h-8 rounded-full border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-[#09090B] transition shrink-0">
+                            <span className="w-8 h-8 rounded-full border border-clementine/30 flex items-center justify-center text-clementine group-hover:bg-clementine group-hover:text-ink transition shrink-0">
                               {isActive && isPlaying ? (
                                 <Pause className="w-3.5 h-3.5 fill-current" />
                               ) : (
@@ -176,7 +176,7 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
                             </span>
                             <span
                               className={`text-sm font-medium truncate ${
-                                isActive ? "text-[#E8D08B]" : "text-[#F5F2EB]"
+                                isActive ? "text-lemon" : "text-bone"
                               }`}
                             >
                               {track.trackNumber}. {track.title}
@@ -191,30 +191,30 @@ export function MusicClient({ releases }: { releases: ReleaseItem[] }) {
                                     expandedStory === track.id ? null : track.id
                                   )
                                 }
-                                className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-[#A19E95] hover:text-[#D4AF37] transition"
+                                className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-bone-muted hover:text-clementine transition"
                               >
                                 <BookOpen className="w-3.5 h-3.5" />
                                 Story
                               </button>
                             )}
-                            <span className="text-xs text-[#A19E95] tabular-nums">
+                            <span className="text-xs text-bone-muted tabular-nums">
                               {track.duration}
                             </span>
                           </div>
                         </div>
 
                         {expandedStory === track.id && (
-                          <div className="mt-3 ml-11 p-4 bg-[#09090B] border border-[#D4AF37]/20 text-xs text-[#D5D1C8] space-y-2">
+                          <div className="mt-3 ml-11 p-4 bg-ink-deep border border-clementine/20 text-xs text-bone/80 space-y-2">
                             {track.storyNote && (
                               <p>
-                                <strong className="text-[#E8D08B]">
+                                <strong className="text-lemon">
                                   Inspiration:
                                 </strong>{" "}
                                 {track.storyNote}
                               </p>
                             )}
                             {track.lyrics && (
-                              <p className="italic text-[#A19E95]">
+                              <p className="italic text-bone-muted">
                                 &ldquo;{track.lyrics}&rdquo;
                               </p>
                             )}

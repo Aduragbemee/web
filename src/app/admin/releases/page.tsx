@@ -70,30 +70,30 @@ export default function AdminReleasesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-[11px] uppercase tracking-[0.24em] text-[#D4AF37]">
+        <p className="text-[11px] uppercase tracking-[0.24em] text-clementine">
           Discography Manager
         </p>
-        <h1 className="font-editorial text-4xl text-[#F5F2EB]">
+        <h1 className="font-editorial text-4xl text-bone">
           Music &amp; Releases
         </h1>
       </div>
 
       <form
         onSubmit={handleCreate}
-        className="bg-[#121216] gold-border p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
+        className="bg-ink-surface gold-border p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
       >
         <input
           required
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
           placeholder="Release Title"
-          className="bg-[#09090B] border border-white/10 px-4 py-2.5 text-sm text-[#F5F2EB]"
+          className="bg-ink-deep border border-bone/12 px-4 py-2.5 text-sm text-bone"
         />
         <div className="flex gap-3">
           <select
             value={form.type}
             onChange={(e) => setForm({ ...form, type: e.target.value })}
-            className="flex-1 bg-[#09090B] border border-white/10 px-4 py-2.5 text-sm text-[#F5F2EB]"
+            className="flex-1 bg-ink-deep border border-bone/12 px-4 py-2.5 text-sm text-bone"
           >
             <option value="ALBUM">ALBUM</option>
             <option value="EP">EP</option>
@@ -106,17 +106,17 @@ export default function AdminReleasesPage() {
             onChange={(e) =>
               setForm({ ...form, releaseYear: Number(e.target.value) })
             }
-            className="w-28 bg-[#09090B] border border-white/10 px-3 py-2.5 text-sm text-[#F5F2EB]"
+            className="w-28 bg-ink-deep border border-bone/12 px-3 py-2.5 text-sm text-bone"
           />
         </div>
         <input
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
           placeholder="Short release description"
-          className="md:col-span-2 bg-[#09090B] border border-white/10 px-4 py-2.5 text-sm text-[#F5F2EB]"
+          className="md:col-span-2 bg-ink-deep border border-bone/12 px-4 py-2.5 text-sm text-bone"
         />
         <div className="md:col-span-2 flex items-center justify-between">
-          <label className="flex items-center gap-2 text-xs text-[#A19E95]">
+          <label className="flex items-center gap-2 text-xs text-bone-muted">
             <input
               type="checkbox"
               checked={form.isFeatured}
@@ -128,7 +128,7 @@ export default function AdminReleasesPage() {
           </label>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#D4AF37] text-[#09090B] text-xs uppercase tracking-[0.2em] font-semibold"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-clementine text-ink text-xs uppercase tracking-[0.2em] font-semibold"
           >
             <Plus className="w-4 h-4" />
             Add Release
@@ -136,17 +136,17 @@ export default function AdminReleasesPage() {
         </div>
       </form>
 
-      <div className="bg-[#121216] gold-border divide-y divide-white/5">
+      <div className="bg-ink-surface gold-border divide-y divide-bone/8">
         {releases.map((r) => (
           <div
             key={r.id}
             className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             <div>
-              <p className="text-xs uppercase tracking-widest text-[#D4AF37]">
+              <p className="text-xs uppercase tracking-widest text-clementine">
                 {r.type} · {r.releaseYear} {r.isFeatured ? "· FEATURED" : ""}
               </p>
-              <h2 className="font-editorial text-2xl text-[#F5F2EB]">
+              <h2 className="font-editorial text-2xl text-bone">
                 {r.title}
               </h2>
             </div>
@@ -154,7 +154,7 @@ export default function AdminReleasesPage() {
               {!r.isFeatured && (
                 <button
                   onClick={() => setFeatured(r.id)}
-                  className="inline-flex items-center gap-1.5 text-xs border border-[#D4AF37]/40 px-3 py-1.5 text-[#E8D08B] hover:bg-[#D4AF37] hover:text-[#09090B] transition"
+                  className="inline-flex items-center gap-1.5 text-xs border border-clementine/40 px-3 py-1.5 text-lemon hover:bg-clementine hover:text-ink transition"
                 >
                   <Star className="w-3.5 h-3.5" />
                   Feature
@@ -162,7 +162,7 @@ export default function AdminReleasesPage() {
               )}
               <button
                 onClick={() => handleDelete(r.id)}
-                className="p-2 text-[#A19E95] hover:text-red-400"
+                className="p-2 text-bone-muted hover:text-red-400"
                 aria-label="Delete release"
               >
                 <Trash2 className="w-4 h-4" />

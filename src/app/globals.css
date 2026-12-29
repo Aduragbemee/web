@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   /* Official Aduragbemeee Brand Palette */
   --color-ink: #061c1c;
   --color-ink-deep: #041414;
@@ -153,4 +153,20 @@ body {
 }
 .animate-eq-3 {
   animation: eqBar 1.3s ease-in-out infinite 0.4s;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -42,7 +42,7 @@ export function CookieConsent() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 left-6 z-40 w-[calc(100vw-3rem)] max-w-md glass-panel p-5 shadow-[0_24px_70px_rgba(0,0,0,0.6)]"
+          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 z-50 sm:w-full sm:max-w-md rounded-lg glass-panel p-5 shadow-lg"
         >
           <div className="flex items-start gap-3">
             <Cookie className="w-4 h-4 text-glow shrink-0 mt-1" />
@@ -94,7 +94,7 @@ export function CookieConsent() {
                   onClick={() =>
                     saveChoice({ essential: true, analytics: true })
                   }
-                  className="rounded-full bg-clementine text-ink px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-glow transition cursor-pointer"
+                  className="rounded-md bg-clementine text-ink px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-glow transition cursor-pointer"
                 >
                   Accept All
                 </button>
@@ -102,7 +102,7 @@ export function CookieConsent() {
                   onClick={() =>
                     saveChoice({ essential: true, analytics: false })
                   }
-                  className="rounded-full border border-bone/20 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-bone hover:border-lemon hover:text-lemon transition cursor-pointer"
+                  className="rounded-md border border-bone/20 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-bone hover:border-lemon hover:text-lemon transition cursor-pointer"
                 >
                   Essential Only
                 </button>

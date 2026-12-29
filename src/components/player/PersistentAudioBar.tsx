@@ -33,24 +33,33 @@ export function PersistentAudioBar() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#D4AF37]/25 bg-[#09090B]/95 backdrop-blur-xl px-4 sm:px-8 py-3"
+          className="fixed bottom-0 left-0 right-0 z-50 border-t border-bone/12 bg-ink/95 backdrop-blur-xl px-4 sm:px-8 py-3"
         >
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            {/* Track Info */}
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              <img
-                src={currentTrack.coverImage}
-                alt={currentTrack.title}
-                className="w-11 h-11 rounded object-cover border border-[#D4AF37]/30 shrink-0"
-              />
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-[#F5F2EB] truncate">
-                  {currentTrack.title}
-                </p>
-                <p className="text-xs text-[#A19E95] truncate">
-                  AduragbemeeSings · {currentTrack.releaseTitle}
-                </p>
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+            {/* Track Info + Mobile Close */}
+            <div className="flex items-center justify-between gap-3 min-w-0 flex-1">
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src={currentTrack.coverImage}
+                  alt={currentTrack.title}
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded object-cover border border-bone/15 shrink-0"
+                />
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-bone truncate">
+                    {currentTrack.title}
+                  </p>
+                  <p className="text-xs text-bone-muted truncate">
+                    Aduragbemeee · {currentTrack.releaseTitle}
+                  </p>
+                </div>
               </div>
+              <button
+                onClick={closePlayer}
+                aria-label="Close player"
+                className="sm:hidden text-bone-muted hover:text-bone p-1 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             {/* Controls & Scrubber */}

@@ -49,7 +49,7 @@ export function Navbar({ artistName: _artistName }: NavbarProps) {
         {/* Subtle Scroll Progress Hairline */}
         <motion.div
           style={{ scaleX }}
-          className="h-[2px] w-full bg-linear-to-r from-clementine via-glow to-lemon origin-left"
+          className="h-0.5 w-full bg-linear-to-r from-clementine via-glow to-lemon origin-left"
         />
 
         <div
@@ -60,7 +60,7 @@ export function Navbar({ artistName: _artistName }: NavbarProps) {
           <nav
             className={`pointer-events-auto mx-auto transition-all duration-700 ease-out ${
               scrolled
-                ? "max-w-6xl rounded-full bg-ink/88 backdrop-blur-2xl border border-bone/12 shadow-[0_20px_60px_rgba(0,0,0,0.55)] px-6 sm:px-8 py-3"
+                ? "max-w-6xl rounded-xl bg-ink/90 backdrop-blur-xl border border-bone/12 shadow-md px-5 sm:px-7 py-3"
                 : "max-w-7xl rounded-none bg-transparent border-b border-bone/8 px-2 sm:px-4 py-5"
             }`}
           >
@@ -105,23 +105,26 @@ export function Navbar({ artistName: _artistName }: NavbarProps) {
                 </button>
                 <Link
                   href="/bookings"
-                  className="rounded-full bg-clementine text-ink px-5 py-2.5 text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-glow transition-colors duration-300"
+                  className="rounded-md bg-clementine text-ink px-5 py-2.5 text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-glow transition-colors duration-300"
                 >
                   Invite Ministry
                 </Link>
               </div>
 
-              <button
-                onClick={() => setMobileOpen((v) => !v)}
-                aria-label="Toggle menu"
-                className="lg:hidden text-bone p-2"
-              >
-                {mobileOpen ? (
-                  <X className="w-6 h-6" />
-                ) : (
-                  <Menu className="w-6 h-6" />
-                )}
-              </button>
+              <div className="flex lg:hidden items-center gap-2">
+                <ThemeToggle />
+                <button
+                  onClick={() => setMobileOpen((v) => !v)}
+                  aria-label="Toggle menu"
+                  className="text-bone p-2"
+                >
+                  {mobileOpen ? (
+                    <X className="w-6 h-6" />
+                  ) : (
+                    <Menu className="w-6 h-6" />
+                  )}
+                </button>
+              </div>
             </div>
           </nav>
         </div>
@@ -134,7 +137,7 @@ export function Navbar({ artistName: _artistName }: NavbarProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto lg:hidden mt-2 mx-4 rounded-2xl bg-ink/96 backdrop-blur-2xl border border-bone/12 px-6 py-8 flex flex-col gap-5 shadow-2xl"
+              className="pointer-events-auto lg:hidden mt-2 mx-4 rounded-xl bg-ink/96 backdrop-blur-xl border border-bone/12 px-6 py-8 flex flex-col gap-5 shadow-lg"
             >
               {navLinks.map((link) => (
                 <Link

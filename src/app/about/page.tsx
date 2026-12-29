@@ -8,10 +8,10 @@ export default function AboutPage() {
     <div className="pt-36 pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <FadeIn className="lg:col-span-5">
-          <div className="gold-border p-3 bg-[#121216]">
+          <div className="gold-border p-3 bg-ink-surface">
             <img
               src="/images/artist-portrait.jpg"
-              alt="AduragbemeeSings Official Portrait"
+              alt="Aduragbemeee Official Portrait"
               className="w-full aspect-[3/4] object-cover"
             />
           </div>
@@ -20,12 +20,12 @@ export default function AboutPage() {
         <FadeIn delay={0.1} className="lg:col-span-7">
           <SectionHeading
             eyebrow="Biography & Ministry"
-            title="AduragbemeeSings"
+            title="Aduragbemeee"
             subtitle="Contemporary Gospel Minister · Songwriter · Worship Leader"
           />
-          <div className="mt-8 space-y-5 text-sm sm:text-base text-[#D5D1C8] leading-relaxed">
+          <div className="mt-8 space-y-5 text-sm sm:text-base text-bone/80 leading-relaxed">
             <p>
-              AduragbemeeSings is a dynamic Nigerian gospel artist, worship
+              Aduragbemeee is a dynamic Nigerian gospel artist, worship
               leader, and songwriter whose ministry is marked by deep spiritual
               authenticity, sonic excellence, and an unmistakable anointing for
               corporate worship.
@@ -33,7 +33,7 @@ export default function AboutPage() {
             <p>
               Blending rich indigenous Yoruba liturgical expressions with
               sweeping modern orchestral and contemporary gospel arrangements,
-              AduragbemeeSings has ministered across major churches, worship
+              Aduragbemeee has ministered across major churches, worship
               conferences, and arenas in Nigeria, the United Kingdom, and North
               America.
             </p>
@@ -45,30 +45,30 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-5 bg-[#121216] gold-border">
-              <Music className="w-5 h-5 text-[#D4AF37]" />
-              <p className="mt-3 font-editorial text-2xl text-[#F5F2EB]">
+            <div className="p-5 bg-ink-surface gold-border">
+              <Music className="w-5 h-5 text-clementine" />
+              <p className="mt-3 font-editorial text-2xl text-bone">
                 12M+ Streams
               </p>
-              <p className="text-xs text-[#A19E95]">
+              <p className="text-xs text-bone-muted">
                 Across Spotify, Apple Music &amp; YouTube
               </p>
             </div>
-            <div className="p-5 bg-[#121216] gold-border">
-              <Globe className="w-5 h-5 text-[#D4AF37]" />
-              <p className="mt-3 font-editorial text-2xl text-[#F5F2EB]">
+            <div className="p-5 bg-ink-surface gold-border">
+              <Globe className="w-5 h-5 text-clementine" />
+              <p className="mt-3 font-editorial text-2xl text-bone">
                 40+ Cities
               </p>
-              <p className="text-xs text-[#A19E95]">
+              <p className="text-xs text-bone-muted">
                 Lagos, London, Houston, Toronto &amp; more
               </p>
             </div>
-            <div className="p-5 bg-[#121216] gold-border">
-              <Award className="w-5 h-5 text-[#D4AF37]" />
-              <p className="mt-3 font-editorial text-2xl text-[#F5F2EB]">
+            <div className="p-5 bg-ink-surface gold-border">
+              <Award className="w-5 h-5 text-clementine" />
+              <p className="mt-3 font-editorial text-2xl text-bone">
                 Live Worship
               </p>
-              <p className="text-xs text-[#A19E95]">
+              <p className="text-xs text-bone-muted">
                 Full orchestral &amp; acoustic configurations
               </p>
             </div>
@@ -77,41 +77,41 @@ export default function AboutPage() {
       </div>
 
       {/* Electronic Press Kit (EPK) */}
-      <FadeIn className="mt-24 p-8 sm:p-12 bg-[#121216] gold-border">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+      <FadeIn className="mt-24 p-8 sm:p-12 bg-ink-surface gold-border">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-bone/12">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#D4AF37]">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-clementine">
               Media &amp; Event Organizers
             </p>
-            <h2 className="mt-1 font-editorial text-4xl text-[#F5F2EB]">
+            <h2 className="mt-1 font-editorial text-4xl text-bone">
               Electronic Press Kit (EPK)
             </h2>
           </div>
           <Link
             href="/bookings"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#D4AF37] text-[#09090B] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#E8D08B] transition shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-clementine text-ink text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition shrink-0"
           >
             <Mail className="w-4 h-4" />
             Request Full Press &amp; Rider Pack
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#A19E95]">
-          <div className="p-5 bg-[#09090B] border border-white/10">
-            <FileText className="w-5 h-5 text-[#D4AF37] mb-3" />
-            <h3 className="text-[#F5F2EB] font-medium mb-2">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-bone-muted">
+          <div className="p-5 bg-ink-deep border border-bone/12">
+            <FileText className="w-5 h-5 text-clementine mb-3" />
+            <h3 className="text-bone font-medium mb-2">
               Official Short Bio
             </h3>
             <p className="text-xs leading-relaxed">
-              &ldquo;AduragbemeeSings is a contemporary gospel minister and
+              &ldquo;Aduragbemeee is a contemporary gospel minister and
               worship leader known for prophetic anthems including &lsquo;Oba
               Mimo&rsquo;, &lsquo;Crown of Mercy&rsquo;, and &lsquo;Still
               Waters&rsquo;.&rdquo;
             </p>
           </div>
-          <div className="p-5 bg-[#09090B] border border-white/10">
-            <FileText className="w-5 h-5 text-[#D4AF37] mb-3" />
-            <h3 className="text-[#F5F2EB] font-medium mb-2">
+          <div className="p-5 bg-ink-deep border border-bone/12">
+            <FileText className="w-5 h-5 text-clementine mb-3" />
+            <h3 className="text-bone font-medium mb-2">
               Technical &amp; Stage Rider
             </h3>
             <p className="text-xs leading-relaxed">
@@ -119,9 +119,9 @@ export default function AboutPage() {
               intimate grand piano + vocal acoustic ministration setups.
             </p>
           </div>
-          <div className="p-5 bg-[#09090B] border border-white/10">
-            <FileText className="w-5 h-5 text-[#D4AF37] mb-3" />
-            <h3 className="text-[#F5F2EB] font-medium mb-2">
+          <div className="p-5 bg-ink-deep border border-bone/12">
+            <FileText className="w-5 h-5 text-clementine mb-3" />
+            <h3 className="text-bone font-medium mb-2">
               Management &amp; Press Desk
             </h3>
             <p className="text-xs leading-relaxed">

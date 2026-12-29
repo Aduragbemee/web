@@ -143,30 +143,30 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
   return (
     <div className="pt-36 pb-28 px-5 sm:px-8 max-w-7xl mx-auto">
       {/* Launch Header */}
-      <FadeIn className="p-8 sm:p-12 bg-gradient-to-br from-[#17130A] via-[#121216] to-[#09090B] gold-border">
+      <FadeIn className="p-8 sm:p-12 bg-gradient-to-br from-ink-surface via-ink to-ink-deep gold-border">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[11px] uppercase tracking-[0.24em] text-[#E8D08B]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-clementine/15 border border-clementine/40 text-[11px] uppercase tracking-[0.24em] text-lemon">
               {party.status === "LIVE" ? (
                 <>
-                  <Radio className="w-3.5 h-3.5 animate-pulse text-[#D4AF37]" />
+                  <Radio className="w-3.5 h-3.5 animate-pulse text-clementine" />
                   Live Now · Listening Room Open
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Sparkles className="w-3.5 h-3.5 text-clementine" />
                   Official Release Launch Experience
                 </>
               )}
             </div>
 
-            <h1 className="mt-5 font-editorial text-4xl sm:text-6xl text-[#F5F2EB] leading-tight">
+            <h1 className="mt-5 font-editorial text-4xl sm:text-6xl text-bone leading-tight">
               {party.title}
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-[#D5D1C8] leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-bone/80 leading-relaxed">
               {party.subtitle}
             </p>
-            <p className="mt-4 font-editorial italic text-lg text-[#E8D08B]">
+            <p className="mt-4 font-editorial italic text-lg text-lemon">
               &ldquo;{party.hostMessage}&rdquo;
             </p>
 
@@ -181,12 +181,12 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                 ].map((unit) => (
                   <div
                     key={unit.label}
-                    className="p-3 bg-[#09090B] border border-[#D4AF37]/25 text-center"
+                    className="p-3 bg-ink-deep border border-clementine/25 text-center"
                   >
-                    <p className="font-editorial text-3xl text-[#E8D08B] tabular-nums">
+                    <p className="font-editorial text-3xl text-lemon tabular-nums">
                       {String(unit.val).padStart(2, "0")}
                     </p>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#A19E95]">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-bone-muted">
                       {unit.label}
                     </p>
                   </div>
@@ -202,7 +202,7 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                     href={party.release.spotifyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#D4AF37] text-[#09090B] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#E8D08B] transition"
+                    className="inline-flex items-center gap-2 px-5 py-3 bg-clementine text-ink text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
                   >
                     Pre-Save on Spotify
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -213,7 +213,7 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                     href={party.release.appleMusicUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 border border-white/20 text-[#F5F2EB] text-xs uppercase tracking-[0.2em] hover:border-[#D4AF37] transition"
+                    className="inline-flex items-center gap-2 px-5 py-3 border border-white/20 text-bone text-xs uppercase tracking-[0.2em] hover:border-clementine transition"
                   >
                     Pre-Add Apple Music
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -224,21 +224,21 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
           </div>
 
           {/* VIP RSVP Pass Card */}
-          <div className="lg:col-span-5 bg-[#09090B] border border-[#D4AF37]/30 p-6 sm:p-8">
+          <div className="lg:col-span-5 bg-ink-deep border border-clementine/30 p-6 sm:p-8">
             {passCode ? (
               <div className="text-center py-6">
-                <CheckCircle2 className="w-10 h-10 text-[#D4AF37] mx-auto mb-3" />
-                <p className="text-[11px] uppercase tracking-[0.26em] text-[#D4AF37]">
+                <CheckCircle2 className="w-10 h-10 text-clementine mx-auto mb-3" />
+                <p className="text-[11px] uppercase tracking-[0.26em] text-clementine">
                   VIP Digital Listening Pass
                 </p>
-                <h2 className="mt-2 font-editorial text-3xl text-[#F5F2EB]">
+                <h2 className="mt-2 font-editorial text-3xl text-bone">
                   {rsvpForm.fullName}
                 </h2>
-                <p className="mt-1 text-xs text-[#A19E95]">{party.title}</p>
-                <div className="mt-6 py-3 px-5 bg-[#121216] border border-[#D4AF37]/50 font-mono text-xl text-[#E8D08B] tracking-[0.2em]">
+                <p className="mt-1 text-xs text-bone-muted">{party.title}</p>
+                <div className="mt-6 py-3 px-5 bg-ink-surface border border-clementine/50 font-mono text-xl text-lemon tracking-[0.2em]">
                   {passCode}
                 </div>
-                <p className="mt-4 text-xs text-[#A19E95]">
+                <p className="mt-4 text-xs text-bone-muted">
                   Your seat is confirmed. Join us live in the Listening Room
                   below!
                 </p>
@@ -246,11 +246,11 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
             ) : (
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D4AF37]">
+                  <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-clementine">
                     <Ticket className="w-4 h-4" />
                     Reserve Free VIP Pass
                   </span>
-                  <span className="text-xs text-[#A19E95]">
+                  <span className="text-xs text-bone-muted">
                     {party.rsvpCount} registered
                   </span>
                 </div>
@@ -262,7 +262,7 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                       setRsvpForm({ ...rsvpForm, fullName: e.target.value })
                     }
                     placeholder="Full Name"
-                    className="w-full bg-[#121216] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-ink-surface border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                   />
                   <input
                     type="email"
@@ -272,7 +272,7 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                       setRsvpForm({ ...rsvpForm, email: e.target.value })
                     }
                     placeholder="Email Address"
-                    className="w-full bg-[#121216] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-ink-surface border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                   />
                   <input
                     value={rsvpForm.city}
@@ -280,12 +280,12 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                       setRsvpForm({ ...rsvpForm, city: e.target.value })
                     }
                     placeholder="City / Country (optional)"
-                    className="w-full bg-[#121216] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-ink-surface border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                   />
                   <button
                     type="submit"
                     disabled={rsvpLoading}
-                    className="w-full py-3.5 bg-[#D4AF37] text-[#09090B] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#E8D08B] transition"
+                    className="w-full py-3.5 bg-clementine text-ink text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition"
                   >
                     {rsvpLoading ? "Generating Pass..." : "Get VIP Pass"}
                   </button>
@@ -299,15 +299,15 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
       {/* Listening Room: Track Previews + Live Worship Wall */}
       <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Tracklist Preview */}
-        <div className="lg:col-span-7 bg-[#121216] gold-border p-6 sm:p-8">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#D4AF37]">
+        <div className="lg:col-span-7 bg-ink-surface gold-border p-6 sm:p-8">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-clementine">
             First-Listen Tracklist
           </p>
-          <h2 className="mt-1 font-editorial text-3xl text-[#F5F2EB] mb-6">
+          <h2 className="mt-1 font-editorial text-3xl text-bone mb-6">
             {party.release?.title || "Featured Tracks"}
           </h2>
 
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-bone/8">
             {party.release?.tracks.map((track) => {
               const isActive = currentTrack?.id === track.id;
               const pTrack: PlayerTrack = {
@@ -328,7 +328,7 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                     className="w-full flex items-center justify-between gap-4 text-left group"
                   >
                     <div className="flex items-center gap-3.5">
-                      <span className="w-9 h-9 rounded-full border border-[#D4AF37]/35 flex items-center justify-center text-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-[#09090B] transition shrink-0">
+                      <span className="w-9 h-9 rounded-full border border-clementine/35 flex items-center justify-center text-clementine group-hover:bg-clementine group-hover:text-ink transition shrink-0">
                         {isActive && isPlaying ? (
                           <Pause className="w-3.5 h-3.5 fill-current" />
                         ) : (
@@ -336,17 +336,17 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                         )}
                       </span>
                       <div>
-                        <p className="text-sm font-medium text-[#F5F2EB]">
+                        <p className="text-sm font-medium text-bone">
                           {track.trackNumber}. {track.title}
                         </p>
                         {track.storyNote && (
-                          <p className="text-xs text-[#A19E95] mt-0.5">
+                          <p className="text-xs text-bone-muted mt-0.5">
                             {track.storyNote}
                           </p>
                         )}
                       </div>
                     </div>
-                    <span className="text-xs text-[#A19E95] tabular-nums">
+                    <span className="text-xs text-bone-muted tabular-nums">
                       {track.duration}
                     </span>
                   </button>
@@ -357,12 +357,12 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
         </div>
 
         {/* Live Worship & Prayer Wall */}
-        <div className="lg:col-span-5 bg-[#121216] gold-border p-6 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-ink-surface gold-border p-6 flex flex-col justify-between">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#D4AF37]">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-clementine">
               Live Worship Wall
             </p>
-            <h2 className="mt-1 font-editorial text-2xl text-[#F5F2EB] mb-4">
+            <h2 className="mt-1 font-editorial text-2xl text-bone mb-4">
               Worship &amp; Prayers From Around the World
             </h2>
 
@@ -370,17 +370,17 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
               {messages.map((m) => (
                 <div
                   key={m.id}
-                  className="p-3.5 bg-[#09090B] border border-white/5"
+                  className="p-3.5 bg-ink-deep border border-bone/8"
                 >
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-medium text-[#E8D08B]">
+                    <span className="font-medium text-lemon">
                       {m.authorName}
                     </span>
-                    <span className="uppercase tracking-wider text-[#A19E95] text-[10px]">
+                    <span className="uppercase tracking-wider text-bone-muted text-[10px]">
                       {m.type}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#D5D1C8] leading-relaxed">
+                  <p className="mt-1 text-xs text-bone/80 leading-relaxed">
                     {m.message}
                   </p>
                 </div>
@@ -390,7 +390,7 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
 
           <form
             onSubmit={handleSendChat}
-            className="mt-5 pt-4 border-t border-white/10 space-y-2.5"
+            className="mt-5 pt-4 border-t border-bone/12 space-y-2.5"
           >
             <input
               required
@@ -399,7 +399,7 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                 setChatForm({ ...chatForm, authorName: e.target.value })
               }
               placeholder="Your Name & City"
-              className="w-full bg-[#09090B] border border-white/10 px-3 py-2 text-xs text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+              className="w-full bg-ink-deep border border-bone/12 px-3 py-2 text-xs text-bone focus:outline-none focus:border-clementine"
             />
             <div className="flex gap-2">
               <input
@@ -409,12 +409,12 @@ export function ListeningPartyClient({ party }: ListeningPartyProps) {
                   setChatForm({ ...chatForm, message: e.target.value })
                 }
                 placeholder="Share a praise or prayer..."
-                className="flex-1 bg-[#09090B] border border-white/10 px-3 py-2 text-xs text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                className="flex-1 bg-ink-deep border border-bone/12 px-3 py-2 text-xs text-bone focus:outline-none focus:border-clementine"
               />
               <button
                 type="submit"
                 disabled={chatSending}
-                className="px-3.5 py-2 bg-[#D4AF37] text-[#09090B] hover:bg-[#E8D08B] transition"
+                className="px-3.5 py-2 bg-clementine text-ink hover:bg-glow transition"
                 aria-label="Send message"
               >
                 <Send className="w-3.5 h-3.5" />

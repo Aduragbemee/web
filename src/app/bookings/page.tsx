@@ -52,25 +52,25 @@ export default function BookingsPage() {
     <div className="pt-36 pb-28 px-5 sm:px-8 max-w-5xl mx-auto">
       <SectionHeading
         eyebrow="Official Booking Portal"
-        title="Invite AduragbemeeSings"
+        title="Invite Aduragbemeee"
         subtitle="For churches, worship concerts, conferences, and international ministrations. All invitations are reviewed directly by the management desk."
       />
 
-      <FadeIn className="mt-12 bg-[#121216] gold-border p-6 sm:p-10">
+      <FadeIn className="mt-12 bg-ink-surface gold-border p-6 sm:p-10">
         {status === "done" ? (
           <div className="py-12 text-center max-w-lg mx-auto">
-            <CheckCircle2 className="w-12 h-12 text-[#D4AF37] mx-auto mb-4" />
-            <p className="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">
+            <CheckCircle2 className="w-12 h-12 text-clementine mx-auto mb-4" />
+            <p className="text-xs uppercase tracking-[0.25em] text-clementine">
               Invitation Received
             </p>
-            <h2 className="mt-2 font-editorial text-4xl text-[#F5F2EB]">
+            <h2 className="mt-2 font-editorial text-4xl text-bone">
               Thank You for Reaching Out
             </h2>
-            <p className="mt-4 text-sm text-[#A19E95]">
+            <p className="mt-4 text-sm text-bone-muted">
               Your ministration request has been logged with our management
               team. Please keep your reference code for follow-up:
             </p>
-            <div className="mt-6 inline-block px-6 py-3 bg-[#09090B] border border-[#D4AF37]/40 font-mono text-lg text-[#E8D08B] tracking-widest">
+            <div className="mt-6 inline-block px-6 py-3 bg-ink-deep border border-clementine/40 font-mono text-lg text-lemon tracking-widest">
               {referenceCode}
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function BookingsPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   Church / Organization Name *
                 </label>
                 <input
@@ -88,11 +88,11 @@ export default function BookingsPage() {
                     setForm({ ...form, organizationName: e.target.value })
                   }
                   placeholder="e.g. Grace Chapel International"
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   Contact Person *
                 </label>
                 <input
@@ -102,11 +102,11 @@ export default function BookingsPage() {
                     setForm({ ...form, contactName: e.target.value })
                   }
                   placeholder="Pastor / Event Coordinator Name"
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   Email Address *
                 </label>
                 <input
@@ -115,11 +115,11 @@ export default function BookingsPage() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="events@church.org"
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   Phone / WhatsApp *
                 </label>
                 <input
@@ -127,11 +127,11 @@ export default function BookingsPage() {
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+234 / +44 / +1..."
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   Event Type *
                 </label>
                 <select
@@ -139,7 +139,7 @@ export default function BookingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, eventType: e.target.value })
                   }
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 >
                   <option>Church Service</option>
                   <option>Concert / Worship Night</option>
@@ -149,7 +149,7 @@ export default function BookingsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   Proposed Event Date *
                 </label>
                 <input
@@ -159,11 +159,11 @@ export default function BookingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, eventDate: e.target.value })
                   }
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   City *
                 </label>
                 <input
@@ -171,11 +171,11 @@ export default function BookingsPage() {
                   value={form.city}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
                   placeholder="Lagos / London / Houston"
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   Country *
                 </label>
                 <input
@@ -185,11 +185,11 @@ export default function BookingsPage() {
                     setForm({ ...form, country: e.target.value })
                   }
                   placeholder="Nigeria / United Kingdom / USA"
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   Expected Attendance *
                 </label>
                 <input
@@ -199,11 +199,11 @@ export default function BookingsPage() {
                     setForm({ ...form, expectedAttendance: e.target.value })
                   }
                   placeholder="e.g. 1,500"
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+                <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                   Admission Structure *
                 </label>
                 <select
@@ -211,7 +211,7 @@ export default function BookingsPage() {
                   onChange={(e) =>
                     setForm({ ...form, ticketingType: e.target.value })
                   }
-                  className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                 >
                   <option>Free Entry</option>
                   <option>Ticketed Event</option>
@@ -221,7 +221,7 @@ export default function BookingsPage() {
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.2em] text-[#A19E95] mb-2">
+              <label className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-2">
                 Event Vision &amp; Additional Details *
               </label>
               <textarea
@@ -230,7 +230,7 @@ export default function BookingsPage() {
                 value={form.details}
                 onChange={(e) => setForm({ ...form, details: e.target.value })}
                 placeholder="Share the theme of your program, expected ministration duration, and any travel/logistics notes..."
-                className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
               />
             </div>
 
@@ -239,14 +239,14 @@ export default function BookingsPage() {
             )}
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-              <p className="text-xs text-[#A19E95] flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+              <p className="text-xs text-bone-muted flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-clementine" />
                 Direct management response within 48–72 hours.
               </p>
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#D4AF37] text-[#09090B] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#E8D08B] transition disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-clementine text-ink text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 {status === "loading" ? "Submitting..." : "Submit Invitation"}

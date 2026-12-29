@@ -78,17 +78,17 @@ export function MinistryClient({ testimonies }: { testimonies: Testimony[] }) {
           <FadeIn
             key={dev.title}
             delay={i * 0.08}
-            className="p-7 bg-[#121216] gold-border flex flex-col justify-between"
+            className="p-7 bg-ink-surface gold-border flex flex-col justify-between"
           >
             <div>
-              <p className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-[#D4AF37]">
+              <p className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-clementine">
                 <BookOpen className="w-3.5 h-3.5" />
                 {dev.scripture}
               </p>
-              <h2 className="mt-3 font-editorial text-2xl sm:text-3xl text-[#F5F2EB]">
+              <h2 className="mt-3 font-editorial text-2xl sm:text-3xl text-bone">
                 {dev.title}
               </h2>
-              <p className="mt-3 text-sm text-[#A19E95] leading-relaxed">
+              <p className="mt-3 text-sm text-bone-muted leading-relaxed">
                 {dev.excerpt}
               </p>
             </div>
@@ -98,21 +98,21 @@ export function MinistryClient({ testimonies }: { testimonies: Testimony[] }) {
 
       {/* Prayer Form + Testimonies */}
       <div className="mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <FadeIn className="lg:col-span-6 bg-[#121216] gold-border p-7 sm:p-9">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#D4AF37]">
+        <FadeIn className="lg:col-span-6 bg-ink-surface gold-border p-7 sm:p-9">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-clementine">
             Intercession Desk
           </p>
-          <h3 className="mt-1 font-editorial text-3xl text-[#F5F2EB]">
+          <h3 className="mt-1 font-editorial text-3xl text-bone">
             Submit a Prayer Request or Testimony
           </h3>
 
           {status === "done" ? (
-            <div className="mt-6 p-6 bg-[#09090B] border border-[#D4AF37]/30 text-center">
-              <CheckCircle2 className="w-9 h-9 text-[#D4AF37] mx-auto mb-3" />
-              <p className="font-editorial text-2xl text-[#F5F2EB]">
+            <div className="mt-6 p-6 bg-ink-deep border border-clementine/30 text-center">
+              <CheckCircle2 className="w-9 h-9 text-clementine mx-auto mb-3" />
+              <p className="font-editorial text-2xl text-bone">
                 Received in Faith
               </p>
-              <p className="mt-2 text-xs text-[#A19E95]">
+              <p className="mt-2 text-xs text-bone-muted">
                 Our prayer team is standing in agreement with you.
               </p>
             </div>
@@ -126,8 +126,8 @@ export function MinistryClient({ testimonies }: { testimonies: Testimony[] }) {
                     onClick={() => setForm({ ...form, category: cat })}
                     className={`flex-1 py-2.5 text-[11px] uppercase tracking-[0.2em] transition ${
                       form.category === cat
-                        ? "bg-[#D4AF37] text-[#09090B] font-semibold"
-                        : "bg-[#09090B] text-[#A19E95] border border-white/10"
+                        ? "bg-clementine text-ink font-semibold"
+                        : "bg-ink-deep text-bone-muted border border-bone/12"
                     }`}
                   >
                     {cat === "PRAYER" ? "Prayer Request" : "Share Testimony"}
@@ -139,14 +139,14 @@ export function MinistryClient({ testimonies }: { testimonies: Testimony[] }) {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Your Name"
-                className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
               />
               <input
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="Email (optional)"
-                className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
               />
               <textarea
                 required
@@ -154,12 +154,12 @@ export function MinistryClient({ testimonies }: { testimonies: Testimony[] }) {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Share your prayer need or testimony..."
-                className="w-full bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#D4AF37]"
+                className="w-full bg-ink-deep border border-bone/12 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-[#D4AF37] text-[#09090B] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#E8D08B] transition"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-clementine text-ink text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition"
               >
                 <Send className="w-4 h-4" />
                 {status === "loading" ? "Sending..." : "Submit"}
@@ -169,16 +169,16 @@ export function MinistryClient({ testimonies }: { testimonies: Testimony[] }) {
         </FadeIn>
 
         <FadeIn delay={0.1} className="lg:col-span-6 space-y-5">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#D4AF37] flex items-center gap-2">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-clementine flex items-center gap-2">
             <Heart className="w-3.5 h-3.5" />
             Praise Reports &amp; Testimonies
           </p>
           {testimonies.map((t) => (
-            <div key={t.id} className="p-6 bg-[#121216] gold-border">
-              <p className="font-editorial italic text-xl text-[#F5F2EB] leading-relaxed">
+            <div key={t.id} className="p-6 bg-ink-surface gold-border">
+              <p className="font-editorial italic text-xl text-bone leading-relaxed">
                 &ldquo;{t.message}&rdquo;
               </p>
-              <p className="mt-4 text-xs uppercase tracking-[0.2em] text-[#D4AF37]">
+              <p className="mt-4 text-xs uppercase tracking-[0.2em] text-clementine">
                 — {t.name}
               </p>
             </div>

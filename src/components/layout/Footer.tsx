@@ -57,7 +57,7 @@ export function Footer({
   }
 
   return (
-    <footer className="bg-ink-deep border-t border-bone/10 pt-24 pb-16 px-6 sm:px-10">
+    <footer className="bg-ink-deep border-t border-bone/10 pt-16 sm:pt-24 pb-28 sm:pb-16 px-5 sm:px-10">
       <div className="max-w-7xl mx-auto">
         {/* Top Editorial Band: Wordmark + Minimal Newsletter */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-bone/10 items-end">

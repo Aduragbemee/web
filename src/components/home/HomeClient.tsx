@@ -137,7 +137,7 @@ export function HomeClient({
       ===================================================================== */}
       <section
         ref={heroRef}
-        className="relative min-h-svh flex flex-col justify-center pt-32 pb-16 px-6 sm:px-10 overflow-hidden"
+        className="relative min-h-svh flex flex-col justify-center pt-28 pb-14 sm:pt-32 sm:pb-16 px-5 sm:px-10 overflow-hidden"
       >
         {/* Parallax Ambient Yellow Glow ("The room before the light") */}
         <motion.div
@@ -173,7 +173,7 @@ export function HomeClient({
                   delay: 0.12,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mb-7"
+                className="hidden lg:block mb-7"
               >
                 <Wordmark variant="lemon-on-ink" size="lg" />
               </motion.div>
@@ -197,7 +197,7 @@ export function HomeClient({
                     delay: 0.28,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="font-editorial italic font-normal text-6xl sm:text-7xl lg:text-[92px] tracking-[-0.02em] text-clementine leading-[0.98]"
+                  className="font-editorial italic font-normal text-5xl sm:text-7xl lg:text-[92px] tracking-[-0.02em] text-clementine leading-[0.98]"
                 >
                   Intimacy.
                 </motion.h1>
@@ -217,7 +217,7 @@ export function HomeClient({
                 intimacy with God.
               </motion.p>
 
-              {/* User-Centric Primary Actions */}
+              {/* User-Centric Primary Actions — Balanced Mobile Grid + Desktop Row */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -226,14 +226,14 @@ export function HomeClient({
                   delay: 0.54,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-10 flex flex-wrap items-center gap-4"
+                className="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4"
               >
                 {featuredQueue[0] ? (
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handlePlayTrack(featuredQueue[0])}
-                    className="inline-flex items-center gap-3 rounded-full bg-clementine text-ink px-8 py-4 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition-colors duration-500 shadow-[0_12px_36px_rgba(242,107,15,0.28)] cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition-colors duration-300 cursor-pointer"
                   >
                     {currentTrack?.id === featuredQueue[0].id && isPlaying ? (
                       <Pause className="w-3.5 h-3.5 fill-current" />
@@ -247,27 +247,29 @@ export function HomeClient({
                 ) : (
                   <Link
                     href="/music"
-                    className="inline-flex items-center gap-3 rounded-full bg-clementine text-ink px-8 py-4 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
                   >
                     Listen
                   </Link>
                 )}
 
-                <Link
-                  href="/bookings"
-                  className="inline-flex items-center gap-2 rounded-full border border-bone/20 px-7 py-4 text-xs uppercase tracking-[0.22em] text-bone hover:border-lemon hover:text-lemon transition-colors duration-500"
-                >
-                  Invite Ministry
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
+                <div className="grid grid-cols-2 sm:flex items-center gap-3 sm:gap-4">
+                  <Link
+                    href="/bookings"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-bone/20 px-4 sm:px-7 py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-bone hover:border-lemon hover:text-lemon transition-colors duration-300 whitespace-nowrap"
+                  >
+                    Invite Ministry
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                  </Link>
 
-                <Link
-                  href="/events"
-                  className="inline-flex items-center gap-2 rounded-full bg-ink-surface/80 border border-bone/10 px-6 py-4 text-xs uppercase tracking-[0.2em] text-bone/80 hover:text-bone hover:border-bone/30 transition"
-                >
-                  <Calendar className="w-3.5 h-3.5 text-glow" />
-                  Gatherings
-                </Link>
+                  <Link
+                    href="/events"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md bg-ink-surface/80 border border-bone/12 px-4 sm:px-6 py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-bone/80 hover:text-bone hover:border-bone/30 transition whitespace-nowrap"
+                  >
+                    <Calendar className="w-3.5 h-3.5 text-glow shrink-0" />
+                    Gatherings
+                  </Link>
+                </div>
               </motion.div>
 
               {/* Official Streaming Platform Icons Bar */}
@@ -335,7 +337,7 @@ export function HomeClient({
               style={{ y: portraitY }}
               className="lg:col-span-5"
             >
-              <div className="relative aspect-3/4 rounded-sm overflow-hidden bg-ink-deep shadow-[0_40px_100px_rgba(0,0,0,0.6)] border border-bone/10">
+              <div className="relative aspect-3/4 rounded-lg overflow-hidden bg-ink-deep shadow-md border border-bone/10">
                 <motion.img
                   style={{ scale: portraitScale }}
                   src="/images/artist-portrait.jpg"
@@ -444,11 +446,11 @@ export function HomeClient({
             </div>
 
             {/* Framed Studio Showcase Card */}
-            <div className="rounded-3xl bg-ink/85 backdrop-blur-xl border border-bone/10 p-6 sm:p-10 lg:p-14 shadow-[0_32px_90px_rgba(0,0,0,0.5)]">
+            <div className="rounded-xl bg-ink/85 backdrop-blur-xl border border-bone/10 p-6 sm:p-10 lg:p-12 shadow-sm">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 {/* Left: Collector's Vinyl Sleeve + Integrated Now Playing Deck */}
                 <FadeIn className="lg:col-span-5 flex flex-col items-center">
-                  <div className="relative w-full max-w-107.5 pr-12 sm:pr-16">
+                  <div className="relative w-full max-w-107.5 pr-8 sm:pr-16 overflow-hidden sm:overflow-visible">
                     {/* Sliding Glossy Vinyl Disc */}
                     <div
                       className={`absolute top-1/2 -translate-y-1/2 right-0 w-[76%] aspect-square rounded-full bg-[#041010] border border-bone/12 shadow-2xl flex items-center justify-center transition-transform duration-1000 ${
@@ -730,7 +732,7 @@ export function HomeClient({
             <FadeIn>
               <button
                 onClick={() => setModalVideo(activeTheaterVideo)}
-                className="relative w-full aspect-video max-h-145 rounded-sm overflow-hidden group text-left cursor-pointer block border border-bone/10"
+                className="relative w-full aspect-video max-h-145 rounded-xl overflow-hidden group text-left cursor-pointer block border border-bone/12 shadow-md"
               >
                 <img
                   src={activeTheaterVideo.thumbnail || "/images/hero-stage.jpg"}
@@ -760,10 +762,10 @@ export function HomeClient({
                 <button
                   key={vid.id}
                   onClick={() => setSelectedVideoIdx(idx)}
-                  className={`p-5 text-left transition-colors cursor-pointer border ${
+                  className={`rounded-2xl p-5 text-left transition-all duration-300 cursor-pointer border ${
                     selectedVideoIdx === idx
-                      ? "bg-ink-surface border-clementine/60"
-                      : "bg-ink-deep border-bone/8 hover:border-bone/25"
+                      ? "bg-ink-surface border-clementine/60 shadow-lg"
+                      : "bg-ink-deep border-bone/10 hover:border-bone/25"
                   }`}
                 >
                   <p className="text-[10px] uppercase tracking-[0.24em] text-glow">
@@ -892,7 +894,7 @@ export function HomeClient({
             {products.slice(0, 3).map((item, i) => (
               <FadeIn key={item.id} delay={i * 0.08}>
                 <Link href="/store" className="block group">
-                  <div className="relative aspect-square overflow-hidden bg-ink-deep border border-bone/8">
+                  <div className="relative aspect-square rounded-2xl overflow-hidden bg-ink-deep border border-bone/10 group-hover:border-lemon/40 transition-colors">
                     <img
                       src={item.image}
                       alt={item.title}
