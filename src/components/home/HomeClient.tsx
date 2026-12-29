@@ -724,7 +724,7 @@ export function HomeClient({
                   href="/about"
                   className="inline-flex items-center justify-center rounded-md bg-ink text-bone px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-clementine hover:text-ink transition"
                 >
-                  Biography &amp; EPK
+                  About Aduragbemeee
                 </Link>
                 <Link
                   href="/ministry"
