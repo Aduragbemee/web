@@ -331,19 +331,15 @@ export function HomeClient({
               </motion.div>
 
               {/* Official Streaming Platform Icons Bar */}
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 1.0,
-                  delay: 0.68,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="mt-12 pt-6 border-t border-bone/10 flex flex-wrap items-center gap-3"
-              >
-                <span className="text-[10px] uppercase tracking-[0.26em] text-bone-muted mr-2">
+              <div className="mt-12 pt-6 border-t border-bone/10 flex flex-wrap items-center gap-3">
+                <motion.span
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, delay: 0.62 }}
+                  className="text-[10px] uppercase tracking-[0.26em] text-bone-muted mr-2"
+                >
                   Stream On
-                </span>
+                </motion.span>
                 {[
                   {
                     name: "Spotify",
@@ -365,22 +361,33 @@ export function HomeClient({
                     href: settings.audiomackUrl,
                     Icon: AudiomackIcon,
                   },
-                ].map(({ name, href, Icon }) => (
+                ].map(({ name, href, Icon }, idx) => (
                   <motion.a
                     key={name}
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    whileHover={{ y: -2 }}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.68 + idx * 0.07,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
                     aria-label={name}
                     title={name}
-                    className="group inline-flex items-center gap-2 rounded-full bg-ink-surface/90 border border-bone/12 px-4 py-2 text-[11px] text-bone/80 hover:border-lemon/60 hover:text-lemon transition-colors duration-300"
+                    className="group relative overflow-hidden inline-flex items-center gap-2 rounded-md bg-ink-surface/90 border border-bone/12 px-4 py-2 text-[11px] text-bone/85 hover:border-clementine/60 hover:text-lemon transition-colors duration-300"
                   >
-                    <Icon className="w-4 h-4 text-lemon/80 group-hover:text-lemon transition-colors" />
-                    <span className="hidden sm:inline">{name}</span>
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-lemon/15 to-transparent" />
+                    <Icon className="relative z-10 w-4 h-4 text-lemon/80 group-hover:text-clementine group-hover:scale-110 transition-all duration-300" />
+                    <span className="relative z-10 hidden sm:inline">
+                      {name}
+                    </span>
                   </motion.a>
                 ))}
-              </motion.div>
+              </div>
             </motion.div>
 
             {/* Right: Desktop Parallax Portrait (Unobstructed) */}

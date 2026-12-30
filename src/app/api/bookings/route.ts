@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { requiredPhoneSchema } from "@/lib/validation";
 import { coreApi } from "@/lib/core-api";
 
 const bookingSchema = z.object({
@@ -14,11 +15,7 @@ const bookingSchema = z.object({
     .trim()
     .min(2, "Please enter the primary contact person's name."),
   email: z.string().trim().email("Please enter a valid email address."),
-  phone: z
-    .string()
-    .trim()
-    .min(7, "Please enter a valid phone or WhatsApp number.")
-    .regex(/^[+\d\s().-]+$/, "Phone number contains invalid characters."),
+  phone: requiredPhoneSchema,
   eventType: z.enum([
     "Church Service",
     "Concert / Worship Night",
@@ -42,7 +39,8 @@ const bookingSchema = z.object({
   expectedAttendance: z
     .string()
     .trim()
-    .min(1, "Please provide an estimated attendance."),
+    .min(1, "Please provide an estimated attendance.")
+    .regex(/^[\d,.\s+-]+$/, "Please enter a numeric attendance estimate (e.g. 500 or 1,500)."),
   ticketingType: z.enum([
     "Free Entry",
     "Ticketed Event",

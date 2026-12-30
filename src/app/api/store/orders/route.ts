@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { requiredPhoneSchema } from "@/lib/validation";
 
 const orderSchema = z.object({
   customerName: z.string().trim().min(2, "Full name is required."),
   email: z.string().trim().email("Please enter a valid email address."),
-  phone: z.string().trim().min(7, "Please enter a valid phone number."),
+  phone: requiredPhoneSchema,
   address: z.string().trim().min(5, "Shipping address is required."),
   city: z.string().trim().min(2, "City is required."),
   country: z.string().trim().min(2, "Country is required."),

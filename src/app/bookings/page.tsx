@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { FadeIn, SectionHeading } from "@/components/ui/MotionPrimitives";
+import { PhoneInput } from "@/components/ui/PhoneInput";
 
 const initialForm = {
   organizationName: "",
@@ -255,11 +256,10 @@ export default function BookingsPage() {
                     <label className="block text-[11px] uppercase tracking-[0.18em] text-bone-muted mb-2">
                       Phone / WhatsApp *
                     </label>
-                    <input
+                    <PhoneInput
                       value={form.phone}
-                      onChange={(e) => updateField("phone", e.target.value)}
-                      placeholder="+234 / +44 / +1..."
-                      className={inputClass("phone")}
+                      onChange={(val) => updateField("phone", val)}
+                      hasError={Boolean(fieldErrors.phone?.length)}
                     />
                     {fieldErrors.phone?.[0] && (
                       <p className="mt-1.5 text-xs text-clementine">

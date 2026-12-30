@@ -3,11 +3,12 @@ import { randomBytes } from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { optionalPhoneSchema } from "@/lib/validation";
 
 const partnershipSchema = z.object({
   partnerName: z.string().trim().min(2, "Please enter your full name."),
   email: z.string().trim().email("Please enter a valid email address."),
-  phone: z.string().trim().optional(),
+  phone: optionalPhoneSchema,
   tier: z.string().trim().min(2),
   frequency: z.enum(["MONTHLY", "ONE_TIME"]).default("MONTHLY"),
   currency: z.enum(["NGN", "USD", "GBP", "EUR"]).default("NGN"),

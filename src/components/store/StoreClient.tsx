@@ -17,6 +17,7 @@ import { FadeIn, SectionHeading } from "@/components/ui/MotionPrimitives";
 import { useCurrency } from "@/context/CurrencyContext";
 import { CurrencySelector } from "@/components/ui/CurrencySelector";
 import { PartnershipModal } from "@/components/ui/PartnershipModal";
+import { PhoneInput } from "@/components/ui/PhoneInput";
 
 interface Product {
   id: string;
@@ -473,15 +474,15 @@ export function StoreClient({ products }: { products: Product[] }) {
                       <label className="block text-[10px] uppercase tracking-[0.2em] text-bone-muted mb-1.5">
                         Phone *
                       </label>
-                      <input
+                      <PhoneInput
                         value={checkoutForm.phone}
-                        onChange={(e) =>
+                        onChange={(val) =>
                           setCheckoutForm({
                             ...checkoutForm,
-                            phone: e.target.value,
+                            phone: val,
                           })
                         }
-                        className="w-full rounded-md bg-ink-deep border border-bone/15 px-3.5 py-2.5 text-sm text-bone focus:outline-none focus:border-clementine"
+                        hasError={Boolean(fieldErrors.phone?.length)}
                       />
                       {fieldErrors.phone?.[0] && (
                         <p className="mt-1 text-xs text-clementine">
