@@ -68,7 +68,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 5. Protect /admin/* and /api/admin/* with signed HTTP-only JWT session
+  // 5. Protect /admin/* and /api/admin/* with signed HTTP-only JWT session + idle timeout
   if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
     const token = request.cookies.get("ags_admin_session")?.value;
     const session = token ? await verifyAdminSession(token) : null;
@@ -81,6 +81,37 @@ export async function middleware(request: NextRequest) {
       loginUrl.searchParams.set("redirect", pathname);
       return NextResponse.redirect(loginUrl);
     }
+
+    // Server-side inactivity enforcement (default 15 minutes)
+    const idleLimitMs =
+      Number(process.env.ADMIN_IDLE_TIMEOUT_MINUTES || 15) * 60 * 1000;
+    const lastActiveRaw = request.cookies.get("ags_admin_last_active")?.value;
+    const lastActive = lastActiveRaw ? Number(lastActiveRaw) : null;
+
+    if (lastActive && !Number.isNaN(lastActive) && Date.now() - lastActive > idleLimitMs) {
+      const expiredResponse = pathname.startsWith("/api/admin")
+        ? NextResponse.json(
+            { error: "Session expired due to inactivity." },
+            { status: 401 }
+          )
+        : NextResponse.redirect(
+            new URL("/admin/login?reason=timeout", request.url)
+          );
+      expiredResponse.cookies.delete("ags_admin_session");
+      expiredResponse.cookies.delete("ags_admin_last_active");
+      return expiredResponse;
+    }
+
+    // Slide the server-side activity timestamp forward
+    const response = NextResponse.next();
+    response.cookies.set("ags_admin_last_active", String(Date.now()), {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+    return response;
   }
 
   return NextResponse.next();

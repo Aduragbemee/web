@@ -332,3 +332,33 @@ export async function POST(req: Request) {
 
   return NextResponse.json({ campaign }, { status: 201 });
 }
+
+export async function DELETE(req: Request) {
+  const session = await requireAdmin();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const { searchParams } = new URL(req.url);
+  const action = searchParams.get("action");
+  const id = searchParams.get("id");
+
+  if (action === "clear-failed") {
+    const [logs, camps] = await Promise.all([
+      prisma.emailLog.deleteMany({ where: { status: "FAILED" } }),
+      prisma.emailCampaign.deleteMany({ where: { status: "FAILED" } }),
+    ]);
+    return NextResponse.json({
+      ok: true,
+      clearedLogs: logs.count,
+      clearedCampaigns: camps.count,
+    });
+  }
+
+  if (id) {
+    await prisma.emailCampaign.delete({ where: { id } }).catch(() => null);
+    return NextResponse.json({ ok: true });
+  }
+
+  return NextResponse.json({ error: "Provide id or action=clear-failed." }, { status: 400 });
+}

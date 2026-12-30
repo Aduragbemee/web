@@ -1192,7 +1192,23 @@ export function MarketingStudioClient() {
             <Users className="w-4 h-4 text-clementine" />
             Recent Delivery Log
           </h2>
-          <Clock className="w-3.5 h-3.5 text-bone-muted" />
+          <div className="flex items-center gap-3">
+            {data?.logs.some((l) => l.status === "FAILED") && (
+              <button
+                type="button"
+                onClick={async () => {
+                  await fetch("/api/admin/marketing?action=clear-failed", {
+                    method: "DELETE",
+                  });
+                  await loadData();
+                }}
+                className="text-[11px] text-red-400 hover:underline cursor-pointer"
+              >
+                Clear Failed
+              </button>
+            )}
+            <Clock className="w-3.5 h-3.5 text-bone-muted" />
+          </div>
         </div>
         {!data?.logs.length ? (
           <p className="p-6 text-xs text-bone-muted">No deliveries logged yet.</p>
