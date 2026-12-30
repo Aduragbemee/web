@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAdminSession } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 
 export async function GET() {
@@ -11,7 +11,7 @@ export async function GET() {
 }
 
 export async function PATCH(req: Request) {
-  const session = await getAdminSession();
+  const session = await requireAdmin();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const body = await req.json();

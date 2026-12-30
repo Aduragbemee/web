@@ -4,6 +4,8 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { optionalPhoneSchema } from "@/lib/validation";
+import { sendEmail } from "@/lib/mailer";
+import { partnershipReceiptTemplate } from "@/lib/emailTemplates";
 
 const partnershipSchema = z.object({
   partnerName: z.string().trim().min(2, "Please enter your full name."),
@@ -97,6 +99,26 @@ export async function POST(req: Request) {
       } catch (psErr) {
         console.error("Paystack init warning:", psErr);
       }
+    }
+
+    try {
+      const receipt = partnershipReceiptTemplate({
+        partnerName: donation.partnerName,
+        referenceCode: donation.referenceCode,
+        tier: donation.tier,
+        frequency: donation.frequency,
+        currency: donation.currency,
+        amount: donation.amount,
+      });
+
+      await sendEmail({
+        to: donation.email,
+        subject: receipt.subject,
+        html: receipt.html,
+        category: "PARTNERSHIP_RECEIPT",
+      });
+    } catch (emailErr) {
+      console.error("Partnership receipt email error:", emailErr);
     }
 
     return NextResponse.json(

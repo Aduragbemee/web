@@ -3,6 +3,8 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { strictEmailSchema, checkAntiBot } from "@/lib/validation";
+import { sendEmail } from "@/lib/mailer";
+import { newsletterWelcomeTemplate } from "@/lib/emailTemplates";
 
 const newsletterSchema = z.object({
   email: strictEmailSchema,
@@ -37,6 +39,11 @@ export async function POST(req: Request) {
       );
     }
 
+    const existingSubscriber = await prisma.newsletterSubscriber.findUnique({
+      where: { email: parsed.data.email },
+      select: { id: true },
+    });
+
     await prisma.newsletterSubscriber.upsert({
       where: { email: parsed.data.email },
       update: { name: parsed.data.name || undefined },
@@ -45,6 +52,23 @@ export async function POST(req: Request) {
         name: parsed.data.name || null,
       },
     });
+
+    if (!existingSubscriber) {
+      try {
+        const welcome = newsletterWelcomeTemplate({
+          name: parsed.data.name || null,
+        });
+
+        await sendEmail({
+          to: parsed.data.email,
+          subject: welcome.subject,
+          html: welcome.html,
+          category: "NEWSLETTER_WELCOME",
+        });
+      } catch (emailErr) {
+        console.error("Newsletter welcome email error:", emailErr);
+      }
+    }
 
     return NextResponse.json({ success: true });
   } catch (err) {

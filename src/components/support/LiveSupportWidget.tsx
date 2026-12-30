@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { MessageCircle, X, Send, Headphones } from "lucide-react";
+import { MessageCircle, X, Send, Headphones, RotateCcw } from "lucide-react";
 
 interface ChatMsg {
   id: string;
@@ -71,6 +71,14 @@ export function LiveSupportWidget() {
   }, [messages, open, sending]);
 
   if (pathname?.startsWith("/admin")) return null;
+
+  async function startNewChat() {
+    await fetch("/api/support/chat", { method: "DELETE" });
+    setMessages([]);
+    setConvStatus("BOT_ACTIVE");
+    setHasEmail(false);
+    setFollowUpEmail("");
+  }
 
   async function saveFollowUpEmail(e: React.FormEvent) {
     e.preventDefault();
@@ -200,13 +208,25 @@ export function LiveSupportWidget() {
                   </p>
                 </div>
               </div>
-              <button
-                onClick={() => setOpen(false)}
-                aria-label="Close support"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-bone-muted hover:text-bone hover:bg-ink-deep transition cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-1">
+                {messages.length > 0 && (
+                  <button
+                    onClick={startNewChat}
+                    aria-label="Start new chat"
+                    title="Start new chat"
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-bone-muted hover:text-bone hover:bg-ink-deep transition cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <button
+                  onClick={() => setOpen(false)}
+                  aria-label="Close support"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-bone-muted hover:text-bone hover:bg-ink-deep transition cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             {/* Messages Thread */}

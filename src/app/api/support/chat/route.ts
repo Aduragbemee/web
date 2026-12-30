@@ -42,6 +42,12 @@ export async function GET() {
   });
 }
 
+export async function DELETE() {
+  const res = NextResponse.json({ success: true });
+  res.cookies.delete(SUPPORT_COOKIE);
+  return res;
+}
+
 export async function POST(req: Request) {
   const rl = checkRateLimit(`support:${getClientIp(req)}`, 25, 10 * 60 * 1000);
   if (!rl.allowed) {

@@ -17,6 +17,7 @@ const cspHeader = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  serverExternalPackages: ["nodemailer"],
   images: {
     unoptimized: true,
   },

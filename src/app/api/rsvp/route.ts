@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { coreApi } from "@/lib/core-api";
+import { sendEmail } from "@/lib/mailer";
+import { listeningPartyPassTemplate } from "@/lib/emailTemplates";
 
 const rsvpSchema = z.object({
   listeningPartyId: z.string().min(1),
@@ -44,6 +46,36 @@ export async function POST(req: Request) {
         passCode,
       },
     });
+
+    try {
+      const party = await prisma.listeningParty.findUnique({
+        where: { id: rsvp.listeningPartyId },
+        select: { title: true, scheduledAt: true },
+      });
+
+      const scheduledAt = party?.scheduledAt
+        ? party.scheduledAt.toLocaleString("en-US", {
+            dateStyle: "medium",
+            timeStyle: "short",
+          })
+        : "Upcoming";
+
+      const passEmail = listeningPartyPassTemplate({
+        fullName: rsvp.fullName,
+        partyTitle: party?.title || "Exclusive Listening Party",
+        scheduledAt,
+        passCode: rsvp.passCode,
+      });
+
+      await sendEmail({
+        to: rsvp.email,
+        subject: passEmail.subject,
+        html: passEmail.html,
+        category: "LISTENING_PARTY_PASS",
+      });
+    } catch (emailErr) {
+      console.error("Listening party pass email error:", emailErr);
+    }
 
     return NextResponse.json(
       { success: true, passCode: rsvp.passCode, rsvp },

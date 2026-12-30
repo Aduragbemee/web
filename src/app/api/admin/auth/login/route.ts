@@ -67,6 +67,18 @@ export async function POST(req: Request) {
       );
     }
 
+    if (!user.isActive) {
+      return NextResponse.json(
+        { error: "This account has been deactivated. Contact an administrator." },
+        { status: 403 }
+      );
+    }
+
+    await prisma.adminUser.update({
+      where: { id: user.id },
+      data: { lastLoginAt: new Date() },
+    });
+
     const session = {
       userId: user.id,
       email: user.email,
@@ -74,6 +86,7 @@ export async function POST(req: Request) {
       role: (user.role === "ARTIST_MANAGER"
         ? "ARTIST_MANAGER"
         : "AGENCY_ADMIN") as "AGENCY_ADMIN" | "ARTIST_MANAGER",
+      tokenVersion: user.tokenVersion,
     };
 
     const token = await signAdminSession(session);

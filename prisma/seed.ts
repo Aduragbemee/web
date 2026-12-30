@@ -59,6 +59,19 @@ async function main() {
     },
   });
 
+  // 3. Default Retainer Subscription
+  const renewalDate = new Date();
+  renewalDate.setDate(renewalDate.getDate() + 30);
+
+  await prisma.retainerSubscription.upsert({
+    where: { id: "singleton" },
+    update: {},
+    create: {
+      id: "singleton",
+      renewalDate,
+    },
+  });
+
   console.log("Production bootstrap complete.");
 }
 

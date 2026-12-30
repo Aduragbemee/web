@@ -10,6 +10,11 @@ import {
   checkAntiBot,
 } from "@/lib/validation";
 import { coreApi } from "@/lib/core-api";
+import { sendEmail } from "@/lib/mailer";
+import {
+  bookingConfirmationTemplate,
+  bookingAdminAlertTemplate,
+} from "@/lib/emailTemplates";
 
 const bookingSchema = z.object({
   organizationName: strictNameSchema,
@@ -48,6 +53,58 @@ const bookingSchema = z.object({
   ]),
   details: strictTextSchema(15, 2000),
 });
+
+type BookingInput = z.infer<typeof bookingSchema>;
+
+async function sendBookingEmails(referenceCode: string, data: BookingInput) {
+  try {
+    const requesterEmail = data.email.toLowerCase();
+    const settings = await prisma.siteSettings.findFirst({
+      select: { bookingEmail: true },
+    });
+    const adminEmail = settings?.bookingEmail || "bookings@aduragbemeesings.com";
+
+    const confirmation = bookingConfirmationTemplate({
+      contactName: data.contactName,
+      organizationName: data.organizationName,
+      referenceCode,
+      eventType: data.eventType,
+      eventDate: data.eventDate,
+      city: data.city,
+      country: data.country,
+    });
+
+    const adminAlert = bookingAdminAlertTemplate({
+      referenceCode,
+      organizationName: data.organizationName,
+      contactName: data.contactName,
+      email: requesterEmail,
+      phone: data.phone,
+      eventType: data.eventType,
+      eventDate: data.eventDate,
+      city: data.city,
+      country: data.country,
+      expectedAttendance: data.expectedAttendance,
+    });
+
+    await Promise.allSettled([
+      sendEmail({
+        to: requesterEmail,
+        subject: confirmation.subject,
+        html: confirmation.html,
+        category: "BOOKING_CONFIRMATION",
+      }),
+      sendEmail({
+        to: adminEmail,
+        subject: adminAlert.subject,
+        html: adminAlert.html,
+        category: "BOOKING_ADMIN_ALERT",
+      }),
+    ]);
+  } catch (emailErr) {
+    console.error("Booking notification email error:", emailErr);
+  }
+}
 
 export async function POST(req: Request) {
   const rl = checkRateLimit(`bookings:${getClientIp(req)}`, 10, 10 * 60 * 1000);
@@ -90,6 +147,7 @@ export async function POST(req: Request) {
         budget_range: `${parsed.data.ticketingType} | Est. Attendance: ${parsed.data.expectedAttendance}`,
         message: `[${parsed.data.eventType}] ${parsed.data.details}`,
       });
+      await sendBookingEmails(coreRes.data.reference_code, parsed.data);
       return NextResponse.json(
         {
           success: true,
@@ -113,6 +171,8 @@ export async function POST(req: Request) {
         referenceCode,
       },
     });
+
+    await sendBookingEmails(booking.referenceCode, parsed.data);
 
     return NextResponse.json(
       {

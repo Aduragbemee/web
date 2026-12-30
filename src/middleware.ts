@@ -33,9 +33,10 @@ export async function middleware(request: NextRequest) {
     return new NextResponse("Not Found", { status: 404 });
   }
 
-  // 3. Same-Origin CSRF guard on mutating API endpoints
+  // 3. Same-Origin CSRF guard on mutating API endpoints (skip cryptographic webhooks)
   if (
     pathname.startsWith("/api/") &&
+    !pathname.startsWith("/api/webhooks/") &&
     MUTATING_METHODS.has(request.method.toUpperCase())
   ) {
     const origin = request.headers.get("origin");
@@ -58,9 +59,10 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // 4. Allow login page and auth endpoints
+  // 4. Allow login, password setup, and auth endpoints
   if (
     pathname === "/admin/login" ||
+    pathname === "/admin/setup-password" ||
     pathname.startsWith("/api/admin/auth")
   ) {
     return NextResponse.next();

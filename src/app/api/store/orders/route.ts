@@ -3,6 +3,8 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { requiredPhoneSchema } from "@/lib/validation";
+import { sendEmail } from "@/lib/mailer";
+import { storeOrderReceiptTemplate } from "@/lib/emailTemplates";
 
 const orderSchema = z.object({
   customerName: z.string().trim().min(2, "Full name is required."),
@@ -126,6 +128,31 @@ export async function POST(req: Request) {
       },
       include: { items: true },
     });
+
+    try {
+      const receipt = storeOrderReceiptTemplate({
+        customerName: order.customerName,
+        orderNumber: order.orderNumber,
+        items: order.items.map((item) => ({
+          title: item.productTitle,
+          quantity: item.quantity,
+          lineTotal: item.lineTotal,
+        })),
+        subtotal: order.subtotal,
+        shippingFee: order.shippingFee,
+        taxAmount: order.taxAmount,
+        totalAmount: order.totalAmount,
+      });
+
+      await sendEmail({
+        to: order.email,
+        subject: receipt.subject,
+        html: receipt.html,
+        category: "STORE_ORDER_RECEIPT",
+      });
+    } catch (emailErr) {
+      console.error("Store order receipt email error:", emailErr);
+    }
 
     return NextResponse.json({ success: true, order }, { status: 201 });
   } catch (err) {
