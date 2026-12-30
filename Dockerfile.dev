@@ -11,10 +11,10 @@ COPY prisma ./prisma
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install
 
 COPY . .
-RUN npx prisma generate
+RUN pnpm exec prisma generate
 
 EXPOSE 3000
 ENV HOSTNAME="0.0.0.0"
 ENV PORT=3000
 
-CMD ["sh", "-c", "npx prisma db push && pnpm dev"]
+CMD ["sh", "-c", "pnpm exec prisma db push && pnpm dev"]
