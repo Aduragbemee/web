@@ -15,6 +15,7 @@ import {
   ExternalLink,
   LogOut,
   ShieldCheck,
+  MessageCircle,
 } from "lucide-react";
 
 interface AdminSidebarProps {
@@ -31,6 +32,7 @@ const links = [
   { href: "/admin/listening-parties", label: "Listening Party", icon: Radio },
   { href: "/admin/events", label: "Tour & Events", icon: Calendar },
   { href: "/admin/bookings", label: "Bookings Inbox", icon: Mail },
+  { href: "/admin/support", label: "Live Support", icon: MessageCircle },
   { href: "/admin/store", label: "Store", icon: ShoppingBag },
   { href: "/admin/ministry", label: "Prayers & Fans", icon: Heart },
   { href: "/admin/settings", label: "Settings & Audit", icon: Settings },

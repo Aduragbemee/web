@@ -11,6 +11,7 @@ import { LaunchNotification } from "@/components/ui/LaunchNotification";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { SitePreloader } from "@/components/ui/SitePreloader";
 import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
+import { LiveSupportWidget } from "@/components/support/LiveSupportWidget";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://aduragbemeesings.com";
@@ -142,6 +143,7 @@ export default async function RootLayout({
           <PersistentAudioBar />
           <LaunchNotification />
             <CookieConsent />
+          <LiveSupportWidget />
           <AnalyticsTracker />
           </AudioPlayerProvider>
           </CurrencyProvider>
