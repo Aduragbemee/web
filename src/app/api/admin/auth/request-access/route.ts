@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { sendEmail } from "@/lib/mailer";
+import { sanitizeText, escapeHtml } from "@/lib/sanitize";
 
 const requestSchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name").max(120),
@@ -29,7 +30,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
-    const { fullName, email, requestedRole, note } = parsed.data;
+    const fullName = sanitizeText(parsed.data.fullName, 120);
+    const email = sanitizeText(parsed.data.email, 160);
+    const requestedRole = parsed.data.requestedRole;
+    const note = sanitizeText(parsed.data.note || "", 500);
     const normalizedEmail = email.toLowerCase();
 
     const existing = await prisma.adminUser.findUnique({
@@ -88,9 +92,9 @@ export async function POST(request: Request) {
               <p style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#F26B0F; margin:0 0 8px;">0906 Technologies · Team Access</p>
               <h2 style="margin:0 0 16px; font-weight:600;">New Account Access Request</h2>
               <p style="margin:0 0 12px; font-size:14px; line-height:1.6;">
-                <strong>${fullName}</strong> (${normalizedEmail}) has requested access to the Aduragbemeee Management Portal as <strong>${roleLabel}</strong>.
+                <strong>${escapeHtml(fullName)}</strong> (${escapeHtml(normalizedEmail)}) has requested access to the Aduragbemeee Management Portal as <strong>${escapeHtml(roleLabel)}</strong>.
               </p>
-              ${note ? `<p style="margin:0 0 16px; font-size:13px; color:#3D5554; background:#F3EEE3; padding:12px;">${note}</p>` : ""}
+              ${note ? `<p style="margin:0 0 16px; font-size:13px; color:#3D5554; background:#F3EEE3; padding:12px;">${escapeHtml(note)}</p>` : ""}
               <p style="margin:0; font-size:13px; color:#3D5554;">
                 Sign in as a 0906 Technologies Super Admin and open <strong>Team &amp; Access</strong> (/admin/team) to create and activate this account.
               </p>
