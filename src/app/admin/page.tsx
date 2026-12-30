@@ -13,6 +13,9 @@ export default async function AdminOverviewPage() {
     rsvpsCount,
     subscribersCount,
     prayersCount,
+    ordersCount,
+    donationsCount,
+    openSupportCount,
     recentBookings,
     recentLogs,
   ] = await Promise.all([
@@ -23,18 +26,24 @@ export default async function AdminOverviewPage() {
     prisma.listeningPartyRsvp.count(),
     prisma.newsletterSubscriber.count(),
     prisma.prayerRequest.count(),
+    prisma.storeOrder.count(),
+    prisma.ministryDonation.count(),
+    prisma.supportConversation.count({ where: { status: "NEEDS_HUMAN" } }),
     prisma.booking.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
     prisma.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 6 }),
   ]);
 
   const stats = [
-    { label: "Releases", value: releasesCount, href: "/admin/releases" },
-    { label: "Tour Events", value: eventsCount, href: "/admin/events" },
+    { label: "Live Support Alerts", value: openSupportCount, href: "/admin/support" },
     {
       label: "Pending Bookings",
       value: `${pendingBookings} / ${bookingsCount}`,
       href: "/admin/bookings",
     },
+    { label: "Store Orders", value: ordersCount, href: "/admin/store" },
+    { label: "Partnerships", value: donationsCount, href: "/admin/store" },
+    { label: "Releases", value: releasesCount, href: "/admin/releases" },
+    { label: "Tour Events", value: eventsCount, href: "/admin/events" },
     { label: "Launch RSVPs", value: rsvpsCount, href: "/admin/listening-parties" },
     { label: "Subscribers", value: subscribersCount, href: "/admin/ministry" },
     { label: "Prayers & Reports", value: prayersCount, href: "/admin/ministry" },

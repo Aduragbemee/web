@@ -250,15 +250,17 @@ model MinistryDonation {
 }
 
 model SupportConversation {
-  id           String           @id @default(cuid())
-  sessionToken String           @unique
-  visitorName  String?
-  visitorEmail String?
-  topic        String           @default("GENERAL") // GENERAL | BOOKINGS | STORE | PARTNERSHIP | PRAYER
-  status       String           @default("BOT_ACTIVE") // BOT_ACTIVE | NEEDS_HUMAN | RESOLVED
-  messages     SupportMessage[]
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
+  id                 String           @id @default(cuid())
+  sessionToken       String           @unique
+  visitorName        String?
+  visitorEmail       String?
+  topic              String           @default("GENERAL") // GENERAL | BOOKINGS | STORE | PARTNERSHIP | PRAYER
+  status             String           @default("BOT_ACTIVE") // BOT_ACTIVE | NEEDS_HUMAN | RESOLVED
+  assignedAgentEmail String?
+  assignedAgentName  String?
+  messages           SupportMessage[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
 }
 
 model SupportMessage {

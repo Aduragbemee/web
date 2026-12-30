@@ -20,16 +20,6 @@ const QUICK_TOPICS = [
   "Speak to Management",
 ];
 
-function getOrCreateSessionToken(): string {
-  const key = "ags_support_session";
-  let token = localStorage.getItem(key);
-  if (!token) {
-    token = `ags-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    localStorage.setItem(key, token);
-  }
-  return token;
-}
-
 function formatTime(iso: string): string {
   try {
     return new Date(iso).toLocaleTimeString([], {
@@ -44,25 +34,19 @@ function formatTime(iso: string): string {
 export function LiveSupportWidget() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [sessionToken, setSessionToken] = useState<string>("");
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [convStatus, setConvStatus] = useState<string>("BOT_ACTIVE");
+  const [hasEmail, setHasEmail] = useState(false);
+  const [followUpEmail, setFollowUpEmail] = useState("");
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
+  // Real-time SSE connection via secure httpOnly cookie
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    setSessionToken(getOrCreateSessionToken());
-  }, []);
+    if (!open) return;
 
-  // Real-time SSE connection when chat window is open
-  useEffect(() => {
-    if (!open || !sessionToken) return;
-
-    const es = new EventSource(
-      `/api/support/stream?sessionToken=${encodeURIComponent(sessionToken)}`
-    );
+    const es = new EventSource("/api/support/stream");
 
     es.onmessage = (event) => {
       try {
@@ -70,9 +54,8 @@ export function LiveSupportWidget() {
         if (Array.isArray(data.messages)) {
           setMessages(data.messages);
         }
-        if (data.status) {
-          setConvStatus(data.status);
-        }
+        if (data.status) setConvStatus(data.status);
+        if (data.visitorEmail) setHasEmail(true);
       } catch {
         // ignore parse errors
       }
@@ -81,7 +64,7 @@ export function LiveSupportWidget() {
     return () => {
       es.close();
     };
-  }, [open, sessionToken]);
+  }, [open]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -89,9 +72,23 @@ export function LiveSupportWidget() {
 
   if (pathname?.startsWith("/admin")) return null;
 
+  async function saveFollowUpEmail(e: React.FormEvent) {
+    e.preventDefault();
+    if (!followUpEmail.trim()) return;
+    const res = await fetch("/api/support/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorEmail: followUpEmail.trim() }),
+    });
+    if (res.ok) {
+      setHasEmail(true);
+      setFollowUpEmail("");
+    }
+  }
+
   async function sendMessage(text: string) {
     const trimmed = text.trim();
-    if (!trimmed || !sessionToken || sending) return;
+    if (!trimmed || sending) return;
 
     setSending(true);
     setInput("");
@@ -99,10 +96,11 @@ export function LiveSupportWidget() {
       const res = await fetch("/api/support/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionToken, content: trimmed }),
+        body: JSON.stringify({ content: trimmed }),
       });
       if (res.ok) {
         const data = await res.json();
+        if (data.status) setConvStatus(data.status);
         setMessages((prev) => {
           const next = [...prev];
           if (
@@ -303,6 +301,29 @@ export function LiveSupportWidget() {
                   </button>
                 ))}
               </div>
+            )}
+
+            {/* Optional Email Capture on Human Escalation */}
+            {convStatus === "NEEDS_HUMAN" && !hasEmail && (
+              <form
+                onSubmit={saveFollowUpEmail}
+                className="px-4 py-2.5 bg-ink-surface border-t border-bone/10 flex items-center gap-2"
+              >
+                <input
+                  type="email"
+                  required
+                  value={followUpEmail}
+                  onChange={(e) => setFollowUpEmail(e.target.value)}
+                  placeholder="Email for follow-up (optional)"
+                  className="flex-1 rounded-md bg-ink-deep border border-bone/15 px-3 py-1.5 text-[11px] text-bone focus:outline-none focus:border-clementine"
+                />
+                <button
+                  type="submit"
+                  className="rounded-md bg-clementine text-ink px-3 py-1.5 text-[10px] uppercase tracking-wider font-semibold cursor-pointer"
+                >
+                  Save
+                </button>
+              </form>
             )}
 
             {/* Integrated Pill Composer */}

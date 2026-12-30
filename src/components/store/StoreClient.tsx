@@ -139,6 +139,9 @@ export function StoreClient({ products }: { products: Product[] }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...checkoutForm,
+          notes: `[${currency} · ${paymentMethod}]${
+            checkoutForm.notes ? ` ${checkoutForm.notes}` : ""
+          }`,
           shippingMethod,
           items: bag.map((i) => ({
             productId: i.product.id,
