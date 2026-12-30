@@ -117,6 +117,78 @@ export const requiredPhoneSchema = z
   })
   .transform((val) => validateInternationalPhone(val).normalized || val);
 
+const DISPOSABLE_DOMAINS = new Set([
+  "mailinator.com",
+  "tempmail.com",
+  "temp-mail.org",
+  "guerrillamail.com",
+  "yopmail.com",
+  "10minutemail.com",
+  "trashmail.com",
+  "sharklasers.com",
+  "throwawaymail.com",
+]);
+
+export function checkAntiBot(body: Record<string, unknown>): {
+  ok: boolean;
+  message?: string;
+} {
+  // 1. Honeypot trap: real humans never fill this hidden field
+  if (typeof body._hp === "string" && body._hp.trim().length > 0) {
+    return { ok: false, message: "Submission rejected." };
+  }
+
+  // 2. Minimum human dwell time (1.2 seconds) when client timestamp is provided
+  if (typeof body._ts === "number" && body._ts > 0) {
+    const elapsed = Date.now() - body._ts;
+    if (elapsed < 1200) {
+      return {
+        ok: false,
+        message: "Please take a moment to review your details before submitting.",
+      };
+    }
+  }
+
+  return { ok: true };
+}
+
+export const strictNameSchema = z
+  .string()
+  .trim()
+  .min(2, "Please enter a valid name.")
+  .max(100, "Name is too long.")
+  .refine((val) => /[a-zA-Z]{2,}/.test(val), "Please enter a real name.")
+  .refine(
+    (val) => !/(<[^>]+>|https?:\/\/)/i.test(val),
+    "Invalid characters detected."
+  );
+
+export const strictEmailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .email("Please enter a valid email address.")
+  .refine((val) => {
+    const domain = val.split("@")[1] || "";
+    return !DISPOSABLE_DOMAINS.has(domain);
+  }, "Please use a permanent, non-disposable email address.");
+
+export function strictTextSchema(minLen = 10, maxLen = 2000) {
+  return z
+    .string()
+    .trim()
+    .min(minLen, `Please enter at least ${minLen} characters.`)
+    .max(maxLen, `Message must be under ${maxLen} characters.`)
+    .refine(
+      (val) => !/<script|<iframe|javascript:/i.test(val),
+      "Invalid content detected."
+    )
+    .refine((val) => {
+      const links = val.match(/https?:\/\//gi);
+      return !links || links.length <= 2;
+    }, "Too many links detected in message.");
+}
+
 export const optionalPhoneSchema = z
   .string()
   .trim()

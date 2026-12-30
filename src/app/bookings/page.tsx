@@ -32,6 +32,8 @@ type FieldErrors = Partial<Record<keyof typeof initialForm, string[]>>;
 
 export default function BookingsPage() {
   const [form, setForm] = useState(initialForm);
+  const [honeypot, setHoneypot] = useState("");
+  const [mountedAt] = useState(() => Date.now());
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
     "idle"
@@ -56,7 +58,7 @@ export default function BookingsPage() {
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, _hp: honeypot, _ts: mountedAt }),
       });
       const data = await res.json();
       if (res.ok) {
@@ -190,6 +192,16 @@ export default function BookingsPage() {
             </div>
           ) : (
             <form noValidate onSubmit={handleSubmit} className="space-y-9">
+              {/* Invisible Anti-Bot Honeypot */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="sr-only"
+              />
               {/* Section 01: Organizer Details */}
               <div>
                 <p className="text-[10px] uppercase tracking-[0.26em] text-clementine mb-4">

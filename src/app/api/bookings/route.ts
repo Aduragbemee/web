@@ -2,19 +2,19 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
-import { requiredPhoneSchema } from "@/lib/validation";
+import {
+  requiredPhoneSchema,
+  strictNameSchema,
+  strictEmailSchema,
+  strictTextSchema,
+  checkAntiBot,
+} from "@/lib/validation";
 import { coreApi } from "@/lib/core-api";
 
 const bookingSchema = z.object({
-  organizationName: z
-    .string()
-    .trim()
-    .min(2, "Please enter the church or organization name."),
-  contactName: z
-    .string()
-    .trim()
-    .min(2, "Please enter the primary contact person's name."),
-  email: z.string().trim().email("Please enter a valid email address."),
+  organizationName: strictNameSchema,
+  contactName: strictNameSchema,
+  email: strictEmailSchema,
   phone: requiredPhoneSchema,
   eventType: z.enum([
     "Church Service",
@@ -46,10 +46,7 @@ const bookingSchema = z.object({
     "Ticketed Event",
     "Registration Required",
   ]),
-  details: z
-    .string()
-    .trim()
-    .min(15, "Please share at least 15 characters describing the event vision."),
+  details: strictTextSchema(15, 2000),
 });
 
 export async function POST(req: Request) {
@@ -63,6 +60,10 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
+    const bot = checkAntiBot(body);
+    if (!bot.ok) {
+      return NextResponse.json({ error: bot.message }, { status: 400 });
+    }
     const parsed = bookingSchema.safeParse(body);
 
     if (!parsed.success) {

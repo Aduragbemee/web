@@ -1,16 +1,34 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { coreApi } from "@/lib/core-api";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { strictEmailSchema, checkAntiBot } from "@/lib/validation";
 
 const newsletterSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
-  name: z.string().optional(),
+  email: strictEmailSchema,
+  name: z.string().trim().max(100).optional(),
 });
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit(
+    `newsletter:${getClientIp(req)}`,
+    10,
+    10 * 60 * 1000
+  );
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json();
+    const bot = checkAntiBot(body);
+    if (!bot.ok) {
+      return NextResponse.json({ error: bot.message }, { status: 400 });
+    }
+
     const parsed = newsletterSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -19,22 +37,11 @@ export async function POST(req: Request) {
       );
     }
 
-    try {
-      await coreApi.subscribeNewsletter({
-        email: parsed.data.email.toLowerCase(),
-        full_name: parsed.data.name,
-        source: "web_newsletter",
-      });
-      return NextResponse.json({ success: true, source: "core-api" });
-    } catch (coreErr) {
-      console.warn("Go core-api newsletter forward failed, falling back to local Prisma:", coreErr);
-    }
-
     await prisma.newsletterSubscriber.upsert({
-      where: { email: parsed.data.email.toLowerCase() },
+      where: { email: parsed.data.email },
       update: { name: parsed.data.name || undefined },
       create: {
-        email: parsed.data.email.toLowerCase(),
+        email: parsed.data.email,
         name: parsed.data.name || null,
       },
     });

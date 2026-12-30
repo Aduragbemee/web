@@ -1,26 +1,37 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { coreApi } from "@/lib/core-api";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import {
+  strictNameSchema,
+  strictEmailSchema,
+  strictTextSchema,
+  checkAntiBot,
+} from "@/lib/validation";
 
 const prayerSchema = z.object({
-  name: z.string().trim().min(2, "Please enter your name."),
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email address.")
-    .optional()
-    .or(z.literal("")),
+  name: strictNameSchema,
+  email: strictEmailSchema.optional().or(z.literal("")),
   category: z.enum(["PRAYER", "TESTIMONY"]).default("PRAYER"),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Please share at least 10 characters for your prayer or testimony."),
+  message: strictTextSchema(10, 1500),
 });
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit(`prayer:${getClientIp(req)}`, 10, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many submissions. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json();
+    const bot = checkAntiBot(body);
+    if (!bot.ok) {
+      return NextResponse.json({ error: bot.message }, { status: 400 });
+    }
+
     const parsed = prayerSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -32,25 +43,10 @@ export async function POST(req: Request) {
       );
     }
 
-    try {
-      const coreRes = await coreApi.submitBooking({
-        inquiry_type: "other",
-        full_name: parsed.data.name,
-        email: parsed.data.email ? parsed.data.email.toLowerCase() : "prayer@aduragbemeesings.com",
-        message: `[${parsed.data.category}] ${parsed.data.message}`,
-      });
-      return NextResponse.json(
-        { success: true, id: coreRes.data.id, referenceCode: coreRes.data.reference_code, source: "core-api" },
-        { status: 201 }
-      );
-    } catch (coreErr) {
-      console.warn("Go core-api prayer forward failed, falling back to local Prisma:", coreErr);
-    }
-
     const record = await prisma.prayerRequest.create({
       data: {
         name: parsed.data.name,
-        email: parsed.data.email ? parsed.data.email.toLowerCase() : null,
+        email: parsed.data.email || null,
         category: parsed.data.category,
         message: parsed.data.message,
         isPublic: false,
