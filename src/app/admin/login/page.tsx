@@ -37,11 +37,15 @@ export default function AdminLoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "request">("signin");
 
-  // Sign-in state
+  // Sign-in & MFA state
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [mfaStep, setMfaStep] = useState(false);
+  const [maskedEmail, setMaskedEmail] = useState("");
+  const [mfaCode, setMfaCode] = useState("");
+  const [mfaResent, setMfaResent] = useState(false);
 
   // Forgot-password state
   const [showForgot, setShowForgot] = useState(false);
@@ -72,7 +76,12 @@ export default function AdminLoginPage() {
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
-      if (res.ok) {
+      if (res.ok && data.mfaRequired) {
+        setMaskedEmail(data.maskedEmail || email);
+        setMfaStep(true);
+        setMfaCode("");
+        setMfaResent(false);
+      } else if (res.ok) {
         router.push("/admin");
         router.refresh();
       } else {
@@ -82,6 +91,50 @@ export default function AdminLoginPage() {
       setError("Connection issue. Please try again.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleVerifyMfa(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/auth/verify-mfa", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: mfaCode }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        router.push("/admin");
+        router.refresh();
+      } else {
+        setError(data.error || "Invalid verification code.");
+      }
+    } catch {
+      setError("Connection issue. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleResendMfa() {
+    setError("");
+    setMfaResent(false);
+    try {
+      const res = await fetch("/api/admin/auth/verify-mfa", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "RESEND" }),
+      });
+      if (res.ok) {
+        setMfaResent(true);
+      } else {
+        const data = await res.json();
+        setError(data.error || "Unable to resend code.");
+      }
+    } catch {
+      setError("Connection issue. Please try again.");
     }
   }
 
@@ -231,6 +284,86 @@ export default function AdminLoginPage() {
           </div>
 
           {mode === "signin" ? (
+            mfaStep ? (
+              <>
+                <div className="mb-7">
+                  <p className="text-[10px] uppercase tracking-[0.26em] text-clementine font-medium">
+                    2-Step Verification
+                  </p>
+                  <h2 className="mt-2 font-editorial text-3xl text-bone">
+                    Enter Verification Code
+                  </h2>
+                  <p className="mt-1.5 text-xs text-bone-muted leading-relaxed">
+                    We sent a 6-digit code to{" "}
+                    <span className="text-bone font-medium">{maskedEmail}</span>
+                    . Enter it below to finish signing in.
+                  </p>
+                </div>
+
+                <form onSubmit={handleVerifyMfa} className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="mfa-code"
+                      className="block text-[11px] uppercase tracking-[0.2em] text-bone-muted mb-1.5"
+                    >
+                      6-Digit Code
+                    </label>
+                    <input
+                      id="mfa-code"
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]{6}"
+                      maxLength={6}
+                      required
+                      autoFocus
+                      value={mfaCode}
+                      onChange={(e) =>
+                        setMfaCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                      }
+                      placeholder="000000"
+                      className="w-full rounded-md bg-ink-deep border border-bone/15 px-4 py-3.5 text-center font-mono text-2xl tracking-[0.45em] text-bone focus:outline-none focus:border-clementine"
+                    />
+                  </div>
+
+                  {error && <p className="text-xs text-red-400">{error}</p>}
+                  {mfaResent && (
+                    <p className="text-xs text-emerald-400">
+                      A new 6-digit code has been sent to your email.
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading || mfaCode.length !== 6}
+                    className="w-full py-3.5 rounded-md bg-clementine text-ink text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  >
+                    <ShieldCheck className="w-4 h-4" />
+                    {loading ? "Verifying..." : "Verify & Sign In"}
+                  </button>
+                </form>
+
+                <div className="mt-6 pt-4 border-t border-bone/10 flex items-center justify-between text-xs">
+                  <button
+                    type="button"
+                    onClick={handleResendMfa}
+                    className="text-clementine hover:underline cursor-pointer"
+                  >
+                    Resend code
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMfaStep(false);
+                      setError("");
+                      setMfaCode("");
+                    }}
+                    className="text-bone-muted hover:text-bone cursor-pointer"
+                  >
+                    Use a different account
+                  </button>
+                </div>
+              </>
+            ) : (
             <>
               <div className="mb-7">
                 <p className="text-[10px] uppercase tracking-[0.26em] text-clementine font-medium">
@@ -358,6 +491,7 @@ export default function AdminLoginPage() {
                 &amp; Access.
               </p>
             </>
+            )
           ) : (
             <>
               <div className="mb-6">

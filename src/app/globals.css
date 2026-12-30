@@ -50,21 +50,21 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --color-ink: #f3eee3;
-  --color-ink-deep: #e8e1d1;
+  --color-ink: #f7f6f2;
+  --color-ink-deep: #f2f0ea;
   --color-ink-surface: #ffffff;
   --color-clementine: #d95a06;
   --color-glow: #b8860b;
   --color-lemon: #061c1c;
-  --color-bone: #061c1c;
-  --color-bone-muted: #4a605f;
-  --color-obsidian: #f3eee3;
-  --color-charcoal: #e8e1d1;
+  --color-bone: #0b1f1f;
+  --color-bone-muted: #526766;
+  --color-obsidian: #f7f6f2;
+  --color-charcoal: #f2f0ea;
   --color-surface: #ffffff;
   --color-gold: #b8860b;
   --color-gold-soft: #061c1c;
-  --color-ivory: #061c1c;
-  --color-ivory-muted: #4a605f;
+  --color-ivory: #0b1f1f;
+  --color-ivory-muted: #526766;
 }
 
 html {

@@ -9,7 +9,7 @@ export default async function AdminLayout({
 }) {
   const session = await getAdminSession();
 
-  // Login page renders without sidebar
+  // Login & setup-password pages render without sidebar
   if (!session) {
     return <>{children}</>;
   }
@@ -23,7 +23,11 @@ export default async function AdminLayout({
         realRole={session.role}
         effectiveRole={effectiveRole}
       />
-      <div className="flex-1 p-6 sm:p-10 max-w-6xl w-full">{children}</div>
+      <main className="flex-1 min-w-0">
+        <div className="mx-auto max-w-7xl px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+          {children}
+        </div>
+      </main>
     </div>
   );
 }

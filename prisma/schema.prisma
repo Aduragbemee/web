@@ -370,3 +370,13 @@ model EmailLog {
   errorMessage String?
   createdAt    DateTime  @default(now())
 }
+
+model AdminMfaChallenge {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}

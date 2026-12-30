@@ -1,6 +1,8 @@
 interface EmailLayoutOptions {
   title: string;
   previewText?: string;
+  logoUrl?: string;
+  headerImageUrl?: string;
   bodyHtml: string;
   ctaLabel?: string;
   ctaUrl?: string;
@@ -20,6 +22,8 @@ function escapeHtml(value: string): string {
 function renderBrandedEmail({
   title,
   previewText,
+  logoUrl,
+  headerImageUrl,
   bodyHtml,
   ctaLabel,
   ctaUrl,
@@ -27,13 +31,30 @@ function renderBrandedEmail({
   includeTrackingPixel = false,
 }: EmailLayoutOptions): string {
   const safePreview = previewText ? escapeHtml(previewText) : "";
+  const logoLockup = logoUrl
+    ? `<img src="${escapeHtml(logoUrl)}" alt="Aduragbemeee" style="display:inline-block;max-height:38px;width:auto;border:0;" />`
+    : `<span style="display:inline-block;width:40px;height:40px;line-height:40px;border-radius:12px;background-color:#061C1C;color:#F6EE8F;font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:500;text-align:center;">A</span>`;
+
+  const headerBanner = headerImageUrl
+    ? `
+      <tr>
+        <td style="padding: 8px 36px 28px 36px;">
+          <img
+            src="${escapeHtml(headerImageUrl)}"
+            alt="${escapeHtml(title)}"
+            style="display: block; width: 100%; max-height: 360px; object-fit: cover; border-radius: 14px; border: 0;"
+          />
+        </td>
+      </tr>
+    `
+    : "";
   const ctaBlock =
     ctaLabel && ctaUrl
       ? `
-        <div style="margin: 28px 0 12px 0; text-align: left;">
+        <div style="margin: 32px 0 8px 0; text-align: center;">
           <a
             href="${escapeHtml(ctaUrl)}"
-            style="display: inline-block; background-color: #F26B0F; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.04em; padding: 13px 26px; border-radius: 9999px;"
+            style="display: inline-block; background-color: #061C1C; color: #FFFFFF; text-decoration: none; font-weight: 500; font-size: 14px; letter-spacing: 0.01em; padding: 13px 30px; border-radius: 9999px;"
           >
             ${escapeHtml(ctaLabel)}
           </a>
@@ -42,8 +63,8 @@ function renderBrandedEmail({
       : "";
 
   const unsubscribeBlock = unsubscribeUrl
-    ? `<p style="margin: 8px 0 0 0; font-size: 11px; color: #6B7280;">
-         Prefer fewer emails? <a href="${escapeHtml(unsubscribeUrl)}" style="color: #061C1C; text-decoration: underline;">Unsubscribe</a>
+    ? `<p style="margin: 12px 0 0 0; font-size: 11px; color: #86868B;">
+         <a href="${escapeHtml(unsubscribeUrl)}" style="color: #526766; text-decoration: underline;">Unsubscribe</a>
        </p>`
     : "";
 
@@ -54,42 +75,55 @@ function renderBrandedEmail({
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(title)}</title>
   </head>
-  <body style="margin: 0; padding: 0; background-color: #EAE4D7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #061C1C;">
+  <body style="margin: 0; padding: 0; background-color: #F5F5F7; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1D1D1F; -webkit-font-smoothing: antialiased;">
     ${
       safePreview
         ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${safePreview}</div>`
         : ""
     }
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #EAE4D7; padding: 32px 16px;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #F5F5F7; padding: 40px 16px;">
       <tr>
         <td align="center">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 600px; background-color: #F3EEE3; border-radius: 16px; overflow: hidden; border: 1px solid #DFD7C5;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 640px; background-color: #FFFFFF; border-radius: 20px; overflow: hidden;">
+            <!-- Subtle Brand Accent Bar -->
             <tr>
-              <td style="background-color: #061C1C; padding: 28px 32px; text-align: left;">
-                <p style="margin: 0; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #F26B0F; font-weight: 600;">
-                  Official Communication
-                </p>
-                <h1 style="margin: 8px 0 0 0; font-size: 26px; line-height: 1.2; font-weight: 700; color: #F3EEE3; letter-spacing: 0.02em;">
-                  Aduragbemeee
-                </h1>
+              <td style="height: 3px; line-height: 3px; font-size: 0; background: linear-gradient(90deg, #061C1C 0%, #D95A06 55%, #E6B422 100%);">&nbsp;</td>
+            </tr>
+            <!-- Minimalist Floating Logo -->
+            <tr>
+              <td style="padding: 40px 36px 20px 36px; text-align: center;">
+                ${logoLockup}
               </td>
             </tr>
+            <!-- Hero Display Headline -->
             <tr>
-              <td style="padding: 32px; font-size: 15px; line-height: 1.65; color: #162929;">
-                <h2 style="margin: 0 0 16px 0; font-size: 20px; line-height: 1.3; color: #061C1C;">
+              <td style="padding: 4px 44px 24px 44px; text-align: center;">
+                <h1 style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Georgia, serif; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; color: #061C1C;">
                   ${escapeHtml(title)}
-                </h2>
+                </h1>
+                ${
+                  safePreview
+                    ? `<p style="margin: 12px auto 0 auto; max-width: 460px; font-size: 16px; line-height: 1.5; color: #6E6E73; font-weight: 400;">${safePreview}</p>`
+                    : ""
+                }
+              </td>
+            </tr>
+            ${headerBanner}
+            <!-- Editorial Body -->
+            <tr>
+              <td style="padding: 8px 44px 40px 44px; font-size: 16px; line-height: 1.7; color: #1D1D1F;">
                 ${bodyHtml}
                 ${ctaBlock}
               </td>
             </tr>
+            <!-- Minimalist Footer -->
             <tr>
-              <td style="padding: 20px 32px 28px 32px; border-top: 1px solid #DFD7C5; text-align: left;">
-                <p style="margin: 0; font-size: 12px; color: #4B5563;">
-                  &copy; ${new Date().getFullYear()} Aduragbemeee. All rights reserved.
+              <td style="padding: 28px 44px 36px 44px; border-top: 1px solid #F0F0F2; text-align: center;">
+                <p style="margin: 0; font-size: 12px; color: #86868B;">
+                  Aduragbemeee · Minister Aduragbemi Adekoya
                 </p>
-                <p style="margin: 4px 0 0 0; font-size: 11px; color: #6B7280;">
-                  Managed by 0906 Technologies
+                <p style="margin: 6px 0 0 0; font-size: 11px; color: #A1A1A6;">
+                  &copy; ${new Date().getFullYear()} Aduragbemeee Ministries. All rights reserved.
                 </p>
                 ${unsubscribeBlock}
               </td>
@@ -355,15 +389,20 @@ export function newsletterWelcomeTemplate(params: {
 
 export function marketingCampaignTemplate(params: {
   subject: string;
+  headline?: string | null;
   previewText?: string | null;
+  logoUrl?: string | null;
+  headerImageUrl?: string | null;
   bodyHtml: string;
   ctaLabel?: string;
   ctaUrl?: string;
   unsubscribeUrl?: string;
 }): { subject: string; html: string } {
   const html = renderBrandedEmail({
-    title: params.subject,
+    title: params.headline?.trim() || params.subject,
     previewText: params.previewText ?? undefined,
+    logoUrl: params.logoUrl ?? undefined,
+    headerImageUrl: params.headerImageUrl ?? undefined,
     bodyHtml: params.bodyHtml,
     ctaLabel: params.ctaLabel,
     ctaUrl: params.ctaUrl,

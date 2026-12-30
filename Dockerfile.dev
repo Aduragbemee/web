@@ -17,4 +17,4 @@ EXPOSE 3000
 ENV HOSTNAME="0.0.0.0"
 ENV PORT=3000
 
-CMD ["sh", "-c", "pnpm exec prisma db push && pnpm dev"]
+CMD ["sh", "-c", "pnpm exec prisma generate && pnpm exec prisma db push && pnpm dev"]

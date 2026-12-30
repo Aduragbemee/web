@@ -13,10 +13,23 @@ services:
       - WATCHPACK_POLLING=true
       - WATCHPACK_POLLING_INTERVAL=500
       - CHOKIDAR_USEPOLLING=true
-      - SMTP_HOST=${SMTP_HOST:-host.docker.internal}
+      - SMTP_HOST=${SMTP_HOST:-mailpit}
       - SMTP_PORT=${SMTP_PORT:-1025}
+      - CORE_API_URL=${CORE_API_URL:-http://host.docker.internal:8080}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - .:/app
       - /app/node_modules
       - /app/.next
+    depends_on:
+      - mailpit
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: aduragbemeee-mailpit
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
     restart: unless-stopped

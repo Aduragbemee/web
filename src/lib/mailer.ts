@@ -53,7 +53,7 @@ export async function sendEmail({
     },
   });
 
-  const trackingPixelUrl = `${getAppBaseUrl()}/api/email/track/${log.id}`;
+  const trackingPixelUrl = `${getAppBaseUrl()}/api/email/track/open/${log.id}`;
   const trackingPixelTag = `<img src="${trackingPixelUrl}" alt="" width="1" height="1" style="display:none;width:1px;height:1px;border:0;" />`;
   const finalHtml = html.includes("{{TRACK_PIXEL}}")
     ? html.replaceAll("{{TRACK_PIXEL}}", trackingPixelTag)
@@ -80,24 +80,51 @@ export async function sendEmail({
         throw new Error(`Resend API error (${response.status}): ${errorText}`);
       }
     } else {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST || "127.0.0.1",
-        port: Number(process.env.SMTP_PORT || 1025),
-        secure: process.env.SMTP_SECURE === "true",
-        auth: process.env.SMTP_USER
-          ? {
-              user: process.env.SMTP_USER,
-              pass: process.env.SMTP_PASS,
-            }
-          : undefined,
-      });
+      const configuredHost = process.env.SMTP_HOST || "mailpit";
+      const port = Number(process.env.SMTP_PORT || 1025);
+      const secure = process.env.SMTP_SECURE === "true";
+      const auth = process.env.SMTP_USER
+        ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+        : undefined;
 
-      await transporter.sendMail({
-        from: getFromAddress(),
-        to,
-        subject,
-        html: finalHtml,
-      });
+      // Try configured host first, then dev fallbacks (mailpit, host.docker.internal, 127.0.0.1)
+      const candidateHosts = Array.from(
+        new Set(
+          process.env.NODE_ENV === "production"
+            ? [configuredHost]
+            : [configuredHost, "mailpit", "host.docker.internal", "127.0.0.1"]
+        )
+      );
+
+      let lastErr: unknown = null;
+      let delivered = false;
+      for (const host of candidateHosts) {
+        try {
+          const transporter = nodemailer.createTransport({
+            host,
+            port,
+            secure,
+            connectionTimeout: 4000,
+            auth,
+          });
+          await transporter.sendMail({
+            from: getFromAddress(),
+            to,
+            subject,
+            html: finalHtml,
+          });
+          delivered = true;
+          break;
+        } catch (e) {
+          lastErr = e;
+        }
+      }
+
+      if (!delivered) {
+        throw lastErr instanceof Error
+          ? lastErr
+          : new Error("Unable to connect to SMTP server (Mailpit). Run `make dev-up` to start Mailpit.");
+      }
     }
 
     await prisma.emailLog.update({
