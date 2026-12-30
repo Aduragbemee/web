@@ -62,7 +62,7 @@ verify: ## Full CI verification (Prisma, TypeScript, ESLint, Build)
 ##@ Docker — Development
 dev-up: ## Build and start the development container (hot reload)
 	$(COMPOSE_DEV) up --build -d
-	@echo "Dev container running at http://localhost:3000"
+	@echo "Dev container running at http://localhost:$${PORT:-3005}"
 
 dev-down: ## Stop and remove development containers
 	$(COMPOSE_DEV) down
