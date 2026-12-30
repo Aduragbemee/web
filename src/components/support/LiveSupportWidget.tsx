@@ -219,10 +219,8 @@ export function LiveSupportWidget() {
                   </span>
                 </div>
                 <div className="rounded-2xl rounded-bl-sm bg-ink-surface border border-bone/10 px-4 py-3 text-xs text-bone/90 leading-relaxed max-w-[82%]">
-                  Peace to you. How can we help today? Ask about bookings,
-                  music, partnership, or paste an order code (
-                  <span className="font-mono text-lemon">AGS-ORD-...</span>) to
-                  track it live.
+                  Peace to you. How can we help today? Ask about inviting the
+                  ministry, music, store orders, partnership, or prayer.
                 </div>
               </div>
 

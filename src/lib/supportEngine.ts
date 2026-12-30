@@ -84,7 +84,7 @@ export async function generateConciergeReply(
       topic: "STORE",
       escalateToHuman: false,
       reply:
-        "You can browse official editions and apparel at /store. We support NGN (₦), USD ($), GBP (£), and EUR (€) with Paystack, Direct Bank Transfer, and International Cards. You can also paste an order reference (e.g. AGS-ORD-2026-XXXX) here to check its live status.",
+        "You can explore our official store for apparel, music, and devotionals — and pay easily in Naira or your preferred currency. If you've already placed an order, just share your order number here and I'll check on it for you.",
     };
   }
 
@@ -94,7 +94,7 @@ export async function generateConciergeReply(
       topic: "PARTNERSHIP",
       escalateToHuman: false,
       reply:
-        "Thank you for your heart to partner with Aduragbemeee Ministries. You can sow willingly (monthly or one-time) in NGN, USD, GBP, or EUR via the Partnership section on /store or the Sponsorship section on the Home page.",
+        "Thank you for your heart to partner with Aduragbemeee Ministries. You can give freely — monthly or once — in your preferred currency from our Store or Home page.",
     };
   }
 
@@ -104,7 +104,7 @@ export async function generateConciergeReply(
       topic: "PRAYER",
       escalateToHuman: false,
       reply:
-        "Our intercession team would be honored to stand in prayer with you. You can submit a confidential prayer request or share a testimony anytime at /ministry.",
+        "We would be honored to pray with you. You can share a confidential prayer request or a testimony anytime on our Ministry page.",
     };
   }
 
@@ -172,6 +172,6 @@ export async function generateConciergeReply(
     topic: "GENERAL",
     escalateToHuman: false,
     reply:
-      "Peace to you. I can help with ministration bookings (/bookings), music & gatherings (/music, /events), store orders (/store), ministry partnership, or prayer requests (/ministry). You can also type 'speak to management' to connect with a live team member.",
+      "Peace to you. I can help with ministration invitations, music, upcoming gatherings, store orders, partnership, or prayer requests. You can also type 'speak to management' anytime to reach our team directly.",
   };
 }
