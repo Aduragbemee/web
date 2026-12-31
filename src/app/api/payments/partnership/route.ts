@@ -2,11 +2,15 @@ import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { optionalPhoneSchema } from "@/lib/validation";
+import { sendEmail } from "@/lib/mailer";
+import { partnershipReceiptTemplate } from "@/lib/emailTemplates";
 
 const partnershipSchema = z.object({
   partnerName: z.string().trim().min(2, "Please enter your full name."),
   email: z.string().trim().email("Please enter a valid email address."),
-  phone: z.string().trim().optional(),
+  phone: optionalPhoneSchema,
   tier: z.string().trim().min(2),
   frequency: z.enum(["MONTHLY", "ONE_TIME"]).default("MONTHLY"),
   currency: z.enum(["NGN", "USD", "GBP", "EUR"]).default("NGN"),
@@ -18,6 +22,14 @@ const partnershipSchema = z.object({
 });
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit(`partnership:${getClientIp(req)}`, 15, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = partnershipSchema.safeParse({
@@ -87,6 +99,26 @@ export async function POST(req: Request) {
       } catch (psErr) {
         console.error("Paystack init warning:", psErr);
       }
+    }
+
+    try {
+      const receipt = partnershipReceiptTemplate({
+        partnerName: donation.partnerName,
+        referenceCode: donation.referenceCode,
+        tier: donation.tier,
+        frequency: donation.frequency,
+        currency: donation.currency,
+        amount: donation.amount,
+      });
+
+      await sendEmail({
+        to: donation.email,
+        subject: receipt.subject,
+        html: receipt.html,
+        category: "PARTNERSHIP_RECEIPT",
+      });
+    } catch (emailErr) {
+      console.error("Partnership receipt email error:", emailErr);
     }
 
     return NextResponse.json(

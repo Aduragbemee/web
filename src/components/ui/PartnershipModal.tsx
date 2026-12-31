@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, CheckCircle2, ShieldCheck, Heart } from "lucide-react";
 import { useCurrency, CURRENCIES } from "@/context/CurrencyContext";
 import { CurrencySelector } from "@/components/ui/CurrencySelector";
+import { PhoneInput } from "@/components/ui/PhoneInput";
 
 interface PartnershipModalProps {
   open: boolean;
@@ -230,7 +231,7 @@ export function PartnershipModal({
                     placeholder="Full Name / Organization *"
                     className="w-full rounded-md bg-ink-deep border border-bone/15 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                   />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="space-y-3">
                     <input
                       type="email"
                       value={email}
@@ -238,11 +239,10 @@ export function PartnershipModal({
                       placeholder="Email Address *"
                       className="w-full rounded-md bg-ink-deep border border-bone/15 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                     />
-                    <input
+                    <PhoneInput
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={setPhone}
                       placeholder="Phone (Optional)"
-                      className="w-full rounded-md bg-ink-deep border border-bone/15 px-4 py-3 text-sm text-bone focus:outline-none focus:border-clementine"
                     />
                   </div>
 

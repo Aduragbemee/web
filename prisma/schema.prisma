@@ -8,12 +8,37 @@ datasource db {
 }
 
 model AdminUser {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String    @id @default(cuid())
+  email        String    @unique
   name         String
   passwordHash String
-  role         String   @default("AGENCY_ADMIN") // AGENCY_ADMIN | ARTIST_MANAGER
-  createdAt    DateTime @default(now())
+  role         String    @default("AGENCY_ADMIN") // AGENCY_ADMIN | ARTIST_MANAGER
+  isActive     Boolean   @default(true)
+  tokenVersion Int       @default(1)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+}
+
+model AdminInviteToken {
+  id        String    @id @default(cuid())
+  email     String
+  tokenHash String    @unique
+  type      String    @default("INVITE")
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model AdminAccessRequest {
+  id              String    @id @default(cuid())
+  fullName        String
+  email           String
+  requestedRole   String    @default("ARTIST_MANAGER") // ARTIST_MANAGER | AGENCY_ADMIN
+  note            String?
+  status          String    @default("PENDING") // PENDING | APPROVED | DECLINED
+  reviewedByEmail String?
+  reviewedAt      DateTime?
+  createdAt       DateTime  @default(now())
 }
 
 model AuditLog {
@@ -192,10 +217,11 @@ model StoreOrder {
   city           String
   country        String
   shippingMethod String           @default("STANDARD") // STANDARD | EXPRESS
-  subtotal       Float
-  shippingFee    Float
-  taxAmount      Float
-  totalAmount    Float
+  subtotal          Float
+  shippingFee       Float
+  taxAmount         Float
+  platformFeeAmount Float            @default(0)
+  totalAmount       Float
   status         String           @default("PENDING") // PENDING | PAID | SHIPPED | DELIVERED | CANCELLED
   notes          String?
   items          StoreOrderItem[]
@@ -226,10 +252,11 @@ model PrayerRequest {
 }
 
 model NewsletterSubscriber {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  unsubscribed Boolean  @default(false)
+  createdAt    DateTime @default(now())
 }
 
 model MinistryDonation {
@@ -247,4 +274,109 @@ model MinistryDonation {
   note          String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+}
+
+model SupportConversation {
+  id                 String           @id @default(cuid())
+  sessionToken       String           @unique
+  visitorName        String?
+  visitorEmail       String?
+  topic              String           @default("GENERAL") // GENERAL | BOOKINGS | STORE | PARTNERSHIP | PRAYER
+  status             String           @default("BOT_ACTIVE") // BOT_ACTIVE | NEEDS_HUMAN | RESOLVED
+  assignedAgentEmail String?
+  assignedAgentName  String?
+  messages           SupportMessage[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+}
+
+model SupportMessage {
+  id             String              @id @default(cuid())
+  conversationId String
+  conversation   SupportConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         String              @default("VISITOR") // VISITOR | BOT | AGENT
+  content        String
+  createdAt      DateTime            @default(now())
+}
+
+model RetainerSubscription {
+  id           String            @id @default("singleton")
+  clientName   String            @default("Aduragbemeee")
+  planName     String            @default("Enterprise Digital Retainer")
+  tier         String            @default("FLAGSHIP")
+  monthlyFee         Float             @default(450000)
+  platformFeePercent Float             @default(0)
+  currency           String            @default("NGN")
+  status       String            @default("ACTIVE")
+  billingCycle String            @default("MONTHLY")
+  renewalDate  DateTime
+  slaTarget    String            @default("99.9% Uptime · 4hr Priority Response")
+  featureFlags String            @default("{\"emailMarketing\":true,\"liveSupport\":true,\"store\":true,\"listeningParties\":true}")
+  invoices     RetainerInvoice[]
+  updatedAt    DateTime          @updatedAt
+}
+
+model RetainerInvoice {
+  id             String               @id @default(cuid())
+  invoiceNumber  String               @unique
+  subscriptionId String               @default("singleton")
+  subscription   RetainerSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  title          String
+  amount         Float
+  currency       String               @default("NGN")
+  status         String               @default("SENT")
+  dueDate        DateTime
+  paidAt         DateTime?
+  paymentMethod  String?
+  paymentRef     String?
+  notes          String?
+  createdAt      DateTime             @default(now())
+}
+
+model MaintenanceLog {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   @default("INFRASTRUCTURE")
+  status      String   @default("COMPLETED")
+  performedBy String
+  summary     String
+  performedAt DateTime @default(now())
+}
+
+model EmailCampaign {
+  id             String    @id @default(cuid())
+  subject        String
+  previewText    String?
+  segment        String    @default("ALL")
+  bodyHtml       String
+  status         String    @default("DRAFT")
+  recipientCount Int       @default(0)
+  sentCount      Int       @default(0)
+  openCount      Int       @default(0)
+  sentAt         DateTime?
+  createdByEmail String
+  createdAt      DateTime  @default(now())
+}
+
+model EmailLog {
+  id           String    @id @default(cuid())
+  campaignId   String?
+  toEmail      String
+  subject      String
+  category     String    @default("TRANSACTIONAL")
+  provider     String    @default("SMTP")
+  status       String    @default("SENT")
+  openedAt     DateTime?
+  errorMessage String?
+  createdAt    DateTime  @default(now())
+}
+
+model AdminMfaChallenge {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
 }

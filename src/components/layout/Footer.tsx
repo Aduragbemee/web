@@ -22,7 +22,7 @@ interface FooterProps {
 }
 
 export function Footer({
-  bookingEmail,
+  bookingEmail: _bookingEmail,
   spotifyUrl,
   appleMusicUrl,
   youtubeUrl,
@@ -118,12 +118,12 @@ export function Footer({
             <ul className="space-y-3 text-sm text-bone/75">
               <li>
                 <Link href="/music" className="hover:text-lemon transition">
-                  Discography
+                  Music
                 </Link>
               </li>
               <li>
                 <Link href="/videos" className="hover:text-lemon transition">
-                  Live Videos
+                  Videos
                 </Link>
               </li>
               <li>
@@ -149,12 +149,12 @@ export function Footer({
               </li>
               <li>
                 <Link href="/ministry" className="hover:text-lemon transition">
-                  Devotionals &amp; Prayer
+                  Prayer &amp; Devotionals
                 </Link>
               </li>
               <li>
                 <Link href="/store" className="hover:text-lemon transition">
-                  Store &amp; Editions
+                  Store
                 </Link>
               </li>
             </ul>
@@ -162,31 +162,23 @@ export function Footer({
 
           <div>
             <h3 className="text-[10px] uppercase tracking-[0.26em] text-bone-muted mb-5">
-              Management
+              Connect
             </h3>
             <ul className="space-y-3 text-sm text-bone/75">
               <li>
                 <Link href="/about" className="hover:text-lemon transition">
-                  Biography &amp; EPK
+                  About
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-lemon transition">
-                  Contact &amp; Press
+                  Contact
                 </Link>
               </li>
               <li>
                 <Link href="/bookings" className="hover:text-lemon transition">
                   Invite Ministry
                 </Link>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${bookingEmail}`}
-                  className="hover:text-lemon transition break-all"
-                >
-                  {bookingEmail}
-                </a>
               </li>
             </ul>
           </div>

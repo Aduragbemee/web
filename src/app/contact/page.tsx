@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Mail, Send, CheckCircle2, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Mail, Send, CheckCircle2, ArrowRight, ShieldCheck } from "lucide-react";
 import { FadeIn, SectionHeading } from "@/components/ui/MotionPrimitives";
 
 export default function ContactPage() {
@@ -73,7 +73,7 @@ export default function ContactPage() {
               className="mt-5 inline-flex items-center gap-2 rounded-md bg-clementine text-ink px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
             >
               Open Booking Portal
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 

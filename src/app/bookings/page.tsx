@@ -9,9 +9,10 @@ import {
   Clock,
   FileText,
   Mail,
-  ArrowUpRight,
+  ArrowRight,
 } from "lucide-react";
 import { FadeIn, SectionHeading } from "@/components/ui/MotionPrimitives";
+import { PhoneInput } from "@/components/ui/PhoneInput";
 
 const initialForm = {
   organizationName: "",
@@ -31,6 +32,8 @@ type FieldErrors = Partial<Record<keyof typeof initialForm, string[]>>;
 
 export default function BookingsPage() {
   const [form, setForm] = useState(initialForm);
+  const [honeypot, setHoneypot] = useState("");
+  const [mountedAt] = useState(() => Date.now());
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
     "idle"
@@ -55,7 +58,7 @@ export default function BookingsPage() {
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, _hp: honeypot, _ts: mountedAt }),
       });
       const data = await res.json();
       if (res.ok) {
@@ -146,7 +149,7 @@ export default function BookingsPage() {
               >
                 <FileText className="w-3.5 h-3.5" />
                 View Electronic Press Kit
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
@@ -189,6 +192,16 @@ export default function BookingsPage() {
             </div>
           ) : (
             <form noValidate onSubmit={handleSubmit} className="space-y-9">
+              {/* Invisible Anti-Bot Honeypot */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="sr-only"
+              />
               {/* Section 01: Organizer Details */}
               <div>
                 <p className="text-[10px] uppercase tracking-[0.26em] text-clementine mb-4">
@@ -255,11 +268,10 @@ export default function BookingsPage() {
                     <label className="block text-[11px] uppercase tracking-[0.18em] text-bone-muted mb-2">
                       Phone / WhatsApp *
                     </label>
-                    <input
+                    <PhoneInput
                       value={form.phone}
-                      onChange={(e) => updateField("phone", e.target.value)}
-                      placeholder="+234 / +44 / +1..."
-                      className={inputClass("phone")}
+                      onChange={(val) => updateField("phone", val)}
+                      hasError={Boolean(fieldErrors.phone?.length)}
                     />
                     {fieldErrors.phone?.[0] && (
                       <p className="mt-1.5 text-xs text-clementine">

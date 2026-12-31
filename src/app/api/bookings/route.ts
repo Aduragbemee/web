@@ -1,23 +1,26 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import {
+  requiredPhoneSchema,
+  strictNameSchema,
+  strictEmailSchema,
+  strictTextSchema,
+  checkAntiBot,
+} from "@/lib/validation";
 import { coreApi } from "@/lib/core-api";
+import { sendEmail } from "@/lib/mailer";
+import {
+  bookingConfirmationTemplate,
+  bookingAdminAlertTemplate,
+} from "@/lib/emailTemplates";
 
 const bookingSchema = z.object({
-  organizationName: z
-    .string()
-    .trim()
-    .min(2, "Please enter the church or organization name."),
-  contactName: z
-    .string()
-    .trim()
-    .min(2, "Please enter the primary contact person's name."),
-  email: z.string().trim().email("Please enter a valid email address."),
-  phone: z
-    .string()
-    .trim()
-    .min(7, "Please enter a valid phone or WhatsApp number.")
-    .regex(/^[+\d\s().-]+$/, "Phone number contains invalid characters."),
+  organizationName: strictNameSchema,
+  contactName: strictNameSchema,
+  email: strictEmailSchema,
+  phone: requiredPhoneSchema,
   eventType: z.enum([
     "Church Service",
     "Concert / Worship Night",
@@ -41,21 +44,83 @@ const bookingSchema = z.object({
   expectedAttendance: z
     .string()
     .trim()
-    .min(1, "Please provide an estimated attendance."),
+    .min(1, "Please provide an estimated attendance.")
+    .regex(/^[\d,.\s+-]+$/, "Please enter a numeric attendance estimate (e.g. 500 or 1,500)."),
   ticketingType: z.enum([
     "Free Entry",
     "Ticketed Event",
     "Registration Required",
   ]),
-  details: z
-    .string()
-    .trim()
-    .min(15, "Please share at least 15 characters describing the event vision."),
+  details: strictTextSchema(15, 2000),
 });
 
+type BookingInput = z.infer<typeof bookingSchema>;
+
+async function sendBookingEmails(referenceCode: string, data: BookingInput) {
+  try {
+    const requesterEmail = data.email.toLowerCase();
+    const settings = await prisma.siteSettings.findFirst({
+      select: { bookingEmail: true },
+    });
+    const adminEmail = settings?.bookingEmail || "bookings@aduragbemeesings.com";
+
+    const confirmation = bookingConfirmationTemplate({
+      contactName: data.contactName,
+      organizationName: data.organizationName,
+      referenceCode,
+      eventType: data.eventType,
+      eventDate: data.eventDate,
+      city: data.city,
+      country: data.country,
+    });
+
+    const adminAlert = bookingAdminAlertTemplate({
+      referenceCode,
+      organizationName: data.organizationName,
+      contactName: data.contactName,
+      email: requesterEmail,
+      phone: data.phone,
+      eventType: data.eventType,
+      eventDate: data.eventDate,
+      city: data.city,
+      country: data.country,
+      expectedAttendance: data.expectedAttendance,
+    });
+
+    await Promise.allSettled([
+      sendEmail({
+        to: requesterEmail,
+        subject: confirmation.subject,
+        html: confirmation.html,
+        category: "BOOKING_CONFIRMATION",
+      }),
+      sendEmail({
+        to: adminEmail,
+        subject: adminAlert.subject,
+        html: adminAlert.html,
+        category: "BOOKING_ADMIN_ALERT",
+      }),
+    ]);
+  } catch (emailErr) {
+    console.error("Booking notification email error:", emailErr);
+  }
+}
+
 export async function POST(req: Request) {
+  const rl = checkRateLimit(`bookings:${getClientIp(req)}`, 10, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json();
+    const bot = checkAntiBot(body);
+    if (!bot.ok) {
+      return NextResponse.json({ error: bot.message }, { status: 400 });
+    }
     const parsed = bookingSchema.safeParse(body);
 
     if (!parsed.success) {
@@ -82,6 +147,7 @@ export async function POST(req: Request) {
         budget_range: `${parsed.data.ticketingType} | Est. Attendance: ${parsed.data.expectedAttendance}`,
         message: `[${parsed.data.eventType}] ${parsed.data.details}`,
       });
+      await sendBookingEmails(coreRes.data.reference_code, parsed.data);
       return NextResponse.json(
         {
           success: true,
@@ -105,6 +171,8 @@ export async function POST(req: Request) {
         referenceCode,
       },
     });
+
+    await sendBookingEmails(booking.referenceCode, parsed.data);
 
     return NextResponse.json(
       {

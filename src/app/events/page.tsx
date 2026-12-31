@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { MapPin, Calendar, ArrowUpRight } from "lucide-react";
+import { MapPin, Calendar, ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { coreApi } from "@/lib/core-api";
 import { FadeIn, SectionHeading } from "@/components/ui/MotionPrimitives";
@@ -60,7 +60,7 @@ export default async function EventsPage() {
           className="hidden md:inline-flex items-center gap-2 rounded-md px-6 py-3.5 bg-clementine text-ink text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition shrink-0"
         >
           Invite to Your City
-          <ArrowUpRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
 
@@ -135,7 +135,7 @@ export default async function EventsPage() {
           className="w-full inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 bg-clementine text-ink text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
         >
           Invite to Your City
-          <ArrowUpRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     </div>

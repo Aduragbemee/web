@@ -3,7 +3,18 @@
 import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Play, Pause, MapPin, ArrowUpRight, X, Calendar } from "lucide-react";
+import {
+  Play,
+  Pause,
+  MapPin,
+  ArrowRight,
+  X,
+  User,
+  BookOpen,
+  Calendar,
+  ShoppingBag,
+  Heart,
+} from "lucide-react";
 import { useAudioPlayer, PlayerTrack } from "@/context/AudioPlayerContext";
 import { FadeIn } from "@/components/ui";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -257,62 +268,78 @@ export function HomeClient({
               >
                 {featuredQueue[0] ? (
                   <motion.button
-                    whileHover={{ scale: 1.02 }}
+                    whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handlePlayTrack(featuredQueue[0])}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition-colors duration-300 cursor-pointer"
+                    className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition-colors duration-300 cursor-pointer"
                   >
-                    {currentTrack?.id === featuredQueue[0].id && isPlaying ? (
-                      <Pause className="w-3.5 h-3.5 fill-current" />
-                    ) : (
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                    )}
-                    {currentTrack?.id === featuredQueue[0].id && isPlaying
-                      ? "Pause Worship"
-                      : "Listen to Crown of Mercy"}
+                    {/* Subtle Diagonal Light Sheen on Hover */}
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-lemon/45 to-transparent" />
+
+                    <span className="relative z-10 w-6 h-6 rounded-full bg-ink/15 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      {currentTrack?.id === featuredQueue[0].id && isPlaying ? (
+                        <Pause className="w-3 h-3 fill-current" />
+                      ) : (
+                        <Play className="w-3 h-3 fill-current ml-0.5" />
+                      )}
+                    </span>
+
+                    <span className="relative z-10">
+                      {currentTrack?.id === featuredQueue[0].id && isPlaying
+                        ? "Pause Worship"
+                        : "Listen Now"}
+                    </span>
+
+                    {/* Live Animated Soundwave Bars */}
+                    <span className="relative z-10 flex items-end gap-0.5 h-3 ml-0.5">
+                      <span className="w-0.5 h-full bg-ink/80 animate-eq-1 origin-bottom" />
+                      <span className="w-0.5 h-full bg-ink/80 animate-eq-2 origin-bottom" />
+                      <span className="w-0.5 h-full bg-ink/80 animate-eq-3 origin-bottom" />
+                    </span>
                   </motion.button>
                 ) : (
-                  <Link
-                    href="/music"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full sm:w-auto"
                   >
-                    Listen
-                  </Link>
+                    <Link
+                      href="/music"
+                      className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-md bg-clementine text-ink px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-glow transition-colors duration-300"
+                    >
+                      <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-lemon/45 to-transparent" />
+                      <span className="relative z-10 w-6 h-6 rounded-full bg-ink/15 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <Play className="w-3 h-3 fill-current ml-0.5" />
+                      </span>
+                      <span className="relative z-10">Listen Now</span>
+                      <span className="relative z-10 flex items-end gap-0.5 h-3 ml-0.5">
+                        <span className="w-0.5 h-full bg-ink/80 animate-eq-1 origin-bottom" />
+                        <span className="w-0.5 h-full bg-ink/80 animate-eq-2 origin-bottom" />
+                        <span className="w-0.5 h-full bg-ink/80 animate-eq-3 origin-bottom" />
+                      </span>
+                    </Link>
+                  </motion.div>
                 )}
 
-                <div className="grid grid-cols-2 sm:flex items-center gap-3 sm:gap-4">
-                  <Link
-                    href="/bookings"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-bone/20 px-4 sm:px-7 py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-bone hover:border-lemon hover:text-lemon transition-colors duration-300 whitespace-nowrap"
-                  >
-                    Invite Ministry
-                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                  </Link>
-
-                  <Link
-                    href="/events"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-md bg-ink-surface/80 border border-bone/12 px-4 sm:px-6 py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-bone/80 hover:text-bone hover:border-bone/30 transition whitespace-nowrap"
-                  >
-                    <Calendar className="w-3.5 h-3.5 text-glow shrink-0" />
-                    Gatherings
-                  </Link>
-                </div>
+                <Link
+                  href="/bookings"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md border border-bone/20 px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-bone hover:border-lemon hover:text-lemon transition-colors duration-300 whitespace-nowrap"
+                >
+                  Invite Ministry
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
               </motion.div>
 
               {/* Official Streaming Platform Icons Bar */}
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 1.0,
-                  delay: 0.68,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="mt-12 pt-6 border-t border-bone/10 flex flex-wrap items-center gap-3"
-              >
-                <span className="text-[10px] uppercase tracking-[0.26em] text-bone-muted mr-2">
+              <div className="mt-12 pt-6 border-t border-bone/10 flex flex-wrap items-center gap-3">
+                <motion.span
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, delay: 0.62 }}
+                  className="text-[10px] uppercase tracking-[0.26em] text-bone-muted mr-2"
+                >
                   Stream On
-                </span>
+                </motion.span>
                 {[
                   {
                     name: "Spotify",
@@ -334,22 +361,33 @@ export function HomeClient({
                     href: settings.audiomackUrl,
                     Icon: AudiomackIcon,
                   },
-                ].map(({ name, href, Icon }) => (
+                ].map(({ name, href, Icon }, idx) => (
                   <motion.a
                     key={name}
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    whileHover={{ y: -2 }}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.68 + idx * 0.07,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
                     aria-label={name}
                     title={name}
-                    className="group inline-flex items-center gap-2 rounded-full bg-ink-surface/90 border border-bone/12 px-4 py-2 text-[11px] text-bone/80 hover:border-lemon/60 hover:text-lemon transition-colors duration-300"
+                    className="group relative overflow-hidden inline-flex items-center gap-2 rounded-md bg-ink-surface/90 border border-bone/12 px-4 py-2 text-[11px] text-bone/85 hover:border-clementine/60 hover:text-lemon transition-colors duration-300"
                   >
-                    <Icon className="w-4 h-4 text-lemon/80 group-hover:text-lemon transition-colors" />
-                    <span className="hidden sm:inline">{name}</span>
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-lemon/15 to-transparent" />
+                    <Icon className="relative z-10 w-4 h-4 text-lemon/80 group-hover:text-clementine group-hover:scale-110 transition-all duration-300" />
+                    <span className="relative z-10 hidden sm:inline">
+                      {name}
+                    </span>
                   </motion.a>
                 ))}
-              </motion.div>
+              </div>
             </motion.div>
 
             {/* Right: Desktop Parallax Portrait (Unobstructed) */}
@@ -467,7 +505,7 @@ export function HomeClient({
                   className="ml-1 inline-flex items-center gap-2 rounded-full border border-bone/20 px-5 py-2.5 text-[11px] uppercase tracking-[0.22em] text-bone hover:border-lemon hover:text-lemon transition"
                 >
                   Full Discography
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
@@ -644,7 +682,7 @@ export function HomeClient({
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-clementine text-ink px-6 py-3 text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-glow transition shrink-0"
                       >
                         Enter Room
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   )}
@@ -720,18 +758,27 @@ export function HomeClient({
 
               {/* Action Buttons Anchored at the Bottom of the Story */}
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-3 sm:gap-4">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center justify-center rounded-md bg-ink text-bone px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-clementine hover:text-ink transition"
-                >
-                  Biography &amp; EPK
-                </Link>
-                <Link
-                  href="/ministry"
-                  className="inline-flex items-center justify-center rounded-md border border-ink/25 text-ink px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-ink hover:text-bone transition"
-                >
-                  Devotionals &amp; Prayer
-                </Link>
+                <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    href="/about"
+                    className="group relative overflow-hidden w-full inline-flex items-center justify-center gap-2.5 rounded-md bg-ink text-bone px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-clementine hover:text-ink transition-colors duration-300"
+                  >
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-lemon/35 to-transparent" />
+                    <User className="relative z-10 w-3.5 h-3.5 shrink-0" />
+                    <span className="relative z-10">About Aduragbemeee</span>
+                    <ArrowRight className="relative z-10 w-3.5 h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    href="/ministry"
+                    className="group w-full inline-flex items-center justify-center gap-2.5 rounded-md border border-ink/25 text-ink px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-ink hover:text-bone transition-colors duration-300"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                    <span>Devotionals &amp; Prayer</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </motion.div>
               </div>
             </div>
           </div>
@@ -758,7 +805,7 @@ export function HomeClient({
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-bone/70 hover:text-lemon transition"
               >
                 All Videos
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
@@ -831,18 +878,25 @@ export function HomeClient({
               gatherings.
             </p>
             <div className="hidden lg:flex mt-8 flex-col gap-3">
-              <Link
-                href="/events"
-                className="inline-flex items-center justify-center rounded-md bg-bone text-ink px-6 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-lemon transition"
-              >
-                Full Schedule
-              </Link>
-              <Link
-                href="/bookings"
-                className="inline-flex items-center justify-center rounded-md border border-bone/20 px-6 py-3.5 text-xs uppercase tracking-[0.22em] text-bone hover:border-clementine hover:text-clementine transition"
-              >
-                Invite to Your City
-              </Link>
+              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  href="/events"
+                  className="group relative overflow-hidden w-full inline-flex items-center justify-center gap-2.5 rounded-md bg-bone text-ink px-6 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-lemon transition-colors duration-300"
+                >
+                  <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-white/40 to-transparent" />
+                  <Calendar className="relative z-10 w-3.5 h-3.5 shrink-0" />
+                  <span className="relative z-10">Full Schedule</span>
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  href="/bookings"
+                  className="group w-full inline-flex items-center justify-center gap-2 rounded-md border border-bone/20 px-6 py-3.5 text-xs uppercase tracking-[0.22em] text-bone hover:border-clementine hover:text-clementine transition-colors duration-300"
+                >
+                  <span>Invite to Your City</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </motion.div>
             </div>
           </div>
 
@@ -943,7 +997,7 @@ export function HomeClient({
               className="hidden md:inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-bone/70 hover:text-lemon transition"
             >
               Visit Store
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -985,13 +1039,17 @@ export function HomeClient({
 
           {/* Mobile Bottom Action */}
           <div className="md:hidden mt-8">
-            <Link
-              href="/store"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-clementine text-ink px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
-            >
-              Visit Store
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                href="/store"
+                className="group relative overflow-hidden w-full inline-flex items-center justify-center gap-2.5 rounded-md bg-clementine text-ink px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition-colors duration-300"
+              >
+                <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-lemon/45 to-transparent" />
+                <ShoppingBag className="relative z-10 w-3.5 h-3.5 shrink-0" />
+                <span className="relative z-10">Visit Store</span>
+                <ArrowRight className="relative z-10 w-3.5 h-3.5 shrink-0" />
+              </Link>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -1047,7 +1105,9 @@ export function HomeClient({
                   </p>
                 </div>
 
-                <button
+                <motion.button
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() =>
                     setSponsorModal({
                       open: true,
@@ -1055,11 +1115,12 @@ export function HomeClient({
                       usd: 0,
                     })
                   }
-                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-md border border-bone/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-bone hover:bg-clementine hover:border-clementine hover:text-ink transition cursor-pointer"
+                  className="group mt-7 inline-flex items-center justify-center gap-2 rounded-md border border-bone/20 px-5 py-3 text-xs uppercase tracking-[0.2em] text-bone hover:bg-clementine hover:border-clementine hover:text-ink transition-colors duration-300 cursor-pointer"
                 >
-                  Become a Sponsor
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
+                  <Heart className="w-3.5 h-3.5 shrink-0" />
+                  <span>Become a Sponsor</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-1 transition-transform" />
+                </motion.button>
               </FadeIn>
             ))}
           </div>

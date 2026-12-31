@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { requiredPhoneSchema } from "@/lib/validation";
+import { sendEmail } from "@/lib/mailer";
+import { storeOrderReceiptTemplate } from "@/lib/emailTemplates";
 
 const orderSchema = z.object({
   customerName: z.string().trim().min(2, "Full name is required."),
   email: z.string().trim().email("Please enter a valid email address."),
-  phone: z.string().trim().min(7, "Please enter a valid phone number."),
+  phone: requiredPhoneSchema,
   address: z.string().trim().min(5, "Shipping address is required."),
   city: z.string().trim().min(2, "City is required."),
   country: z.string().trim().min(2, "Country is required."),
@@ -25,6 +29,14 @@ const TAX_RATE = 0.075; // 7.5% VAT
 const FREE_SHIPPING_THRESHOLD = 100;
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit(`orders:${getClientIp(req)}`, 15, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many checkout attempts. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = orderSchema.safeParse(body);
@@ -116,6 +128,31 @@ export async function POST(req: Request) {
       },
       include: { items: true },
     });
+
+    try {
+      const receipt = storeOrderReceiptTemplate({
+        customerName: order.customerName,
+        orderNumber: order.orderNumber,
+        items: order.items.map((item) => ({
+          title: item.productTitle,
+          quantity: item.quantity,
+          lineTotal: item.lineTotal,
+        })),
+        subtotal: order.subtotal,
+        shippingFee: order.shippingFee,
+        taxAmount: order.taxAmount,
+        totalAmount: order.totalAmount,
+      });
+
+      await sendEmail({
+        to: order.email,
+        subject: receipt.subject,
+        html: receipt.html,
+        category: "STORE_ORDER_RECEIPT",
+      });
+    } catch (emailErr) {
+      console.error("Store order receipt email error:", emailErr);
+    }
 
     return NextResponse.json({ success: true, order }, { status: 201 });
   } catch (err) {

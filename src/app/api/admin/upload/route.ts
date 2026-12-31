@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
-import { getAdminSession } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 
 const ALLOWED_MIME_TO_EXT: Record<string, string> = {
@@ -27,7 +27,7 @@ function hasValidImageMagicBytes(buf: Buffer, ext: string): boolean {
 }
 
 export async function POST(req: Request) {
-  const session = await getAdminSession();
+  const session = await requireAdmin();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

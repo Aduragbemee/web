@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Mail, ArrowUpRight } from "lucide-react";
+import { Menu, X, Mail, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { CommunicationModal } from "@/components/ui/CommunicationModal";
@@ -172,7 +172,7 @@ export function Navbar({ artistName: _artistName }: NavbarProps) {
                         <span className="font-editorial text-2xl">
                           {link.label}
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-bone-muted" />
+                        <ArrowRight className="w-4 h-4 text-bone-muted" />
                       </Link>
                     );
                   })}
@@ -195,7 +195,7 @@ export function Navbar({ artistName: _artistName }: NavbarProps) {
                     className="inline-flex items-center justify-center gap-2 rounded-md bg-clementine text-ink px-6 py-3 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-glow transition"
                   >
                     Invite Ministry
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>

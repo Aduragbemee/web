@@ -1,6 +1,8 @@
 import React from "react";
-import { getAdminSession } from "@/lib/auth";
+import { getAdminSession, getEffectiveRole } from "@/lib/auth";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminFooter } from "@/components/admin/AdminFooter";
+import { SessionIdleGuard } from "@/components/admin/SessionIdleGuard";
 
 export default async function AdminLayout({
   children,
@@ -9,15 +11,27 @@ export default async function AdminLayout({
 }) {
   const session = await getAdminSession();
 
-  // Login page renders without sidebar
+  // Login & setup-password pages render without sidebar
   if (!session) {
     return <>{children}</>;
   }
 
+  const effectiveRole = await getEffectiveRole(session);
+
   return (
     <div className="min-h-screen bg-ink-deep text-bone flex flex-col lg:flex-row">
-      <AdminSidebar user={session} />
-      <div className="flex-1 p-6 sm:p-10 max-w-6xl w-full">{children}</div>
+      <SessionIdleGuard />
+      <AdminSidebar
+        user={session}
+        realRole={session.role}
+        effectiveRole={effectiveRole}
+      />
+      <main className="flex-1 min-w-0 flex flex-col justify-between">
+        <div className="mx-auto max-w-7xl w-full px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+          {children}
+        </div>
+        <AdminFooter />
+      </main>
     </div>
   );
 }
